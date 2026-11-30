@@ -479,21 +479,23 @@ small.help {
   background: #FBF9F6;
 }
 
-.variants-intro {
+#variants-section .variants-intro {
   margin-top: -10px;
   margin-bottom: 22px;
-
   color: var(--admin-muted);
   font-size: 11px;
   line-height: 1.9;
 }
 
-#variant-list {
+#variants-section #variant-list {
   display: grid;
   gap: 16px;
 }
 
-.variants-empty {
+/* Empty state */
+
+#variants-section .variants-empty {
+  margin: 0;
   padding: 22px;
   background: var(--admin-ivory);
   border: 1px dashed #D9CBBE;
@@ -501,62 +503,67 @@ small.help {
   font-size: 11px;
 }
 
-#add-variant {
-  margin-top: 20px;
-}
+/* Individual variant cards */
 
-#variant-editor {
-  background: #FBF9F6;
-}
-
-#variant-editor #variant-list > div {
+#variants-section #variant-list > div {
   padding: 23px !important;
-  margin-top: 14px !important;
-
+  margin: 0 !important;
   background: var(--admin-white) !important;
   border: 1px solid var(--admin-border) !important;
   border-radius: 3px !important;
+  box-shadow: 0 5px 18px rgba(41, 21, 34, 0.035);
 }
 
-#variant-editor #variant-list h3 {
+#variants-section #variant-list h3 {
+  margin-top: 0;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--admin-soft-border);
+  color: var(--admin-plum);
+  font-family: var(--admin-heading-font);
+  font-size: 22px;
+  font-weight: 500;
 }
 
-#variant-editor #variant-list input {
+#variants-section #variant-list input {
   min-height: 44px;
 }
 
-#variant-editor #variant-list img {
+/* Variant photographs */
+
+#variants-section #variant-list img {
   width: 130px !important;
   height: 130px !important;
-  object-fit: contain !important;
   padding: 8px;
+  object-fit: contain !important;
   background: var(--admin-ivory);
   border: 1px solid var(--admin-soft-border) !important;
+  border-radius: 3px;
 }
 
-#variant-editor #variant-list button {
+/* Variant buttons */
+
+#variants-section #variant-list button {
   min-height: 38px;
   padding: 9px 14px;
-
   border: 1px solid #D9C4BE !important;
   border-radius: 2px !important;
-
   background: #FBF5F3 !important;
   color: var(--admin-danger) !important;
-
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 
-#variant-editor #variant-list button:hover {
+#variants-section #variant-list button:hover {
   background: var(--admin-danger) !important;
+  border-color: var(--admin-danger) !important;
   color: white !important;
 }
 
+#variants-section #add-variant {
+  margin-top: 20px;
+}
 
 /* =====================================================
    11. IMAGE UPLOAD AREAS
