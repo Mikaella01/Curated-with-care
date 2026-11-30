@@ -1,7 +1,7 @@
 
 /* =====================================================
    CURATED WITH CARE BY M.
-   HOMEPAGE.CSS — CONSOLIDATED MASTER STYLESHEET
+   HOMEPAGE.CSS — CLEAN CONSOLIDATED VERSION
    Luxury Editorial Beauty Boutique
    ===================================================== */
 
@@ -87,7 +87,7 @@
     ),
     url("../images/hero-world.jpg") center / cover no-repeat;
   transform: scale(1.02);
-  transform-origin: center;
+  will-change: transform;
 }
 
 .hero-world::before {
@@ -103,17 +103,11 @@
   );
 }
 
-/* Legacy decorative elements are no longer used */
-
 .hero-world__light,
 .hero-world__mist,
 .hero-world__liquid,
-.hero-world__objects,
-.hero-orb,
-.hero-petal,
-.liquid-ribbon,
-.hero-three-canvas {
-  display: none !important;
+.hero-world__objects {
+  display: none;
 }
 
 .hero-world__content {
@@ -222,7 +216,6 @@
     opacity: 0;
     transform: translateY(22px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -234,15 +227,26 @@
     opacity: 0.45;
     transform: scaleY(0.7);
   }
-
   50% {
     opacity: 1;
     transform: scaleY(1);
   }
 }
 
+@keyframes cwcHeroBackgroundDrift {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.07) translate3d(0, -0.8%, 0);
+  }
+}
 
-/* Hero tablet */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-world__background {
+    animation: cwcHeroBackgroundDrift 30s ease-in-out infinite alternate;
+  }
+}
 
 @media (max-width: 1000px) {
   .hero-world {
@@ -258,9 +262,6 @@
     font-size: clamp(58px, 8vw, 84px);
   }
 }
-
-
-/* Hero mobile */
 
 @media (max-width: 650px) {
   .hero-world {
@@ -321,12 +322,11 @@
    ===================================================== */
 
 .homepage .intro {
-  background:
-    linear-gradient(
-      180deg,
-      var(--home-cream) 0%,
-      var(--home-ivory) 100%
-    );
+  background: linear-gradient(
+    180deg,
+    var(--home-cream) 0%,
+    var(--home-ivory) 100%
+  );
 }
 
 .homepage .intro h2 {
@@ -360,7 +360,7 @@
   height: 390px;
   background-position: center;
   background-size: cover;
-  transition: transform 0.8s cubic-bezier(.2,.7,.2,1);
+  transition: transform 0.8s cubic-bezier(.2, .7, .2, 1);
 }
 
 .homepage .collection-card:hover .collection-photo {
@@ -388,12 +388,11 @@
    ===================================================== */
 
 .homepage .concern-edit {
-  background:
-    linear-gradient(
-      180deg,
-      var(--home-ivory),
-      var(--home-cream)
-    );
+  background: linear-gradient(
+    180deg,
+    var(--home-ivory),
+    var(--home-cream)
+  );
 }
 
 .concern-edit-heading {
@@ -421,9 +420,6 @@
   line-height: 1.9;
 }
 
-
-/* Concern card layout */
-
 .concern-editorial-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -447,9 +443,6 @@
   min-height: 470px;
 }
 
-
-/* Concern images */
-
 .concern-editorial-image {
   position: absolute;
   inset: 0;
@@ -457,55 +450,43 @@
   background-size: cover;
   background-position: center;
   transition:
-    transform 1s cubic-bezier(.2,.7,.2,1),
+    transform 1s cubic-bezier(.2, .7, .2, 1),
     filter 0.7s ease;
 }
 
 .concern-card--hydration .concern-editorial-image {
-  background-image:
-    url("https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1100&q=85");
+  background-image: url("https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1100&q=85");
 }
 
 .concern-card--radiance .concern-editorial-image {
-  background-image:
-    url("https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=1100&q=85");
+  background-image: url("https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=1100&q=85");
 }
 
 .concern-card--pores .concern-editorial-image {
-  background-image:
-    url("https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=1100&q=85");
+  background-image: url("https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=1100&q=85");
 }
 
 .concern-card--comfort .concern-editorial-image {
-  background-image:
-    url("https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1100&q=85");
+  background-image: url("https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1100&q=85");
 }
 
 .concern-card--tone .concern-editorial-image {
-  background-image:
-    url("https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=1100&q=85");
+  background-image: url("https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=1100&q=85");
 }
-
-
-/* Text readability overlay */
 
 .concern-editorial-card::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(45, 32, 30, 0.02) 5%,
-      rgba(45, 32, 30, 0.13) 38%,
-      rgba(45, 32, 30, 0.68) 100%
-    );
+  background: linear-gradient(
+    180deg,
+    rgba(45, 32, 30, 0.02) 5%,
+    rgba(45, 32, 30, 0.13) 38%,
+    rgba(45, 32, 30, 0.68) 100%
+  );
   transition: opacity 0.5s ease;
 }
-
-
-/* Concern card text */
 
 .concern-editorial-overlay {
   position: absolute;
@@ -518,33 +499,30 @@
 }
 
 .concern-editorial-overlay > span:first-child {
+  margin-bottom: 16px;
+  color: rgba(255, 255, 255, 0.9);
   font-family: Montserrat, sans-serif;
   font-size: 9px;
   letter-spacing: 2.5px;
-  margin-bottom: 16px;
-  color: rgba(255, 255, 255, 0.9);
 }
 
 .concern-editorial-overlay h3 {
+  margin: 0 0 20px;
   color: #fff;
   font-family: "Cormorant Garamond", serif;
   font-size: clamp(34px, 3.4vw, 49px);
   font-weight: 400;
   line-height: 0.98;
-  margin: 0 0 20px;
 }
 
 .concern-discover {
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(255, 255, 255, .65);
   font-family: Montserrat, sans-serif;
   font-size: 9px;
   letter-spacing: 2px;
-  padding-bottom: 7px;
-  border-bottom: 1px solid rgba(255,255,255,.65);
   transition: letter-spacing 0.3s ease;
 }
-
-
-/* Concern interactions */
 
 .concern-editorial-card:hover .concern-editorial-image {
   transform: scale(1.07);
@@ -596,9 +574,6 @@
   margin: 0 auto;
 }
 
-
-/* Brand heading */
-
 .brand-edit-heading {
   max-width: 760px;
   margin: 0 auto 75px;
@@ -637,9 +612,6 @@
   line-height: 2;
 }
 
-
-/* Directory intro */
-
 .brand-edit-intro {
   display: flex;
   justify-content: space-between;
@@ -651,9 +623,6 @@
   font-size: 9px;
   letter-spacing: 2.5px;
 }
-
-
-/* Brand grid */
 
 .brand-edit-grid {
   display: grid;
@@ -670,9 +639,9 @@
   min-height: 220px;
   padding: 30px;
   overflow: hidden;
-  text-decoration: none;
-  color: #51443e;
   border: 1px solid rgba(117, 91, 79, 0.12);
+  color: #51443e;
+  text-decoration: none;
   transition:
     transform 0.45s ease,
     background 0.45s ease,
@@ -701,9 +670,6 @@
   right: -25px;
   bottom: -65px;
 }
-
-
-/* Brand tile composition */
 
 .brand-medicube {
   grid-column: span 7;
@@ -747,9 +713,6 @@
   background: #e5e1dc;
 }
 
-
-/* Brand tile numbers */
-
 .brand-edit-number {
   position: relative;
   z-index: 1;
@@ -758,9 +721,6 @@
   font-size: 8px;
   letter-spacing: 2.5px;
 }
-
-
-/* Brand names */
 
 .brand-edit-name {
   position: relative;
@@ -809,9 +769,6 @@
   font-size: clamp(38px, 4vw, 53px);
 }
 
-
-/* Brand descriptions */
-
 .brand-edit-description {
   position: relative;
   z-index: 1;
@@ -820,9 +777,6 @@
   font-size: 10px;
   letter-spacing: 0.5px;
 }
-
-
-/* Brand arrows */
 
 .brand-edit-arrow {
   position: absolute;
@@ -843,9 +797,6 @@
     color 0.35s ease,
     transform 0.35s ease;
 }
-
-
-/* Brand interactions */
 
 .brand-edit-item:hover {
   transform: translateY(-5px);
@@ -871,9 +822,6 @@
   outline-offset: 4px;
 }
 
-
-/* Directory footer */
-
 .brand-edit-footer {
   display: flex;
   justify-content: space-between;
@@ -892,12 +840,12 @@
 }
 
 .brand-edit-footer a {
+  padding-bottom: 7px;
+  border-bottom: 1px solid #b99a8d;
   color: #795e56;
   font-size: 9px;
   letter-spacing: 1.8px;
   text-decoration: none;
-  border-bottom: 1px solid #b99a8d;
-  padding-bottom: 7px;
   transition: color 0.3s ease;
 }
 
@@ -928,8 +876,7 @@
 .gift-image {
   position: relative;
   min-height: 580px;
-  background-image:
-    url("https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1200&q=85");
+  background-image: url("https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1200&q=85");
   background-position: center;
   background-size: cover;
 }
@@ -979,9 +926,9 @@
    ===================================================== */
 
 .gift-finder {
-  text-align: center;
   padding-top: 100px;
   padding-bottom: 100px;
+  text-align: center;
   background:
     radial-gradient(
       ellipse at 10% 90%,
@@ -1012,18 +959,15 @@
   color: var(--home-mocha);
 }
 
-
-/* Finder form */
-
 .finder-box {
+  display: flex;
+  flex-direction: column;
   max-width: 620px;
   margin: auto;
   padding: 40px;
-  background: #fffdfb;
   border: 1px solid #e5d8cf;
+  background: #fffdfb;
   box-shadow: 0 15px 45px rgba(80, 60, 50, 0.055);
-  display: flex;
-  flex-direction: column;
   text-align: left;
 }
 
@@ -1037,8 +981,8 @@
 .finder-box select {
   width: 100%;
   padding: 14px;
-  background: #fff;
   border: 1px solid #e5d8cf;
+  background: #fff;
   color: var(--home-deep-plum);
   font-family: inherit;
   font-size: 12px;
@@ -1054,14 +998,11 @@
   margin-top: 25px;
 }
 
-
-/* Finder results */
-
 .gift-result {
   width: 100%;
   margin-top: 30px;
-  text-align: center;
   color: #66564f;
+  text-align: center;
 }
 
 .gift-result-heading {
@@ -1088,9 +1029,6 @@
   font-size: 10px;
   line-height: 1.8;
 }
-
-
-/* Gift recommendations */
 
 .gift-result-grid {
   display: grid;
@@ -1154,8 +1092,6 @@
   position: relative;
   overflow: hidden;
   padding: 115px 25px;
-  text-align: center;
-  color: var(--home-plum);
   background:
     radial-gradient(
       ellipse at 15% 20%,
@@ -1168,6 +1104,8 @@
       transparent 40%
     ),
     #eadbd5;
+  color: var(--home-plum);
+  text-align: center;
 }
 
 .newsletter::before,
@@ -1222,9 +1160,6 @@
   line-height: 1.9;
 }
 
-
-/* Newsletter form */
-
 .newsletter form {
   position: relative;
   z-index: 1;
@@ -1235,8 +1170,8 @@
   max-width: 540px;
   margin: 35px auto 0;
   padding: 0;
-  background: transparent;
   border: none;
+  background: transparent;
 }
 
 .newsletter form > input[type="email"] {
@@ -1244,8 +1179,8 @@
   grid-row: 1;
   min-width: 0;
   padding: 17px;
-  background: rgba(255, 255, 255, 0.65);
   border: 1px solid rgba(151, 116, 105, 0.2);
+  background: rgba(255, 255, 255, 0.65);
   font-family: inherit;
   font-size: 11px;
 }
@@ -1259,8 +1194,8 @@
   grid-row: 1;
   min-height: 52px;
   padding: 0 24px;
-  background: #80645c;
   border: 1px solid #80645c;
+  background: #80645c;
   color: #fff;
   font-size: 9px;
   letter-spacing: 1.5px;
@@ -1271,17 +1206,14 @@
 }
 
 .newsletter form > button:hover {
-  background: #55443e;
   border-color: #55443e;
+  background: #55443e;
 }
 
 .newsletter form > button:disabled {
   opacity: 0.6;
   cursor: wait;
 }
-
-
-/* Newsletter consent */
 
 .newsletter .newsletter-consent {
   grid-column: 1 / -1;
@@ -1369,8 +1301,8 @@ footer > p,
 
 .copyright {
   display: block;
-  border-top: none;
   padding-top: 0;
+  border-top: none;
   color: #99887f;
   font-size: 8px;
   letter-spacing: 2px;
@@ -1384,23 +1316,18 @@ footer > p,
 .intro.intro-editorial {
   position: relative;
   isolation: isolate;
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  padding:
-    clamp(80px, 10vw, 145px)
-    clamp(24px, 8vw, 120px);
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
   gap: clamp(40px, 7vw, 100px);
-  text-align: left;
-  background: #F5F1EA;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(80px, 10vw, 145px) clamp(24px, 8vw, 120px);
   overflow: hidden;
+  background: #F5F1EA;
+  text-align: left;
 }
-
-
-/* Editorial text */
 
 .intro-editorial__copy {
   position: relative;
@@ -1420,12 +1347,12 @@ footer > p,
 
 .intro-editorial h2 {
   margin: 0 0 27px;
+  color: #40352F;
   font-family: "Cormorant Garamond", serif;
   font-size: clamp(45px, 5.2vw, 72px);
   font-weight: 400;
   line-height: 1.04;
   letter-spacing: -1.2px;
-  color: #40352F;
 }
 
 .intro-editorial h2 em {
@@ -1441,9 +1368,6 @@ footer > p,
   font-weight: 300;
   line-height: 2.1;
 }
-
-
-/* Editorial signature */
 
 .intro-editorial__signature {
   display: flex;
@@ -1464,9 +1388,6 @@ footer > p,
   letter-spacing: 1.5px;
 }
 
-
-/* Editorial image */
-
 .intro-editorial__visual {
   position: relative;
   width: 100%;
@@ -1483,21 +1404,14 @@ footer > p,
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transition:
-    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-
-/* Editorial image hover */
 
 @media (hover: hover) {
   .intro-editorial__visual:hover img {
     transform: scale(1.035);
   }
 }
-
-
-/* Fine image border */
 
 .intro-editorial__visual::after {
   content: "";
@@ -1506,9 +1420,6 @@ footer > p,
   border: 1px solid rgba(255, 255, 255, 0.55);
   pointer-events: none;
 }
-
-
-/* Image caption */
 
 .intro-editorial__image-note {
   position: absolute;
@@ -1519,9 +1430,9 @@ footer > p,
   flex-direction: column;
   gap: 5px;
   padding: 17px 21px;
-  background: rgba(248, 245, 239, 0.88);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  background: rgba(248, 245, 239, 0.88);
   color: #675950;
   font-size: 8px;
   letter-spacing: 1.7px;
@@ -1591,7 +1502,7 @@ footer > p,
 }
 
 
-/* Editorial introduction tablet layout */
+/* Editorial introduction — tablet */
 
 @media (max-width: 850px) {
 
@@ -1626,7 +1537,6 @@ footer > p,
     padding: 70px 7% 80px;
   }
 
-
   /* Collections */
 
   .homepage .collections {
@@ -1650,7 +1560,6 @@ footer > p,
   .homepage .collection-caption h3 {
     font-size: 28px;
   }
-
 
   /* Skin concerns */
 
@@ -1677,7 +1586,6 @@ footer > p,
   .concern-editorial-overlay h3 {
     font-size: 43px;
   }
-
 
   /* Brand directory */
 
@@ -1724,14 +1632,14 @@ footer > p,
   }
 
   .brand-edit-number {
+    margin-bottom: 22px;
     font-size: 7px;
     letter-spacing: 1.5px;
-    margin-bottom: 22px;
   }
 
   .brand-edit-name {
-    font-size: 25px;
     overflow-wrap: anywhere;
+    font-size: 25px;
   }
 
   .brand-medicube .brand-edit-name {
@@ -1781,7 +1689,6 @@ footer > p,
     gap: 15px;
   }
 
-
   /* Gift section */
 
   .gift-section {
@@ -1799,7 +1706,6 @@ footer > p,
   .gift-content h2 {
     font-size: 43px;
   }
-
 
   /* Gift finder */
 
@@ -1820,7 +1726,6 @@ footer > p,
     font-size: 9px;
   }
 
-
   /* Newsletter */
 
   .newsletter {
@@ -1832,15 +1737,14 @@ footer > p,
   }
 
   .newsletter form {
-    display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: auto auto auto;
     gap: 10px;
     max-width: 100%;
     margin: 30px auto 0;
     padding: 0;
-    background: transparent;
     border: none;
+    background: transparent;
   }
 
   .newsletter form > input[type="email"] {
@@ -1868,7 +1772,6 @@ footer > p,
     box-sizing: border-box;
   }
 
-
   /* Footer */
 
   footer,
@@ -1882,26 +1785,26 @@ footer > p,
 }
 
 
-/* Editorial introduction mobile layout */
+/* Editorial introduction — mobile */
 
 @media (max-width: 600px) {
 
   .intro.intro-editorial {
-    padding: 70px 6%;
     gap: 32px;
+    padding: 70px 6%;
   }
 
   .intro-editorial .eyebrow {
+    margin-bottom: 21px;
     font-size: 8px;
     letter-spacing: 2px;
-    margin-bottom: 21px;
   }
 
   .intro-editorial h2 {
+    margin-bottom: 22px;
     font-size: clamp(43px, 11vw, 58px);
     line-height: 1.04;
     letter-spacing: -0.7px;
-    margin-bottom: 22px;
   }
 
   .intro-editorial p {
@@ -1915,8 +1818,8 @@ footer > p,
 
   .intro-editorial__visual {
     width: 100%;
-    aspect-ratio: 4 / 5;
     min-height: 0;
+    aspect-ratio: 4 / 5;
   }
 
   .intro-editorial__image-note {
@@ -1938,6 +1841,19 @@ footer > p,
    ===================================================== */
 
 @media (max-width: 380px) {
+
+  .hero-world__content h1 {
+    font-size: 46px;
+  }
+
+  .hero-world__content p {
+    font-size: 18px;
+  }
+
+  .hero-world__button {
+    gap: 12px;
+    padding: 14px 15px;
+  }
 
   .brand-edit-item {
     padding: 16px 10px;
@@ -1981,7 +1897,8 @@ footer > p,
   .concern-editorial-image,
   .collection-photo,
   .newsletter *,
-  .instagram-link {
+  .instagram-link,
+  .intro-editorial__visual img {
     animation: none !important;
     transition: none !important;
   }
@@ -1991,13 +1908,18 @@ footer > p,
     transform: none !important;
   }
 
+  .hero-world__scroll {
+    animation: none !important;
+  }
+
   .hero-world__scroll span {
     animation: none !important;
   }
 
   .brand-edit-item:hover,
   .concern-editorial-card:hover .concern-editorial-image,
-  .collection-card:hover .collection-photo {
+  .collection-card:hover .collection-photo,
+  .intro-editorial__visual:hover img {
     transform: none !important;
   }
 }
