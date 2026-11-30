@@ -1,291 +1,630 @@
 
-/* =========================================
+/* =====================================================
    CURATED WITH CARE BY M.
-   ADMIN.CSS
-   ADMIN PRODUCT ORGANISER
-========================================= */
+   ADMIN DASHBOARD
+   PRIVATE BOUTIQUE — VELVET EDITION
+   ===================================================== */
 
 
-/* =========================================
-   1. ADMIN BRAND SECTIONS
-========================================= */
+/* =====================================================
+   01. DESIGN TOKENS
+   ===================================================== */
 
-.admin-brand-section {
-  margin: 25px 0;
-  border: 1px solid var(--border, #e8dfd8);
-  border-radius: 12px;
-  background: #fffdfb;
-  overflow: hidden;
+:root {
+  --admin-ivory: #F7F4EE;
+  --admin-cream: #EEE8DF;
+  --admin-white: #FFFFFF;
+
+  --admin-plum: #48243D;
+  --admin-velvet: #291522;
+
+  --admin-champagne: #B9A38E;
+  --admin-taupe: #8C786A;
+
+  --admin-text: #382A32;
+  --admin-muted: #81766F;
+
+  --admin-border: rgba(72, 36, 61, 0.13);
+  --admin-soft-border: rgba(72, 36, 61, 0.07);
+
+  --admin-heading-font: "Cormorant Garamond", Georgia, serif;
+  --admin-body-font: "Montserrat", Arial, sans-serif;
 }
 
-.admin-brand-section-header {
+
+/* =====================================================
+   02. FOUNDATION
+   ===================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+
+  background: var(--admin-ivory);
+  color: var(--admin-text);
+
+  font-family: var(--admin-body-font);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--admin-champagne);
+  outline-offset: 3px;
+}
+
+
+/* =====================================================
+   03. DASHBOARD HEADER
+   ===================================================== */
+
+header {
+  position: relative;
+
+  min-height: 82px;
+  padding: 18px 6%;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  padding: 18px;
-  background: #f5f0eb;
-  border-bottom: 1px solid var(--border, #e8dfd8);
-  cursor: pointer;
-  user-select: none;
-  transition: background 0.2s ease;
+  gap: 20px;
+
+  background: var(--admin-velvet);
+  border-bottom: 1px solid rgba(185, 163, 142, 0.35);
+
+  color: var(--admin-white);
 }
 
-.admin-brand-section-header:hover {
-  background: rgba(220, 210, 198, 0.15);
-}
+.brand {
+  color: var(--admin-white);
 
-.admin-brand-title-area {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  cursor: pointer;
-}
-
-.admin-brand-title-area h2 {
-  margin: 0;
-  font-size: 17px;
+  font-family: var(--admin-heading-font);
+  font-size: 21px;
   font-weight: 500;
-  letter-spacing: 1px;
-}
-
-.admin-section-count {
-  color: #8d8178;
-  font-size: 12px;
-}
-
-.section-collapse-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 18px;
-  font-size: 12px;
-  color: #8d8177;
-  transition: transform 0.2s ease;
+  letter-spacing: 2.5px;
+  line-height: 1.3;
 }
 
 
-/* =========================================
-   2. DRAG HANDLES
-========================================= */
+/* =====================================================
+   04. BUTTONS
+   ===================================================== */
 
-.section-drag-handle,
-.product-drag-handle {
-  color: #9b8c82;
-  font-size: 22px;
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
-}
+button {
+  min-height: 43px;
+  padding: 11px 20px;
 
-.product-drag-handle {
-  flex-shrink: 0;
-}
+  border: 1px solid var(--admin-plum);
+  border-radius: 0;
 
+  background: var(--admin-plum);
+  color: var(--admin-white);
 
-/* =========================================
-   3. ADMIN SECTION ACTIONS
-========================================= */
+  font-family: var(--admin-body-font);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 
-.admin-section-actions {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.admin-section-actions button {
-  min-width: 34px;
-  min-height: 34px;
-  border: 1px solid var(--border, #e8dfd8);
-  border-radius: 6px;
-  background: #fffdfb;
-  color: #6d625b;
   cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
 }
 
-.admin-section-actions button:disabled {
-  opacity: 0.35;
+button:hover {
+  background: var(--admin-velvet);
+  border-color: var(--admin-velvet);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.55;
   cursor: not-allowed;
+  transform: none;
+}
+
+.logout-button {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.35);
+  color: var(--admin-white);
+}
+
+.logout-button:hover {
+  background: var(--admin-white);
+  border-color: var(--admin-white);
+  color: var(--admin-plum);
+}
+
+.secondary-button {
+  background: var(--admin-cream);
+  border-color: var(--admin-border);
+  color: var(--admin-plum);
+}
+
+.secondary-button:hover {
+  background: var(--admin-plum);
+  border-color: var(--admin-plum);
+  color: var(--admin-white);
 }
 
 
-/* =========================================
-   4. BRAND SECTION PRODUCTS
-========================================= */
+/* =====================================================
+   05. MAIN DASHBOARD
+   ===================================================== */
 
-.admin-brand-section-products {
-  padding: 10px;
-  min-height: 25px;
+main {
+  width: 100%;
+  max-width: 1200px;
+
+  margin: 0 auto;
+  padding: 55px 30px 90px;
 }
 
-.admin-brand-section-products[hidden] {
-  display: none !important;
+
+/* =====================================================
+   06. WELCOME HEADING
+   ===================================================== */
+
+.welcome {
+  position: relative;
+  margin-bottom: 38px;
+}
+
+.welcome::before {
+  content: "YOUR PRIVATE WORKSPACE";
+
+  display: block;
+
+  margin-bottom: 12px;
+
+  color: var(--admin-champagne);
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+}
+
+.welcome h1 {
+  margin: 0 0 9px;
+
+  color: var(--admin-plum);
+
+  font-family: var(--admin-heading-font);
+  font-size: clamp(42px, 5vw, 55px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.welcome p {
+  margin: 0;
+
+  color: var(--admin-muted);
+  font-size: 11px;
+  line-height: 1.8;
 }
 
 
-/* =========================================
-   5. PRODUCT ROWS
-========================================= */
+/* =====================================================
+   07. OVERVIEW STATISTICS
+   ===================================================== */
+
+.overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  position: relative;
+
+  min-height: 145px;
+  padding: 27px 29px;
+
+  overflow: hidden;
+
+  background: var(--admin-white);
+  border: 1px solid var(--admin-border);
+
+  box-shadow: 0 8px 25px rgba(41, 21, 34, 0.025);
+}
+
+.stat-card::after {
+  content: "";
+
+  position: absolute;
+  right: -25px;
+  bottom: -48px;
+
+  width: 125px;
+  height: 125px;
+
+  border: 1px solid rgba(185, 163, 142, 0.18);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.stat-card span {
+  display: block;
+
+  color: var(--admin-muted);
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.stat-card h2 {
+  margin: 12px 0 0;
+
+  color: var(--admin-plum);
+
+  font-family: var(--admin-heading-font);
+  font-size: 43px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+
+/* =====================================================
+   08. DASHBOARD SECTIONS
+   ===================================================== */
+
+.section {
+  margin-bottom: 24px;
+  padding: 30px;
+
+  background: var(--admin-white);
+  border: 1px solid var(--admin-border);
+
+  box-shadow: 0 8px 25px rgba(41, 21, 34, 0.025);
+}
+
+.section h2 {
+  margin: 0 0 9px;
+
+  color: var(--admin-plum);
+
+  font-family: var(--admin-heading-font);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.section > p {
+  margin: 0;
+
+  color: var(--admin-muted);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+
+/* =====================================================
+   09. MANAGEMENT ACTIONS
+   ===================================================== */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+
+  margin-top: 23px;
+}
+
+#bulk-file {
+  display: none;
+}
+
+#dashboard-message {
+  min-height: 20px;
+
+  margin-top: 15px;
+
+  color: var(--admin-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+
+/* =====================================================
+   10. PRODUCT LIST
+   ===================================================== */
+
+.product-list {
+  margin-top: 22px;
+}
 
 .product-row {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 15px 10px;
-  border-bottom: 1px solid #eee8e3;
-  background: #fffdfb;
-  transition: background 0.2s ease;
+  justify-content: space-between;
+  gap: 18px;
+
+  padding: 20px 0;
+
+  border-bottom: 1px solid var(--admin-soft-border);
 }
 
 .product-row:last-child {
   border-bottom: none;
 }
 
-.product-row.dragging {
-  opacity: 0.4;
-}
+.product-image {
+  width: 78px;
+  height: 88px;
 
-.product-row.drag-over {
-  outline: 2px dashed #b58e83;
-  outline-offset: -3px;
-  background: #f8f0ed;
-}
-
-
-/* =========================================
-   6. PRODUCT IMAGES
-========================================= */
-
-.product-row .product-image {
-  width: 65px;
-  height: 75px;
-  object-fit: contain;
-  border-radius: 6px;
-  background: #f7f3ef;
   flex-shrink: 0;
+
+  padding: 6px;
+
+  background: var(--admin-ivory);
+
+  object-fit: contain;
 }
-
-
-/* =========================================
-   7. PRODUCT DETAILS
-========================================= */
 
 .product-details {
-  display: flex;
   flex: 1;
-  min-width: 120px;
-  flex-direction: column;
-  gap: 6px;
+  min-width: 0;
 }
 
-.product-details strong {
-  font-size: 13px;
+.product-row strong {
+  display: block;
+
+  color: var(--admin-plum);
+
+  font-family: var(--admin-heading-font);
+  font-size: 21px;
   font-weight: 500;
+  line-height: 1.3;
 }
 
-.product-details small {
-  color: #887d75;
-  font-size: 11px;
-}
+.product-row small {
+  display: block;
 
+  margin-top: 5px;
 
-/* =========================================
-   8. MOVE PRODUCT SELECT
-========================================= */
-
-.product-move-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  min-width: 135px;
-}
-
-.product-move-wrapper small {
-  color: #887d75;
+  color: var(--admin-muted);
   font-size: 10px;
+  line-height: 1.7;
 }
-
-.product-move-select {
-  width: 100%;
-  min-height: 36px;
-  padding: 7px;
-  border: 1px solid var(--border, #e8dfd8);
-  border-radius: 5px;
-  background: white;
-  color: #62574f;
-  font-family: inherit;
-  font-size: 11px;
-}
-
-
-/* =========================================
-   9. PRODUCT ACTION BUTTONS
-========================================= */
 
 .product-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  align-items: center;
+  gap: 8px;
+
+  flex-shrink: 0;
 }
 
 .product-actions button {
-  min-height: 34px;
-  padding: 7px 10px;
+  min-height: 36px;
+  padding: 8px 12px;
+
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+
+/* =====================================================
+   11. EMPTY AND LOADING STATES
+   ===================================================== */
+
+.product-list:empty {
+  display: none;
+}
+
+.product-list > p {
+  color: var(--admin-muted);
   font-size: 11px;
+  line-height: 1.8;
 }
 
 
-/* =========================================
-   10. DRAG AND DROP STATES
-========================================= */
+/* =====================================================
+   12. TABLET
+   ===================================================== */
 
-.section-drop-target {
-  background: #f8f0ed;
-  outline: 2px dashed #b58e83;
-  outline-offset: -3px;
+@media (min-width: 651px) and (max-width: 900px) {
+
+  main {
+    padding: 45px 28px 75px;
+  }
+
+  header {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .section {
+    padding: 25px;
+  }
+
 }
 
-.section-dragging {
-  opacity: 0.45;
-}
 
-.section-drag-over {
-  outline: 2px dashed #b58e83;
-  outline-offset: 3px;
-}
+/* =====================================================
+   13. MOBILE
+   ===================================================== */
 
+@media (max-width: 650px) {
 
-/* =========================================
-   11. SMALL SCREEN RESPONSIVE DESIGN
-========================================= */
+  header {
+    min-height: 70px;
+    padding: 15px 18px;
+  }
 
-@media (max-width: 700px) {
+  .brand {
+    max-width: 220px;
+
+    font-size: 16px;
+    letter-spacing: 1.5px;
+  }
+
+  .logout-button {
+    min-height: 38px;
+    padding: 9px 12px;
+
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  main {
+    margin: 0 auto;
+    padding: 35px 17px 65px;
+  }
+
+  .welcome {
+    margin-bottom: 27px;
+  }
+
+  .welcome h1 {
+    font-size: 43px;
+  }
+
+  .overview {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .stat-card {
+    min-height: 120px;
+    padding: 19px 15px;
+  }
+
+  .stat-card span {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .stat-card h2 {
+    font-size: 36px;
+  }
+
+  .section {
+    margin-bottom: 17px;
+    padding: 21px 17px;
+  }
+
+  .section h2 {
+    font-size: 27px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .actions button {
+    width: 100%;
+  }
 
   .product-row {
-    flex-wrap: wrap;
     align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 13px;
+  }
+
+  .product-image {
+    width: 68px;
+    height: 82px;
   }
 
   .product-details {
-    flex-basis: calc(100% - 110px);
+    flex: 1;
+    width: calc(100% - 85px);
   }
 
-  .product-move-wrapper {
-    flex: 1;
-    min-width: 130px;
+  .product-row strong {
+    font-size: 19px;
   }
 
   .product-actions {
     width: 100%;
+    margin-left: 81px;
   }
 
   .product-actions button {
-    flex: 1;
+    flex: 1 1 auto;
   }
 
-  .admin-brand-section-header {
-    padding: 13px;
+}
+
+
+/* =====================================================
+   14. SMALL MOBILE
+   ===================================================== */
+
+@media (max-width: 380px) {
+
+  header {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .brand {
+    font-size: 14px;
+  }
+
+  .overview {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    min-height: 105px;
+  }
+
+  .product-actions {
+    margin-left: 0;
+  }
+
+}
+
+
+/* =====================================================
+   15. ACCESSIBILITY
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 
 }
