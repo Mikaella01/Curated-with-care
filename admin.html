@@ -9,104 +9,268 @@
   <title>Admin Login | Curated with Care by M.</title>
 
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#291522">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
 
   <style>
+    :root {
+      --ivory: #F7F4EE;
+      --cream: #EEE8DF;
+      --white: #FFFFFF;
+      --plum: #48243D;
+      --velvet: #291522;
+      --champagne: #B9A38E;
+      --text: #382A32;
+      --muted: #81766F;
+      --border: rgba(72, 36, 61, 0.14);
+    }
+
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
       min-height: 100vh;
+      min-height: 100svh;
+
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      background: #f8f5ef;
-      font-family: Georgia, serif;
-      color: #514943;
+
+      padding: 30px 20px;
+
+      background:
+        radial-gradient(
+          circle at 50% 40%,
+          rgba(91, 49, 77, 0.48),
+          transparent 55%
+        ),
+        var(--velvet);
+
+      color: var(--text);
+      font-family: "Montserrat", sans-serif;
     }
 
     .login-container {
+      position: relative;
+
       width: 100%;
-      max-width: 430px;
-      padding: 45px 35px;
-      background: #fffefa;
-      border: 1px solid #e9e1d8;
+      max-width: 440px;
+
+      padding: 58px 45px 48px;
+
+      background: var(--ivory);
+      border: 1px solid rgba(185, 163, 142, 0.45);
+
       text-align: center;
+
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.22);
+    }
+
+    .login-container::before {
+      content: "";
+
+      position: absolute;
+      top: 0;
+      left: 50%;
+
+      width: 75px;
+      height: 2px;
+
+      transform: translateX(-50%);
+
+      background: var(--champagne);
     }
 
     .brand {
-      font-size: 13px;
-      letter-spacing: 4px;
+      color: var(--plum);
+
+      font-family: "Cormorant Garamond", serif;
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      margin-bottom: 12px;
+    }
+
+    .brand-caption {
+      margin-top: 5px;
+
+      color: var(--champagne);
+
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+    }
+
+    .login-divider {
+      width: 38px;
+      height: 1px;
+
+      margin: 29px auto;
+
+      background: var(--champagne);
     }
 
     h1 {
-      font-size: 30px;
-      font-weight: normal;
       margin-bottom: 10px;
+
+      color: var(--plum);
+
+      font-family: "Cormorant Garamond", serif;
+      font-size: 43px;
+      font-weight: 400;
+      line-height: 1.15;
     }
 
     .subtitle {
-      font-size: 14px;
-      color: #8d8178;
-      margin-bottom: 35px;
+      margin-bottom: 36px;
+
+      color: var(--muted);
+
+      font-size: 10px;
+      line-height: 1.9;
+      letter-spacing: 1px;
     }
 
     .form-group {
+      margin-bottom: 21px;
       text-align: left;
-      margin-bottom: 20px;
     }
 
     label {
       display: block;
-      font-size: 13px;
-      margin-bottom: 8px;
+
+      margin-bottom: 9px;
+
+      color: var(--plum);
+
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
     }
 
     input {
+      display: block;
+
       width: 100%;
-      padding: 14px;
-      border: 1px solid #ded5cc;
-      background: #fff;
-      font-size: 15px;
+      min-height: 51px;
+
+      padding: 14px 15px;
+
+      border: 1px solid var(--border);
+      border-radius: 0;
+
+      background: var(--white);
+      color: var(--text);
+
+      font-family: "Montserrat", sans-serif;
+      font-size: 12px;
+
       outline: none;
+
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input::placeholder {
+      color: #A99D96;
     }
 
     input:focus {
-      border-color: #b99b91;
+      border-color: var(--plum);
+      box-shadow: 0 0 0 3px rgba(72, 36, 61, 0.06);
     }
 
     button {
       width: 100%;
+      min-height: 53px;
+
+      margin-top: 9px;
       padding: 15px;
-      border: none;
-      background: #b99b91;
-      color: white;
-      font-size: 13px;
+
+      border: 1px solid var(--plum);
+      border-radius: 0;
+
+      background: var(--plum);
+      color: var(--white);
+
+      font-family: "Montserrat", sans-serif;
+      font-size: 9px;
+      font-weight: 600;
       letter-spacing: 2px;
       text-transform: uppercase;
+
       cursor: pointer;
+
+      transition: background 0.3s ease, transform 0.3s ease;
     }
 
     button:hover {
-      background: #a8897f;
+      background: var(--velvet);
+      transform: translateY(-2px);
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--champagne);
+      outline-offset: 3px;
     }
 
     #login-message {
-      margin-top: 18px;
-      font-size: 13px;
-      line-height: 1.5;
+      min-height: 20px;
+
+      margin-top: 17px;
+
+      color: var(--plum);
+
+      font-size: 11px;
+      line-height: 1.7;
     }
 
     .back-link {
       display: inline-block;
-      margin-top: 28px;
-      color: #82756d;
-      font-size: 13px;
+
+      margin-top: 24px;
+
+      color: var(--muted);
+
+      font-size: 10px;
+      letter-spacing: 0.5px;
       text-decoration: none;
+
+      transition: color 0.3s ease;
+    }
+
+    .back-link:hover {
+      color: var(--plum);
+    }
+
+    @media (max-width: 480px) {
+      .login-container {
+        padding: 48px 25px 40px;
+      }
+
+      h1 {
+        font-size: 39px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -115,7 +279,10 @@
 
   <main class="login-container">
 
-    <div class="brand">Curated with Care by M.</div>
+    <div class="brand">Curated with Care</div>
+    <p class="brand-caption">BY M.</p>
+
+    <div class="login-divider"></div>
 
     <h1>Welcome Back</h1>
 
@@ -127,20 +294,24 @@
 
       <div class="form-group">
         <label for="admin-email">Email Address</label>
+
         <input
           type="email"
           id="admin-email"
           placeholder="Your email address"
+          autocomplete="username"
           required
         >
       </div>
 
       <div class="form-group">
         <label for="admin-password">Password</label>
+
         <input
           type="password"
           id="admin-password"
           placeholder="Your password"
+          autocomplete="current-password"
           required
         >
       </div>
@@ -149,7 +320,7 @@
         Sign In
       </button>
 
-      <p id="login-message" role="status"></p>
+      <p id="login-message" role="status" aria-live="polite"></p>
 
     </form>
 
