@@ -1,357 +1,633 @@
- 
-    .checkout-page {
-      max-width: 1160px;
-      margin: 55px auto;
-      padding: 25px;
-      color: #756963;
-    }
 
-    .checkout-heading {
-      text-align: center;
-      margin-bottom: 55px;
-    }
+/* =====================================================
+   CURATED WITH CARE BY M.
+   CHECKOUT.CSS — LUXURY EDITORIAL CHECKOUT
+   ===================================================== */
 
-    .checkout-heading .eyebrow {
-      font-size: 10px;
-      letter-spacing: 3px;
-      color: #987b75;
-    }
 
-    .checkout-heading h1 {
-      font-family: Georgia, serif;
-      font-weight: normal;
-      font-size: 40px;
-      color: #655650;
-      margin: 17px 0;
-    }
+/* =====================================================
+   01. FOUNDATION
+===================================================== */
 
-    .checkout-heading .subtitle {
-      font-family: Georgia, serif;
-      font-size: 16px;
-      font-style: italic;
-      color: #987b75;
-    }
+:root {
+  --checkout-ivory: #F7F4EE;
+  --checkout-cream: #EEE8DF;
+  --checkout-white: #FFFFFF;
+  --checkout-plum: #48243D;
+  --checkout-velvet: #291522;
+  --checkout-champagne: #B9A38E;
+  --checkout-text: #382A32;
+  --checkout-muted: #81766F;
+  --checkout-border: rgba(72, 36, 61, 0.14);
+  --checkout-shadow: 0 18px 50px rgba(41, 21, 34, 0.055);
+}
 
-    .checkout-layout {
-      display: grid;
-      grid-template-columns: 1.2fr 0.85fr;
-      gap: 65px;
-      align-items: start;
-    }
+body {
+  background: var(--checkout-ivory);
+  color: var(--checkout-text);
+  font-family: 'Montserrat', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
 
-    .checkout-section {
-      margin-bottom: 42px;
-    }
+.checkout-page {
+  width: min(1200px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 85px 0 110px;
+}
 
-    .checkout-section h2,
-    .order-summary h2 {
-      font-family: Georgia, serif;
-      font-size: 24px;
-      font-weight: normal;
-      color: #655650;
-      margin-bottom: 22px;
-    }
 
-    .checkout-section-intro {
-      font-size: 12px;
-      line-height: 1.8;
-      color: #98877f;
-      margin-top: -12px;
-      margin-bottom: 20px;
-    }
+/* =====================================================
+   02. EDITORIAL HEADING
+===================================================== */
 
-    .checkout-form label {
-      display: block;
-      font-size: 11px;
-      margin: 17px 0 8px;
-      letter-spacing: 0.7px;
-      color: #756963;
-    }
+.checkout-heading {
+  max-width: 720px;
+  margin: 0 auto 75px;
+  text-align: center;
+}
 
-    .checkout-form input,
-    .checkout-form textarea {
-      width: 100%;
-      padding: 15px;
-      border: 1px solid #e1d5cc;
-      background: #fffdfa;
-      color: #756963;
-      font-family: inherit;
-      font-size: 14px;
-      box-sizing: border-box;
-      border-radius: 2px;
-      transition: border-color 0.2s;
-    }
+.checkout-heading .eyebrow {
+  margin: 0 0 18px;
+  color: var(--checkout-champagne);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
 
-    .checkout-form input:focus,
-    .checkout-form textarea:focus {
-      outline: none;
-      border-color: #a98285;
-    }
+.checkout-heading h1 {
+  margin: 0;
+  color: var(--checkout-plum);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(45px, 6vw, 70px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+}
 
-    .checkout-form input::placeholder,
-    .checkout-form textarea::placeholder {
-      color: #b9aaa1;
-    }
+.checkout-heading .subtitle {
+  margin: 18px 0 0;
+  color: var(--checkout-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
 
-    .checkout-form textarea {
-      min-height: 105px;
-      resize: vertical;
-    }
 
-    .checkout-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
+/* =====================================================
+   03. CHECKOUT LAYOUT
+===================================================== */
 
-    .checkout-note {
-      background: #fbf7f4;
-      border-left: 2px solid #c8b8ad;
-      padding: 17px 19px;
-      font-size: 12px;
-      line-height: 1.8;
-      color: #897c74;
-    }
+.checkout-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 370px;
+  align-items: start;
+  gap: 65px;
+}
 
-    /* GIFT OPTION */
+.checkout-form {
+  min-width: 0;
+}
 
-    .gift-option {
-      background: #fbf7f4;
-      border: 1px solid #eaded7;
-      padding: 22px;
-    }
 
-    .gift-checkbox-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
+/* =====================================================
+   04. FORM SECTIONS
+===================================================== */
 
-    .gift-checkbox-row input {
-      width: 17px;
-      height: 17px;
-      margin-top: 3px;
-      accent-color: #986b72;
-      flex-shrink: 0;
-    }
+.checkout-section {
+  margin-bottom: 35px;
+  padding: 32px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(72, 36, 61, 0.07);
+}
 
-    .gift-checkbox-row label {
-      margin: 0;
-      font-size: 13px;
-      letter-spacing: 0;
-      line-height: 1.6;
-      cursor: pointer;
-    }
+.checkout-section h2 {
+  margin: 0;
+  color: var(--checkout-plum);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 29px;
+  font-weight: 500;
+}
 
-    .gift-description {
-      font-size: 12px;
-      color: #98877f;
-      line-height: 1.8;
-      margin: 10px 0 0 29px;
-    }
+.checkout-section-intro {
+  margin: 9px 0 25px;
+  color: var(--checkout-muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
 
-    .gift-message-area {
-      display: none;
-      margin-top: 20px;
-      padding-top: 17px;
-      border-top: 1px solid #e8dcd5;
-    }
+.checkout-section > label,
+.checkout-row label,
+.gift-message-area > label {
+  display: block;
+  margin: 22px 0 9px;
+  color: var(--checkout-text);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
 
-    .gift-message-area.visible {
-      display: block;
-    }
+.checkout-section input:not([type="checkbox"]),
+.checkout-section textarea {
+  display: block;
+  width: 100%;
+  min-height: 49px;
+  padding: 13px 15px;
+  border: 1px solid var(--checkout-border);
+  border-radius: 0;
+  outline: none;
+  background: var(--checkout-white);
+  color: var(--checkout-text);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
 
-    .gift-message-area label {
-      margin-top: 0;
-    }
+.checkout-section input::placeholder,
+.checkout-section textarea::placeholder {
+  color: #A99D96;
+  opacity: 1;
+}
 
-    .gift-message-hint {
-      font-size: 11px;
-      color: #a18f86;
-      margin-top: 8px;
-      line-height: 1.6;
-    }
+.checkout-section input:focus,
+.checkout-section textarea:focus {
+  border-color: var(--checkout-champagne);
+  box-shadow: 0 0 0 3px rgba(185, 163, 142, 0.12);
+}
 
-    /* ORDER SUMMARY */
+.checkout-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
 
-    .order-summary {
-      background: #f5f1e9;
-      padding: 32px;
-      height: fit-content;
-      border: 1px solid #e8ded5;
-    }
+.checkout-row > div {
+  min-width: 0;
+}
 
-    .order-summary h2 {
-      margin-top: 0;
-      padding-bottom: 18px;
-      border-bottom: 1px solid #ded1c7;
-    }
+.checkout-row label {
+  margin-top: 22px;
+}
 
-    .checkout-product {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      padding: 18px 0;
-      border-bottom: 1px solid #e1d5cc;
-    }
 
-    .checkout-product img {
-      width: 88px;
-      height: 105px;
-      object-fit: contain;
-      background: #fffdfa;
-      padding: 5px;
-      box-sizing: border-box;
-      flex-shrink: 0;
-    }
+/* =====================================================
+   05. GIFT OPTION
+===================================================== */
 
-    .checkout-product-info {
-      flex: 1;
-      font-size: 12px;
-      min-width: 0;
-    }
+.gift-option {
+  margin-top: 22px;
+  padding: 23px;
+  background: var(--checkout-ivory);
+  border: 1px solid var(--checkout-border);
+}
 
-    .checkout-product-info p {
-      margin: 6px 0;
-      line-height: 1.5;
-    }
+.gift-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 
-    .checkout-product-info .product-name {
-      font-family: Georgia, serif;
-      font-size: 15px;
-      color: #655650;
-    }
+.gift-checkbox-row input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--checkout-plum);
+  cursor: pointer;
+}
 
-    .checkout-product-info .product-brand {
-      font-size: 10px;
-      letter-spacing: 1px;
-      color: #987b75;
-      text-transform: uppercase;
-    }
+.gift-checkbox-row label {
+  color: var(--checkout-plum);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
 
-    .checkout-totals {
-      margin-top: 25px;
-      font-size: 13px;
-    }
+.gift-description {
+  margin: 13px 0 0 29px;
+  color: var(--checkout-muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
 
-    .checkout-total-line {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 16px 0;
-    }
+.gift-message-area {
+  display: none;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--checkout-border);
+}
 
-    .checkout-grand-total {
-      border-top: 1px solid #c8b8ad;
-      padding-top: 22px;
-      margin-top: 22px;
-      font-family: Georgia, serif;
-      font-size: 19px;
-      color: #655650;
-    }
+.gift-message-area.visible {
+  display: block;
+  animation: giftMessageAppear 0.35s ease both;
+}
 
-    .checkout-button {
-      display: block;
-      width: 100%;
-      padding: 17px;
-      margin-top: 28px;
-      border: none;
-      background: #986b72;
-      color: white;
-      letter-spacing: 2px;
-      cursor: pointer;
-      font-size: 11px;
-      font-family: inherit;
-      text-align: center;
-      box-sizing: border-box;
-      transition: background 0.3s;
-    }
+@keyframes giftMessageAppear {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
 
-    .checkout-button:hover {
-      background: #756963;
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-    .checkout-back {
-      display: block;
-      text-align: center;
-      margin-top: 25px;
-      color: #756963;
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      text-decoration: none;
-    }
+.gift-message-area > label {
+  margin-top: 0;
+}
 
-    .checkout-back:hover {
-      color: #986b72;
-    }
+.checkout-section textarea {
+  min-height: 115px;
+  resize: vertical;
+  line-height: 1.7;
+}
 
-    .checkout-message {
-      font-size: 12px;
-      line-height: 1.9;
-      color: #897c74;
-      margin-top: 12px;
-    }
+.gift-message-hint {
+  margin: 9px 0 0;
+  color: var(--checkout-muted);
+  font-size: 9px;
+}
 
-    .checkout-empty {
-      font-size: 13px;
-      line-height: 1.8;
-      color: #897c74;
-    }
 
-    .checkout-empty a {
-      color: #986b72;
-    }
+/* =====================================================
+   06. DELIVERY AND PAYMENT NOTES
+===================================================== */
 
-    .checkout-footer-note {
-      text-align: center;
-      margin-top: 35px;
-      font-family: Georgia, serif;
-      font-size: 14px;
-      font-style: italic;
-      color: #987b75;
-    }
+.checkout-note {
+  margin-top: 20px;
+  padding: 19px 21px;
+  background: var(--checkout-ivory);
+  border-left: 2px solid var(--checkout-champagne);
+  color: var(--checkout-muted);
+  font-size: 10px;
+  line-height: 1.9;
+}
 
-    @media (max-width: 750px) {
-      .checkout-page {
-        margin: 25px auto;
-        padding: 18px;
-      }
 
-      .checkout-heading {
-        margin-bottom: 38px;
-      }
+/* =====================================================
+   07. SUBMIT BUTTON
+===================================================== */
 
-      .checkout-heading h1 {
-        font-size: 31px;
-      }
+.checkout-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 58px;
+  margin-top: 10px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 0;
+  background: var(--checkout-plum);
+  color: var(--checkout-white);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
 
-      .checkout-layout {
-        grid-template-columns: 1fr;
-        gap: 35px;
-      }
+.checkout-button:hover {
+  background: var(--checkout-velvet);
+  transform: translateY(-2px);
+}
 
-      .order-summary {
-        padding: 22px;
-      }
+.checkout-message {
+  color: var(--checkout-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
 
-      .checkout-section {
-        margin-bottom: 35px;
-      }
-    }
 
-    @media (max-width: 420px) {
-      .checkout-row {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
+/* =====================================================
+   08. ORDER SUMMARY
+===================================================== */
 
-      .checkout-product img {
-        width: 75px;
-        height: 95px;
-      }
+.order-summary {
+  position: sticky;
+  top: 30px;
+  padding: 32px 28px;
+  background: var(--checkout-cream);
+  border: 1px solid rgba(72, 36, 61, 0.08);
+  box-shadow: var(--checkout-shadow);
+}
 
-      .gift-option {
-        padding: 17px;
-      }
-    }
-      
+.order-summary h2 {
+  margin: 0 0 27px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid var(--checkout-border);
+  color: var(--checkout-plum);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 31px;
+  font-weight: 500;
+}
+
+
+/* =====================================================
+   09. ORDER PRODUCTS
+===================================================== */
+
+#checkoutItems {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.checkout-product {
+  display: grid;
+  grid-template-columns: 83px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--checkout-border);
+}
+
+.checkout-product img {
+  display: block;
+  width: 83px;
+  height: 100px;
+  padding: 7px;
+  background: var(--checkout-white);
+  border: 1px solid rgba(72, 36, 61, 0.06);
+  object-fit: contain;
+}
+
+.checkout-product-info {
+  min-width: 0;
+}
+
+.checkout-product-info .product-brand {
+  margin: 0 0 7px;
+  color: var(--checkout-champagne);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+.checkout-product-info .product-name {
+  margin: 0;
+  color: var(--checkout-plum);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.checkout-product-info p:not(.product-brand):not(.product-name) {
+  margin: 7px 0 0;
+  color: var(--checkout-muted);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.checkout-product-info p:last-child {
+  color: var(--checkout-text);
+  font-weight: 600;
+}
+
+
+/* =====================================================
+   10. EMPTY ORDER
+===================================================== */
+
+.checkout-empty {
+  padding: 15px 0 25px;
+  color: var(--checkout-muted);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.checkout-empty a {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--checkout-plum);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+
+/* =====================================================
+   11. ORDER TOTALS
+===================================================== */
+
+.checkout-totals {
+  margin-top: 23px;
+}
+
+.checkout-total-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 16px 0;
+  color: var(--checkout-muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.checkout-total-line span:last-child {
+  color: var(--checkout-text);
+  text-align: right;
+}
+
+.checkout-grand-total {
+  margin-top: 23px;
+  padding-top: 20px;
+  border-top: 1px solid var(--checkout-border);
+  color: var(--checkout-plum);
+}
+
+.checkout-grand-total span:first-child {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+}
+
+.checkout-grand-total span:last-child {
+  color: var(--checkout-plum);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+
+/* =====================================================
+   12. RETURN LINK AND SIGNATURE
+===================================================== */
+
+.checkout-back {
+  display: block;
+  margin-top: 28px;
+  padding: 15px 0;
+  border-top: 1px solid var(--checkout-border);
+  color: var(--checkout-plum);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  transition: color 0.3s ease;
+}
+
+.checkout-back:hover {
+  color: var(--checkout-champagne);
+}
+
+.checkout-footer-note {
+  margin: 15px 0 0;
+  color: var(--checkout-muted);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-style: italic;
+  text-align: center;
+}
+
+
+/* =====================================================
+   13. TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+
+  .checkout-layout {
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 30px;
+  }
+
+  .checkout-section {
+    padding: 26px;
+  }
+
+  .order-summary {
+    padding: 27px 22px;
+  }
+
+}
+
+
+/* =====================================================
+   14. MOBILE
+===================================================== */
+
+@media (max-width: 650px) {
+
+  .checkout-page {
+    width: calc(100% - 36px);
+    padding: 60px 0 75px;
+  }
+
+  .checkout-heading {
+    margin-bottom: 45px;
+  }
+
+  .checkout-heading .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2.3px;
+  }
+
+  .checkout-heading h1 {
+    font-size: 46px;
+  }
+
+  .checkout-heading .subtitle {
+    font-size: 11px;
+  }
+
+  .checkout-layout {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .checkout-section {
+    margin-bottom: 23px;
+    padding: 23px 19px;
+  }
+
+  .checkout-section h2 {
+    font-size: 26px;
+  }
+
+  .checkout-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .checkout-section input:not([type="checkbox"]) {
+    min-height: 47px;
+  }
+
+  .gift-option {
+    padding: 18px;
+  }
+
+  .order-summary {
+    position: static;
+    padding: 26px 22px;
+  }
+
+  .order-summary h2 {
+    font-size: 29px;
+  }
+
+  .checkout-button {
+    min-height: 55px;
+    font-size: 8px;
+    letter-spacing: 1.1px;
+  }
+
+}
+
+
+/* =====================================================
+   15. SMALL MOBILE
+===================================================== */
+
+@media (max-width: 380px) {
+
+  .checkout-page {
+    width: calc(100% - 28px);
+  }
+
+  .checkout-heading h1 {
+    font-size: 40px;
+  }
+
+  .checkout-section {
+    padding: 20px 16px;
+  }
+
+  .order-summary {
+    padding: 23px 17px;
+  }
+
+  .checkout-product {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .checkout-product img {
+    width: 72px;
+    height: 88px;
+  }
+
+}
+
+
+/* =====================================================
+   16. ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}
