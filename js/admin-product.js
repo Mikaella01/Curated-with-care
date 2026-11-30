@@ -200,61 +200,32 @@ function getVariantDatabaseData() {
 }
 
 
+
 /* =========================================
-   3B. CREATE VARIATION EDITOR
+   3B. USE EXISTING HTML VARIATION EDITOR
 ========================================= */
 
 function createVariantEditor() {
 
-  if (document.getElementById("variant-editor")) return;
+  // Use the existing elements in admin-product.html.
+  const section = document.getElementById("variants-section");
+  const list = document.getElementById("variant-list");
+  const addButton = document.getElementById("add-variant");
 
-  const firstSection = productForm.querySelector(".form-section");
-
-  if (!firstSection) {
+  if (!section || !list || !addButton) {
     throw new Error(
-      "Could not find the product form section for the variant editor."
+      "The product variation section could not be found. Please check admin-product.html."
     );
   }
 
-  const section = document.createElement("section");
+  // Attach the Add Variation listener only once.
+  if (addButton.dataset.listenerAttached !== "true") {
 
-  section.className = "form-section";
-  section.id = "variant-editor";
+    addButton.dataset.listenerAttached = "true";
 
-  section.style.marginTop = "25px";
+    addButton.addEventListener("click", function(event) {
 
-  section.innerHTML = `
-    <h2>Product Variations</h2>
-
-    <p style="color:#777; line-height:1.6;">
-      Add different sizes or versions of this product.
-      Each variation can have its own price and photograph.
-    </p>
-
-    <div id="variant-list"></div>
-
-    <button
-      type="button"
-      id="add-variant-button"
-      style="
-        margin-top:18px;
-        padding:12px 20px;
-        border:1px solid #c9b9ae;
-        background:#f7f2ed;
-        color:#51443d;
-        cursor:pointer;
-        border-radius:5px;
-      "
-    >
-      + Add Product Variation
-    </button>
-  `;
-
-  firstSection.after(section);
-
-  document
-    .getElementById("add-variant-button")
-    .addEventListener("click", function() {
+      event.preventDefault();
 
       productVariants.push(createVariant());
 
@@ -263,13 +234,14 @@ function createVariantEditor() {
       markAsChanged();
 
     });
+  }
 
   renderVariantEditor();
 }
 
 
 /* =========================================
-   3C. RENDER VARIATION EDITOR
+   3C. RENDER PRODUCT VARIATIONS
 ========================================= */
 
 function clearVariantPreviewUrls() {
@@ -297,10 +269,9 @@ function renderVariantEditor() {
     const empty = document.createElement("p");
 
     empty.textContent =
-      "No variations added. You can add variations such as 30ml, 50ml or 100ml.";
+      "No variations added yet. You can add different sizes, versions or product options here.";
 
-    empty.style.color = "#888";
-    empty.style.padding = "15px 0";
+    empty.className = "variant-empty-message";
 
     list.appendChild(empty);
 
@@ -312,57 +283,31 @@ function renderVariantEditor() {
 
     const card = document.createElement("div");
 
-    card.style.cssText = `
-      border:1px solid #e5ddd6;
-      padding:18px;
-      margin-top:16px;
-      border-radius:8px;
-      background:#fffdfa;
-    `;
+    card.className = "variant-card";
 
 
     const heading = document.createElement("h3");
 
     heading.textContent = "Variation " + (index + 1);
 
-    heading.style.cssText = `
-      margin:0 0 15px;
-      font-size:16px;
-      color:#51443d;
-    `;
-
     card.appendChild(heading);
 
 
-    function createField(labelText, value, placeholder, type) {
+    function createField(labelText, value, placeholder, type, property) {
 
       const wrapper = document.createElement("div");
 
-      wrapper.style.marginBottom = "14px";
+      wrapper.className = "variant-field";
 
       const label = document.createElement("label");
 
       label.textContent = labelText;
-
-      label.style.cssText = `
-        display:block;
-        margin-bottom:6px;
-        font-weight:500;
-      `;
 
       const input = document.createElement("input");
 
       input.type = type || "text";
       input.value = value ?? "";
       input.placeholder = placeholder || "";
-
-      input.style.cssText = `
-        width:100%;
-        padding:11px;
-        border:1px solid #ded5ce;
-        border-radius:5px;
-        box-sizing:border-box;
-      `;
 
       if (input.type === "number") {
         input.min = "0";
@@ -371,13 +316,7 @@ function renderVariantEditor() {
 
       input.addEventListener("input", function() {
 
-        if (type === "number") {
-          variant.price = input.value;
-        } else if (labelText === "Variation name") {
-          variant.name = input.value;
-        } else {
-          variant.size = input.value;
-        }
+        variant[property] = input.value;
 
         markAsChanged();
 
@@ -396,7 +335,8 @@ function renderVariantEditor() {
       "Variation name",
       variant.name,
       "Example: Standard, Refill, Gift Set",
-      "text"
+      "text",
+      "name"
     );
 
 
@@ -404,7 +344,8 @@ function renderVariantEditor() {
       "Size",
       variant.size,
       "Example: 30ml, 50ml, 100ml",
-      "text"
+      "text",
+      "size"
     );
 
 
@@ -412,7 +353,8 @@ function renderVariantEditor() {
       "Price",
       variant.price,
       "Enter variation price",
-      "number"
+      "number",
+      "price"
     );
 
 
@@ -420,31 +362,17 @@ function renderVariantEditor() {
 
     const imageUrlWrapper = document.createElement("div");
 
-    imageUrlWrapper.style.marginBottom = "14px";
+    imageUrlWrapper.className = "variant-field";
 
     const imageUrlLabel = document.createElement("label");
 
     imageUrlLabel.textContent = "Variation photograph URL";
-
-    imageUrlLabel.style.cssText = `
-      display:block;
-      margin-bottom:6px;
-      font-weight:500;
-    `;
 
     const imageUrlInput = document.createElement("input");
 
     imageUrlInput.type = "url";
     imageUrlInput.value = variant.image || "";
     imageUrlInput.placeholder = "Paste an image URL (optional)";
-
-    imageUrlInput.style.cssText = `
-      width:100%;
-      padding:11px;
-      border:1px solid #ded5ce;
-      border-radius:5px;
-      box-sizing:border-box;
-    `;
 
     imageUrlInput.addEventListener("input", function() {
 
@@ -454,10 +382,12 @@ function renderVariantEditor() {
         variant.file = null;
       }
 
-      renderVariantEditor();
-
       markAsChanged();
 
+    });
+
+    imageUrlInput.addEventListener("change", function() {
+      renderVariantEditor();
     });
 
     imageUrlWrapper.appendChild(imageUrlLabel);
@@ -466,31 +396,20 @@ function renderVariantEditor() {
     card.appendChild(imageUrlWrapper);
 
 
-    /* VARIATION IMAGE FILE */
+    /* VARIATION IMAGE UPLOAD */
+
+    const uploadWrapper = document.createElement("div");
+
+    uploadWrapper.className = "variant-field";
 
     const uploadLabel = document.createElement("label");
 
     uploadLabel.textContent = "Upload a separate photograph";
 
-    uploadLabel.style.cssText = `
-      display:block;
-      margin-bottom:6px;
-      font-weight:500;
-    `;
-
-    card.appendChild(uploadLabel);
-
-
     const fileInput = document.createElement("input");
 
     fileInput.type = "file";
     fileInput.accept = "image/*";
-
-    fileInput.style.cssText = `
-      display:block;
-      margin-bottom:12px;
-      max-width:100%;
-    `;
 
     fileInput.addEventListener("change", function() {
 
@@ -519,7 +438,10 @@ function renderVariantEditor() {
 
     });
 
-    card.appendChild(fileInput);
+    uploadWrapper.appendChild(uploadLabel);
+    uploadWrapper.appendChild(fileInput);
+
+    card.appendChild(uploadWrapper);
 
 
     /* VARIATION IMAGE PREVIEW */
@@ -546,15 +468,7 @@ function renderVariantEditor() {
       preview.src = previewSource;
       preview.alt = "Variation photograph";
 
-      preview.style.cssText = `
-        display:block;
-        width:120px;
-        height:120px;
-        object-fit:cover;
-        border-radius:6px;
-        margin:10px 0;
-        border:1px solid #e5ddd6;
-      `;
+      preview.className = "variant-image-preview";
 
       preview.onerror = function() {
         preview.style.display = "none";
@@ -572,15 +486,7 @@ function renderVariantEditor() {
     removeButton.type = "button";
     removeButton.textContent = "Remove Variation";
 
-    removeButton.style.cssText = `
-      margin-top:12px;
-      padding:9px 14px;
-      border:1px solid #d7b9b2;
-      background:#fff8f6;
-      color:#8a5149;
-      cursor:pointer;
-      border-radius:5px;
-    `;
+    removeButton.className = "variant-remove-button";
 
     removeButton.addEventListener("click", function() {
 
@@ -599,7 +505,6 @@ function renderVariantEditor() {
   });
 
 }
-
 
 /* =========================================
    4. GALLERY ITEM HELPERS
