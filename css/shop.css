@@ -1,561 +1,705 @@
 
-/* =========================================
+/* =====================================================
    CURATED WITH CARE BY M.
-   SHOP.CSS
-   LUXURY BEAUTY EDITORIAL
-========================================= */
+   SHOP.CSS — THE BEAUTY EDIT
+   Warm porcelain • Royal plum • Champagne details
+   ===================================================== */
 
 
-/* =========================================
-   1. SHOP INTRODUCTION
-========================================= */
+/* =====================================================
+   01. SHOP PAGE FOUNDATION
+   ===================================================== */
+
+:root {
+  --shop-ivory: #F7F4EE;
+  --shop-cream: #EEE8DF;
+  --shop-white: #FFFFFF;
+  --shop-plum: #48243D;
+  --shop-velvet: #291522;
+  --shop-champagne: #B9A38E;
+  --shop-text: #382A32;
+  --shop-muted: #81766F;
+  --shop-border: rgba(72, 36, 61, 0.14);
+  --shop-transition: 0.35s cubic-bezier(.22, 1, .36, 1);
+}
+
+body {
+  background: var(--shop-ivory);
+  color: var(--shop-text);
+}
+
+main {
+  overflow: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+
+/* =====================================================
+   02. EDITORIAL INTRODUCTIONS
+   ===================================================== */
+
+main > .intro {
+  position: relative;
+  padding: clamp(90px, 12vw, 155px) 24px;
+  background: var(--shop-ivory);
+  text-align: center;
+}
+
+main > .intro:first-child {
+  padding-top: clamp(100px, 13vw, 165px);
+  padding-bottom: clamp(90px, 11vw, 135px);
+}
+
+main > .intro:last-child {
+  padding-top: clamp(85px, 10vw, 125px);
+  padding-bottom: clamp(95px, 12vw, 145px);
+  background: var(--shop-cream);
+}
+
+main > .intro .eyebrow {
+  display: block;
+  margin-bottom: 24px;
+  color: var(--shop-champagne);
+  font-family: var(--body-font, 'Montserrat', sans-serif);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  line-height: 1.8;
+}
+
+main > .intro h1,
+main > .intro h2 {
+  max-width: 850px;
+  margin: 0 auto;
+  color: var(--shop-plum);
+  font-family: var(--heading-font, 'Cormorant Garamond', serif);
+  font-size: clamp(43px, 7vw, 78px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+main > .intro h1 em,
+main > .intro h2 em {
+  color: var(--shop-champagne);
+  font-weight: 400;
+}
+
+main > .intro p {
+  max-width: 470px;
+  margin: 25px auto 32px;
+  color: var(--shop-muted);
+  font-family: var(--body-font, 'Montserrat', sans-serif);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 2.1;
+}
+
+main > .intro .primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 14px 27px;
+  border: 1px solid var(--shop-plum);
+  background: var(--shop-plum);
+  color: var(--shop-white);
+  font-family: var(--body-font, 'Montserrat', sans-serif);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+  transition:
+    background var(--shop-transition),
+    color var(--shop-transition),
+    border-color var(--shop-transition),
+    transform var(--shop-transition);
+}
+
+main > .intro .primary-button:hover {
+  border-color: var(--shop-velvet);
+  background: var(--shop-velvet);
+  transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   03. MAIN SHOP SECTION
+   ===================================================== */
 
 #shop {
-  padding-top: 55px;
-  padding-bottom: 100px;
+  position: relative;
+  padding: 45px clamp(20px, 6vw, 90px) 110px;
+  background: var(--shop-ivory);
+  scroll-margin-top: 100px;
 }
 
 #shop .section-heading {
-  margin-bottom: 38px;
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+#shop .section-heading > div {
+  max-width: 650px;
+}
+
+#shop .section-heading .eyebrow {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--shop-champagne);
+  font-family: var(--body-font, 'Montserrat', sans-serif);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
 }
 
 #shop .section-heading h2 {
-  margin-bottom: 12px;
+  margin: 0;
+  color: var(--shop-plum);
+  font-family: var(--heading-font, 'Cormorant Garamond', serif);
+  font-size: clamp(42px, 6vw, 64px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+#shop .section-heading h2 em {
+  color: var(--shop-champagne);
+  font-weight: 400;
+}
+
+#shop .section-heading p {
+  margin-top: 17px;
+  color: var(--shop-muted);
+  font-family: var(--body-font, 'Montserrat', sans-serif);
+  font-size: 11px;
+  line-height: 1.9;
 }
 
 
-/* =========================================
-   2. SHOP NAVIGATION
-========================================= */
+/* =====================================================
+   04. DISCOVERY NAVIGATION
+   ===================================================== */
 
 .shop-navigation {
   display: flex;
-  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 12px 25px;
-
-  border-bottom: 1px solid var(--border);
-
-  margin-bottom: 35px;
+  flex-wrap: wrap;
+  gap: 12px 34px;
+  margin: 0 auto 36px;
+  padding: 0 0 19px;
+  border-bottom: 1px solid var(--shop-border);
 }
 
 .shop-tab {
   position: relative;
-
-  appearance: none;
-  border: none;
-  border-radius: 0;
-
+  padding: 10px 2px;
+  border: 0;
   background: transparent;
-
-  padding: 14px 3px;
-
-  color: var(--muted);
-
-  font-family: inherit;
-  font-size: 10px;
+  color: var(--shop-muted);
+  font-family: var(--body-font, 'Montserrat', sans-serif);
+  font-size: 9px;
   font-weight: 500;
-  letter-spacing: 1.2px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-
   cursor: pointer;
-
-  transition:
-    color 0.3s ease,
-    border-color 0.3s ease;
+  transition: color var(--shop-transition);
 }
 
 .shop-tab::after {
-  content: "";
-
   position: absolute;
+  right: 0;
+  bottom: -20px;
   left: 0;
-  bottom: -1px;
-
-  width: 0;
   height: 2px;
-
-  background: var(--deep-rose);
-
-  transition: width 0.35s ease;
+  background: var(--shop-plum);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--shop-transition);
 }
 
-.shop-tab.active,
-.shop-tab:hover {
-  color: var(--deep-rose);
+.shop-tab:hover,
+.shop-tab.active {
+  color: var(--shop-plum);
 }
 
-.shop-tab.active::after,
-.shop-tab:hover::after {
-  width: 100%;
+.shop-tab.active::after {
+  transform: scaleX(1);
 }
 
 
-/* =========================================
-   3. FILTER SECTIONS
-========================================= */
+/* =====================================================
+   05. FILTER SECTIONS
+   ===================================================== */
 
 .shop-filter-section {
-  margin-bottom: 28px;
-  animation: filterReveal 0.35s ease both;
+  max-width: 1050px;
+  margin: 0 auto 28px;
+  padding: 25px 28px;
+  border: 1px solid var(--shop-border);
+  background: rgba(255, 255, 255, 0.48);
+  animation: shopFilterIn 0.35s ease both;
 }
 
 .filter-heading {
   display: block;
-
-  color: var(--deep-rose);
-
+  margin-bottom: 18px;
+  color: var(--shop-champagne);
+  font-family: var(--body-font, 'Montserrat', sans-serif);
   font-size: 9px;
   font-weight: 600;
-  letter-spacing: 2px;
-
-  margin-bottom: 15px;
+  letter-spacing: 0.18em;
+  text-align: center;
 }
 
 .filters {
   display: flex;
-  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
+  flex-wrap: wrap;
   gap: 9px;
 }
 
 .filter {
-  appearance: none;
-
-  border: 1px solid var(--border);
-  border-radius: 2px;
-
+  min-height: 34px;
+  padding: 9px 15px;
+  border: 1px solid var(--shop-border);
+  border-radius: 0;
   background: transparent;
-
-  color: var(--muted);
-
-  padding: 10px 16px;
-
-  font-family: inherit;
-  font-size: 10px;
+  color: var(--shop-muted);
+  font-family: var(--body-font, 'Montserrat', sans-serif);
+  font-size: 9px;
   font-weight: 400;
-  letter-spacing: 0.3px;
-
+  letter-spacing: 0.04em;
   cursor: pointer;
-
   transition:
-    background 0.3s ease,
-    color 0.3s ease,
-    border-color 0.3s ease,
-    transform 0.3s ease;
+    background var(--shop-transition),
+    color var(--shop-transition),
+    border-color var(--shop-transition);
 }
 
 .filter:hover {
-  border-color: var(--dusty-rose);
-  color: var(--deep-rose);
-  transform: translateY(-2px);
+  border-color: var(--shop-plum);
+  color: var(--shop-plum);
 }
 
 .filter.active {
-  background: var(--deep-rose);
-  border-color: var(--deep-rose);
-  color: var(--white);
+  border-color: var(--shop-plum);
+  background: var(--shop-plum);
+  color: var(--shop-white);
 }
 
 
-/* =========================================
-   4. SEARCH AND SORT
-========================================= */
+/* =====================================================
+   06. SEARCH AND SORT
+   ===================================================== */
 
 .shop-tools {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-
-  margin: 42px 0 32px;
+  max-width: 1050px;
+  margin: 38px auto 25px;
 }
 
 .shop-tools input,
 .shop-tools select {
-  min-height: 47px;
-
-  background: rgba(248, 245, 239, 0.75);
-
-  border: 1px solid var(--border);
-  border-radius: 2px;
-
-  padding: 13px 16px;
-
-  color: var(--dark);
-
-  font-family: inherit;
-  font-size: 11px;
-  letter-spacing: 0.2px;
-
+  min-height: 45px;
+  border: 1px solid var(--shop-border);
+  border-radius: 0;
+  outline: none;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--shop-text);
+  font-family: var(--body-font, 'Montserrat', sans-serif);
+  font-size: 10px;
   transition:
-    border-color 0.3s ease,
-    background 0.3s ease,
-    box-shadow 0.3s ease;
+    border-color var(--shop-transition),
+    background var(--shop-transition);
 }
 
 .shop-tools input {
   flex: 1;
-  min-width: 0;
+  max-width: 430px;
+  padding: 0 16px;
 }
 
 .shop-tools input::placeholder {
-  color: var(--muted);
-  opacity: 0.8;
+  color: #A49A92;
 }
 
 .shop-tools select {
-  width: 205px;
+  min-width: 175px;
+  padding: 0 13px;
   cursor: pointer;
 }
 
 .shop-tools input:focus,
 .shop-tools select:focus {
-  outline: none;
-  border-color: var(--dusty-rose);
-  background: var(--white);
-  box-shadow: 0 0 0 3px rgba(197, 160, 155, 0.12);
+  border-color: var(--shop-champagne);
+  background: var(--shop-white);
+}
+
+.shop-tools input:focus-visible,
+.shop-tools select:focus-visible,
+.shop-tab:focus-visible,
+.filter:focus-visible {
+  outline: 2px solid var(--shop-champagne);
+  outline-offset: 3px;
 }
 
 
-/* =========================================
-   5. RESULTS HEADING
-========================================= */
+/* =====================================================
+   07. RESULTS HEADING
+   ===================================================== */
 
 .shop-results-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
-
-  margin-bottom: 27px;
-
-  padding-bottom: 15px;
-
-  border-bottom: 1px solid var(--border);
+  max-width: 1050px;
+  margin: 0 auto 22px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--shop-border);
 }
 
 .shop-results-heading p {
   margin: 0;
-
-  color: var(--dark);
-
-  font-family: "Cormorant Garamond", serif;
-  font-size: 27px;
+  color: var(--shop-plum);
+  font-family: var(--heading-font, 'Cormorant Garamond', serif);
+  font-size: 22px;
   font-weight: 500;
 }
 
 .shop-results-heading span {
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 0.7px;
+  color: var(--shop-muted);
+  font-family: var(--body-font, 'Montserrat', sans-serif);
+  font-size: 9px;
+  letter-spacing: 0.08em;
 }
 
 
-/* =========================================
-   6. PRODUCT GRID
-========================================= */
+/* =====================================================
+   08. PRODUCT GRID
+   ===================================================== */
 
 .product-grid {
   display: grid;
-
   grid-template-columns: repeat(4, minmax(0, 1fr));
-
-  column-gap: 27px;
-  row-gap: 48px;
-
+  gap: 38px 23px;
+  max-width: 1200px;
+  margin: 0 auto;
   align-items: start;
 }
 
 
-/* =========================================
-   7. PRODUCT CARDS
-========================================= */
+/* =====================================================
+   09. PRODUCT CARDS
+   ===================================================== */
 
 .product-card {
-  position: relative;
-
   min-width: 0;
-
   background: transparent;
-  border: none;
-
-  transition:
-    transform 0.45s ease,
-    opacity 0.35s ease;
+  animation: shopProductIn 0.5s ease both;
 }
-
-.product-card:hover {
-  transform: translateY(-5px);
-}
-
-
-/* =========================================
-   8. PRODUCT IMAGES
-========================================= */
 
 .product-image {
   position: relative;
-
-  width: 100%;
-  height: 260px;
-
-  overflow: hidden;
-
   display: flex;
-  align-items: center;
   justify-content: center;
-
-  background:
-    radial-gradient(
-      circle at 50% 45%,
-      rgba(255, 255, 255, 0.95),
-      rgba(241, 234, 227, 0.55)
-    );
-
+  align-items: center;
+  width: 100%;
+  aspect-ratio: 0.88 / 1;
+  overflow: hidden;
+  padding: 22px;
+  background: var(--shop-white);
   cursor: pointer;
+  transition:
+    background var(--shop-transition),
+    transform var(--shop-transition);
 }
 
 .product-image img {
   display: block;
-
   width: 100%;
   height: 100%;
-
   object-fit: contain;
+  object-position: center;
+  transition: transform 0.65s cubic-bezier(.22, 1, .36, 1);
+}
 
-  padding: 12px;
-
-  transition:
-    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
-    opacity 0.4s ease;
+.product-card:hover .product-image {
+  background: #FCFAF7;
 }
 
 .product-card:hover .product-image img {
-  transform: scale(1.06);
+  transform: scale(1.045);
 }
 
-
-/* =========================================
-   9. PRODUCT INFORMATION
-========================================= */
-
 .product-info {
-  padding: 17px 7px 0;
-
+  padding: 16px 3px 0;
   text-align: center;
 }
 
 .product-info h3 {
   margin: 0;
-
-  color: var(--dark);
-
-  font-family: "Montserrat", sans-serif;
-  font-size: 12px;
+  color: var(--shop-text);
+  font-family: var(--heading-font, 'Cormorant Garamond', serif);
+  font-size: clamp(17px, 1.7vw, 21px);
   font-weight: 500;
-  line-height: 1.7;
-  letter-spacing: 0.2px;
-
+  line-height: 1.35;
   cursor: pointer;
-
-  transition: color 0.3s ease;
+  transition: color var(--shop-transition);
 }
 
 .product-info h3:hover {
-  color: var(--deep-rose);
+  color: var(--shop-plum);
+}
+
+.product-info h3:focus-visible,
+.product-image:focus-visible {
+  outline: 2px solid var(--shop-champagne);
+  outline-offset: 4px;
+}
+
+/* Keep the price available to assistive technology,
+   while maintaining the image-and-name editorial card. */
+
+.product-price {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 
-/* =========================================
-   10. EMPTY CATALOGUE
-========================================= */
+/* =====================================================
+   10. EMPTY AND LOADING STATES
+   ===================================================== */
 
 .catalogue-empty {
   grid-column: 1 / -1;
-
-  padding: 75px 20px;
-
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 220px;
+  padding: 45px 20px;
+  border: 1px solid var(--shop-border);
+  background: rgba(255, 255, 255, 0.45);
   text-align: center;
-
-  background:
-    linear-gradient(
-      135deg,
-      var(--cream),
-      var(--ivory)
-    );
-
-  border: 1px solid var(--border);
-
-  color: var(--muted);
 }
 
 .catalogue-empty p {
+  max-width: 440px;
   margin: 0;
-
-  font-family: "Cormorant Garamond", serif;
+  color: var(--shop-muted);
+  font-family: var(--heading-font, 'Cormorant Garamond', serif);
   font-size: 23px;
+  line-height: 1.5;
 }
 
 
-/* =========================================
-   11. FILTER ANIMATION
-========================================= */
+/* =====================================================
+   11. ANIMATIONS
+   ===================================================== */
 
-@keyframes filterReveal {
-
+@keyframes shopFilterIn {
   from {
     opacity: 0;
-    transform: translateY(7px);
+    transform: translateY(8px);
   }
 
   to {
     opacity: 1;
     transform: translateY(0);
   }
+}
 
+@keyframes shopProductIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 
-/* =========================================
+/* =====================================================
    12. TABLET
-========================================= */
+   ===================================================== */
 
-@media (max-width: 1000px) {
-
+@media (max-width: 1050px) {
   .product-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 22px;
-    row-gap: 40px;
+    gap: 32px 20px;
   }
 
-  .product-image {
-    height: 235px;
+  #shop {
+    padding-right: 35px;
+    padding-left: 35px;
   }
-
 }
 
 
-/* =========================================
+/* =====================================================
    13. MOBILE
-========================================= */
+   ===================================================== */
 
-@media (max-width: 650px) {
+@media (max-width: 700px) {
+  main > .intro {
+    padding-right: 22px;
+    padding-left: 22px;
+  }
+
+  main > .intro h1,
+  main > .intro h2 {
+    font-size: clamp(42px, 11vw, 58px);
+  }
 
   #shop {
-    padding-top: 35px;
-    padding-bottom: 65px;
+    padding: 35px 18px 75px;
+  }
+
+  #shop .section-heading {
+    margin-bottom: 38px;
   }
 
   .shop-navigation {
-    gap: 5px 14px;
-    margin-bottom: 27px;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 24px;
+    margin-right: -18px;
+    margin-left: -18px;
+    padding: 0 18px 17px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .shop-navigation::-webkit-scrollbar {
+    display: none;
   }
 
   .shop-tab {
-    padding: 12px 2px;
-    font-size: 9px;
-    letter-spacing: 0.7px;
+    flex: 0 0 auto;
+    font-size: 8px;
+  }
+
+  .shop-tab::after {
+    bottom: -18px;
   }
 
   .shop-filter-section {
-    margin-bottom: 23px;
+    padding: 22px 15px;
   }
 
   .filters {
-    gap: 7px;
+    gap: 8px;
   }
 
   .filter {
     padding: 9px 11px;
-    font-size: 9px;
+    font-size: 8px;
   }
 
   .shop-tools {
-    flex-direction: column;
     align-items: stretch;
-    gap: 11px;
-
-    margin: 30px 0 25px;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 28px;
   }
 
   .shop-tools input,
   .shop-tools select {
     width: 100%;
-    min-height: 45px;
+    max-width: none;
+    min-height: 44px;
   }
 
   .shop-results-heading {
-    margin-bottom: 20px;
+    margin-bottom: 17px;
   }
 
   .shop-results-heading p {
-    font-size: 23px;
+    font-size: 20px;
   }
 
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 13px;
-    row-gap: 29px;
+    gap: 27px 12px;
   }
 
   .product-image {
-    height: 190px;
-  }
-
-  .product-image img {
-    padding: 7px;
+    padding: 12px;
+    aspect-ratio: 0.82 / 1;
   }
 
   .product-info {
-    padding: 12px 3px 0;
+    padding-top: 11px;
   }
 
   .product-info h3 {
-    font-size: 11px;
-    line-height: 1.6;
+    font-size: 17px;
+    line-height: 1.3;
   }
-
-  .catalogue-empty {
-    padding: 50px 15px;
-  }
-
 }
 
 
-/* =========================================
+/* =====================================================
    14. SMALL MOBILE
-========================================= */
+   ===================================================== */
 
 @media (max-width: 380px) {
+  #shop {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .product-grid {
+    gap: 24px 9px;
+  }
 
   .product-image {
-    height: 160px;
+    padding: 9px;
   }
 
-  .shop-results-heading p {
-    font-size: 21px;
+  .product-info h3 {
+    font-size: 16px;
   }
-
 }
 
 
-/* =========================================
+/* =====================================================
    15. ACCESSIBILITY
-========================================= */
+   ===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-
-  .shop-tab,
-  .shop-tab::after,
-  .filter,
   .product-card,
-  .product-image img {
-    transition: none;
-  }
-
   .shop-filter-section {
     animation: none;
   }
 
+  .product-image,
+  .product-image img,
+  .product-info h3,
+  .shop-tab,
+  .filter,
+  .shop-tools input,
+  .shop-tools select {
+    transition: none;
+  }
 }
