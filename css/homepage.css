@@ -57,7 +57,6 @@
 }
 
 
-
 /* =====================================================
    02. HERO — EDITORIAL LUXURY
    ===================================================== */
@@ -88,6 +87,7 @@
     ),
     url("../images/hero-world.jpg") center / cover no-repeat;
   transform: scale(1.02);
+  transform-origin: center;
 }
 
 .hero-world::before {
@@ -103,11 +103,17 @@
   );
 }
 
+/* Legacy decorative elements are no longer used */
+
 .hero-world__light,
 .hero-world__mist,
 .hero-world__liquid,
-.hero-world__objects {
-  display: none;
+.hero-world__objects,
+.hero-orb,
+.hero-petal,
+.liquid-ribbon,
+.hero-three-canvas {
+  display: none !important;
 }
 
 .hero-world__content {
@@ -216,6 +222,7 @@
     opacity: 0;
     transform: translateY(22px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -227,11 +234,15 @@
     opacity: 0.45;
     transform: scaleY(0.7);
   }
+
   50% {
     opacity: 1;
     transform: scaleY(1);
   }
 }
+
+
+/* Hero tablet */
 
 @media (max-width: 1000px) {
   .hero-world {
@@ -247,6 +258,9 @@
     font-size: clamp(58px, 8vw, 84px);
   }
 }
+
+
+/* Hero mobile */
 
 @media (max-width: 650px) {
   .hero-world {
@@ -300,14 +314,6 @@
     bottom: 20px;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-world__content,
-  .hero-world__scroll span {
-    animation: none !important;
-  }
-}
-
 
 
 /* =====================================================
@@ -1275,7 +1281,7 @@
 }
 
 
-/* Newsletter consent — consolidated */
+/* Newsletter consent */
 
 .newsletter .newsletter-consent {
   grid-column: 1 / -1;
@@ -1529,21 +1535,6 @@ footer > p,
 
 @media (max-width: 1000px) {
 
-  /* Hero */
-
-  .hero-world {
-    min-height: 85svh;
-  }
-
-  .hero-world__content {
-    width: 60%;
-    margin-left: 6%;
-  }
-
-  .hero-world__content h1 {
-    font-size: clamp(55px, 8vw, 82px);
-  }
-
   /* Brand directory */
 
   .brand-edit {
@@ -1597,7 +1588,6 @@ footer > p,
   .gift-content {
     padding: 65px 8%;
   }
-
 }
 
 
@@ -1621,7 +1611,6 @@ footer > p,
     min-height: 0;
     justify-self: center;
   }
-
 }
 
 
@@ -1630,104 +1619,6 @@ footer > p,
    ===================================================== */
 
 @media (max-width: 650px) {
-
-  /* Hero */
-
-  .hero-world {
-    min-height: 88svh;
-    align-items: flex-end;
-  }
-
-  .hero-world__background {
-    background-position: 60% center;
-  }
-
-  .hero-world::before {
-    background:
-      linear-gradient(
-        180deg,
-        rgba(45, 35, 32, 0.04) 0%,
-        rgba(45, 35, 32, 0.12) 35%,
-        rgba(45, 35, 32, 0.62) 100%
-      );
-  }
-
-  .hero-world__content {
-    width: 100%;
-    margin: 0;
-    padding: 90px 6% 120px;
-  }
-
-  .hero-world__eyebrow {
-    max-width: 300px;
-    font-size: 8px;
-    letter-spacing: 2px;
-    line-height: 1.8;
-  }
-
-  .hero-world__content h1 {
-    font-size: clamp(48px, 12vw, 68px);
-    line-height: 0.97;
-  }
-
-  .hero-world__content p {
-    max-width: 340px;
-    font-size: 19px;
-    line-height: 1.6;
-  }
-
-  .hero-world__button {
-    gap: 16px;
-    padding: 15px 18px;
-    font-size: 8px;
-  }
-
-  .hero-orb--one {
-    width: 48px;
-    height: 48px;
-    right: 12%;
-    top: 14%;
-  }
-
-  .hero-orb--two {
-    right: 8%;
-    top: 45%;
-  }
-
-  .hero-orb--three {
-    right: 30%;
-    top: 23%;
-  }
-
-  .hero-petal--one {
-    right: 10%;
-    top: 28%;
-  }
-
-  .hero-petal--two {
-    right: 15%;
-    top: 52%;
-  }
-
-  .hero-petal--three {
-    right: 7%;
-    top: 18%;
-  }
-
-  .liquid-ribbon {
-    width: 100%;
-    right: -40%;
-    opacity: 0.7;
-  }
-
-  .hero-world__scroll {
-    bottom: 20px;
-  }
-
-  .hero-three-canvas {
-    opacity: 0.8;
-  }
-
 
   /* Introduction */
 
@@ -1988,7 +1879,6 @@ footer > p,
   .footer-links {
     gap: 20px;
   }
-
 }
 
 
@@ -2040,7 +1930,6 @@ footer > p,
   .intro-editorial__visual::after {
     inset: 10px;
   }
-
 }
 
 
@@ -2050,19 +1939,6 @@ footer > p,
 
 @media (max-width: 380px) {
 
-  .hero-world__content h1 {
-    font-size: 46px;
-  }
-
-  .hero-world__content p {
-    font-size: 18px;
-  }
-
-  .hero-world__button {
-    gap: 12px;
-    padding: 14px 15px;
-  }
-
   .brand-edit-item {
     padding: 16px 10px;
   }
@@ -2070,6 +1946,20 @@ footer > p,
   .brand-edit-name {
     font-size: 20px;
   }
+
+  .brand-medicube .brand-edit-name {
+    font-size: 36px;
+  }
+
+  .brand-anua .brand-edit-name {
+    font-size: 42px;
+  }
+
+  .brand-torriden .brand-edit-name {
+    font-size: 34px;
+  }
+}
+
 
 /* =====================================================
    15. ACCESSIBILITY — REDUCED MOTION
@@ -2110,158 +2000,4 @@ footer > p,
   .collection-card:hover .collection-photo {
     transform: none !important;
   }
-
 }
-
-
-/* =====================================================
-   16. HERO — CINEMATIC EDITORIAL MOTION
-   ===================================================== */
-
-@media (prefers-reduced-motion: no-preference) {
-
-  /* Gentle background movement */
-
-  .homepage .hero-world__background {
-    animation: cwcHeroBackgroundDrift 28s ease-in-out infinite alternate;
-    transform-origin: center center;
-    will-change: transform;
-  }
-
-  @keyframes cwcHeroBackgroundDrift {
-    from {
-      transform: scale(1.035) translate3d(0, 0, 0);
-    }
-
-    to {
-      transform: scale(1.085) translate3d(0, -1.2%, 0);
-    }
-  }
-
-
-  /* Atmospheric lighting */
-
-  .homepage .hero-world__light {
-    animation: cwcHeroLightDrift 20s ease-in-out infinite alternate;
-  }
-
-  @keyframes cwcHeroLightDrift {
-    from {
-      opacity: 0.55;
-    }
-
-    to {
-      opacity: 0.82;
-    }
-  }
-
-
-  /* Floating mist */
-
-  .homepage .hero-world__mist {
-    animation: cwcHeroMist 18s ease-in-out infinite alternate;
-  }
-
-  @keyframes cwcHeroMist {
-    from {
-      opacity: 0.25;
-    }
-
-    to {
-      opacity: 0.43;
-    }
-  }
-
-
-  /* Hero text entrance */
-
-  .homepage .hero-world__content {
-    animation: cwcHeroContentReveal 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
-  }
-
-  @keyframes cwcHeroContentReveal {
-    from {
-      opacity: 0;
-      transform: translate3d(0, 20px, 0);
-    }
-
-    to {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-  }
-
-
-  /* Scroll indicator entrance */
-
-  .homepage .hero-world__scroll {
-    animation: cwcHeroScrollReveal 1s ease-out 0.8s both;
-  }
-
-  @keyframes cwcHeroScrollReveal {
-    from {
-      opacity: 0;
-      transform: translate(-50%, 10px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-  }
-
-}
-
-
-/* =====================================================
-   17. MOBILE — SUBTLE HERO MOTION
-   ===================================================== */
-
-@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
-
-  .homepage .hero-world__background {
-    animation-duration: 34s;
-  }
-
-  .homepage .hero-world__light {
-    animation-duration: 25s;
-  }
-
-  .homepage .hero-world__mist {
-    animation-duration: 22s;
-  }
-
-}
-
-
-/* =====================================================
-   18. REDUCED MOTION — FINAL HERO OVERRIDE
-   ===================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .homepage .hero-world__background,
-  .homepage .hero-world__light,
-  .homepage .hero-world__mist,
-  .homepage .hero-world__content,
-  .homepage .hero-world__scroll {
-    animation: none !important;
-  }
-
-}
-
-  .brand-medicube .brand-edit-name {
-    font-size: 36px;
-  }
-
-  .brand-anua .brand-edit-name {
-    font-size: 42px;
-  }
-
-  .brand-torriden .brand-edit-name {
-    font-size: 34px;
-  }
-
-}
-
-
