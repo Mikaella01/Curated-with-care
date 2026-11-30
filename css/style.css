@@ -2,52 +2,33 @@
 /* =====================================================
    CURATED WITH CARE BY M.
    GLOBAL DESIGN SYSTEM
-   LUXURY BEAUTY EDITORIAL
+   DRAMATIC VELVET LUXURY
    ===================================================== */
 
-
-/* =====================================================
-   1. BRAND COLOURS
-   ===================================================== */
+/* 01. BRAND COLOURS */
 
 :root {
-
-  /* Primary palette */
-
-  --ivory: #F4F0E8;
-  --cream: #EDE6DC;
-  --champagne: #DED2C3;
-
-  --dusty-rose: #B58F8B;
-  --soft-rose: #E9DEDA;
-
-  --taupe: #8A796B;
-  --deep-rose: #8A796B;
-
-  --dark: #382E2A;
-  --muted: #81766D;
-
+  --ivory: #F7F4EE;
+  --cream: #EEE8DF;
+  --champagne: #B9A38E;
+  --dusty-rose: #C9B3AE;
+  --soft-rose: #E8DEDA;
+  --taupe: #8C786A;
+  --deep-rose: #8C786A;
+  --dark: #382A32;
+  --muted: #81766F;
   --white: #FFFFFF;
-  --border: #E3DAD0;
-
+  --border: rgba(91, 67, 76, 0.14);
   --sage: #A4A995;
-  --espresso: #382E2A;
+  --espresso: #291522;
 
-
-  /* Compatibility variables
-     These protect older CSS files that
-     still use the previous variable names. */
-
-  --brand-plum: var(--espresso);
-  --brand-deep-plum: var(--espresso);
+  --brand-plum: #48243D;
+  --brand-deep-plum: #291522;
   --brand-champagne: var(--champagne);
   --brand-ivory: var(--ivory);
   --brand-cream: var(--cream);
   --brand-rose-taupe: var(--dusty-rose);
   --brand-mocha: var(--taupe);
-
-
-  /* Shared design values */
 
   --page-background: var(--ivory);
   --surface-background: var(--white);
@@ -57,13 +38,9 @@
 
   --transition-smooth:
     0.4s cubic-bezier(0.22, 1, 0.36, 1);
-
 }
 
-
-/* =====================================================
-   2. GLOBAL FOUNDATION
-   ===================================================== */
+/* 02. GLOBAL FOUNDATION */
 
 * {
   margin: 0;
@@ -77,15 +54,12 @@ html {
 }
 
 body {
-  background-color: var(--page-background);
-
+  background: var(--page-background);
   color: var(--dark);
-
   font-family: var(--body-font);
   font-size: 13px;
   font-weight: 400;
   line-height: 1.8;
-
   overflow-x: hidden;
 }
 
@@ -129,31 +103,25 @@ h3,
 em {
   font-family: var(--heading-font);
   font-weight: 400;
-  color: var(--dusty-rose);
+  color: var(--brand-champagne);
 }
 
 [hidden] {
   display: none !important;
 }
 
-
-/* =====================================================
-   3. ACCESSIBILITY
-   ===================================================== */
+/* 03. ACCESSIBILITY */
 
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--taupe);
+  outline: 2px solid var(--brand-champagne);
   outline-offset: 3px;
 }
 
-
-/* =====================================================
-   4. SHARED SECTION STYLING
-   ===================================================== */
+/* 04. SHARED SECTIONS */
 
 .section-padding {
   padding: 100px 8%;
@@ -161,60 +129,42 @@ textarea:focus-visible {
 
 .eyebrow {
   display: block;
-
   margin-bottom: 18px;
-
   color: var(--taupe);
-
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 3px;
   line-height: 1.8;
 }
 
-
-/* =====================================================
-   5. ANNOUNCEMENT BAR
-   ===================================================== */
+/* 05. ANNOUNCEMENT BAR */
 
 .announcement {
-  background: var(--taupe);
-  color: var(--white);
-
+  background: var(--brand-deep-plum);
+  color: var(--ivory);
   text-align: center;
-
   padding: 9px 12px;
-
   font-size: 9px;
   font-weight: 400;
   letter-spacing: 2.5px;
   line-height: 1.7;
 }
 
-
-/* =====================================================
-   6. HEADER & NAVIGATION
-   ===================================================== */
+/* 06. HEADER AND NAVIGATION */
 
 .header {
   position: sticky;
   top: 0;
   z-index: 100;
-
   min-height: 90px;
   padding: 18px 7%;
-
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 25px;
-
-  background: rgba(244, 240, 232, 0.97);
-
+  background: rgba(247, 244, 238, 0.97);
   border-bottom: 1px solid var(--border);
-
-  box-shadow: 0 3px 18px rgba(56, 46, 42, 0.025);
-
+  box-shadow: 0 3px 18px rgba(41, 21, 34, 0.035);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -223,26 +173,20 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
-
   min-width: 190px;
 }
 
 .brand-script {
   font-family: 'Great Vibes', cursive;
-
   font-size: 38px;
   font-weight: 400;
-
-  color: var(--taupe);
-
+  color: var(--brand-plum);
   line-height: 1.2;
 }
 
 .brand-by {
   margin-top: 3px;
-
-  color: var(--muted);
-
+  color: var(--taupe);
   font-size: 9px;
   letter-spacing: 5px;
 }
@@ -256,141 +200,102 @@ textarea:focus-visible {
 
 .header nav a {
   color: var(--dark);
-
   font-size: 10px;
   letter-spacing: 1px;
-
   transition: color var(--transition-smooth);
 }
 
 .header nav a:hover {
-  color: var(--dusty-rose);
+  color: var(--brand-plum);
 }
 
 .menu-toggle {
   display: none;
-
   background: transparent;
   border: none;
-
-  color: var(--dark);
-
+  color: var(--brand-plum);
   font-size: 25px;
 }
 
 .bag-button {
   position: relative;
   z-index: 101;
-
   padding: 10px 18px;
-
   background: transparent;
-
   border: 1px solid var(--champagne);
-
-  color: var(--dark);
-
+  color: var(--brand-plum);
   font-size: 10px;
   letter-spacing: 1px;
   white-space: nowrap;
-
   transition: all var(--transition-smooth);
 }
 
 .bag-button:hover {
-  background: var(--champagne);
-  border-color: var(--taupe);
+  background: var(--brand-plum);
+  border-color: var(--brand-plum);
+  color: var(--ivory);
 }
 
-
-/* =====================================================
-   7. SHARED BUTTONS & LINKS
-   ===================================================== */
+/* 07. SHARED BUTTONS AND LINKS */
 
 .primary-button {
   display: inline-block;
-
   padding: 15px 28px;
-
-  background: var(--espresso);
-
-  color: var(--white);
-
-  border: 1px solid var(--espresso);
-
+  background: var(--brand-plum);
+  color: var(--ivory);
+  border: 1px solid var(--brand-plum);
   font-size: 9px;
   letter-spacing: 1.6px;
   text-align: center;
-
   transition: all var(--transition-smooth);
 }
 
 .primary-button:hover {
   background: transparent;
-  color: var(--espresso);
+  color: var(--brand-plum);
 }
 
 .text-link {
   display: inline-block;
-
   padding-bottom: 5px;
-
   border-bottom: 1px solid var(--champagne);
-
-  color: var(--dark);
-
+  color: var(--brand-plum);
   font-size: 9px;
   letter-spacing: 2px;
-
   transition: border-color var(--transition-smooth);
 }
 
 .text-link:hover {
-  border-color: var(--dusty-rose);
+  border-color: var(--brand-plum);
 }
 
-
-/* =====================================================
-   8. HOMEPAGE — INTRODUCTION BASE
-   Detailed editorial layout belongs in homepage.css.
-   ===================================================== */
+/* 08. HOMEPAGE INTRODUCTION BASE */
 
 .intro {
   position: relative;
   isolation: isolate;
-
   width: 100%;
   max-width: none;
-
   margin: 0;
-
   padding: 100px 8%;
-
   background: var(--ivory);
-
   text-align: left;
 }
 
-
-/* =====================================================
-   9. SHARED SECTION HEADINGS
-   ===================================================== */
+/* 09. SHARED SECTION HEADINGS */
 
 .section-heading {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-
   gap: 20px;
-
   margin-bottom: 40px;
 }
 
 .section-heading h2,
 .gift-content h2,
 .gift-finder h2 {
-  color: var(--dark);
-
+  color: var(--brand-plum);
   font-size: clamp(38px, 4vw, 53px);
   font-weight: 400;
   line-height: 1.15;
@@ -401,10 +306,7 @@ textarea:focus-visible {
   color: var(--muted);
 }
 
-
-/* =====================================================
-   10. HOMEPAGE — COLLECTIONS
-   ===================================================== */
+/* 10. HOMEPAGE COLLECTIONS */
 
 .collections {
   background: var(--ivory);
@@ -422,10 +324,8 @@ textarea:focus-visible {
 
 .collection-photo {
   height: 390px;
-
   background-size: cover;
   background-position: center;
-
   transition: transform 0.7s ease;
 }
 
@@ -434,21 +334,15 @@ textarea:focus-visible {
 }
 
 .photo-skincare {
-  background-image: url(
-    "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=85"
-  );
+  background-image: url("https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=85");
 }
 
 .photo-gifts {
-  background-image: url(
-    "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=800&q=85"
-  );
+  background-image: url("https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=800&q=85");
 }
 
 .photo-glow {
-  background-image: url(
-    "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=800&q=85"
-  );
+  background-image: url("https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=800&q=85");
 }
 
 .collection-caption {
@@ -457,35 +351,26 @@ textarea:focus-visible {
 
 .collection-caption > span:first-child {
   color: var(--muted);
-
   font-size: 8px;
   letter-spacing: 2px;
 }
 
 .collection-caption h3 {
   margin: 5px 0;
-
-  color: var(--dark);
-
+  color: var(--brand-plum);
   font-size: 29px;
   font-weight: 400;
 }
 
 .discover {
   display: inline-block;
-
   margin-top: 8px;
-
   color: var(--taupe);
-
   font-size: 9px;
   letter-spacing: 2px;
 }
 
-
-/* =====================================================
-   11. HOMEPAGE — BRAND CARDS
-   ===================================================== */
+/* 11. SHARED BRAND CARDS */
 
 .brands-section {
   background: var(--cream);
@@ -499,27 +384,20 @@ textarea:focus-visible {
 
 .brand-card {
   min-height: 155px;
-
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-
   padding: 20px 10px;
-
   background: rgba(255, 255, 255, 0.65);
-
   border: 1px solid var(--border);
-
-  color: var(--dark);
-
+  color: var(--brand-plum);
   transition: all var(--transition-smooth);
 }
 
 .brand-card:hover {
   background: var(--ivory);
   border-color: var(--champagne);
-
   transform: translateY(-4px);
 }
 
@@ -528,13 +406,11 @@ textarea:focus-visible {
   letter-spacing: 1px;
 }
 
-
-/* =====================================================
-   12. PRODUCT DETAILS — RESPONSIVE FOUNDATION
-   ===================================================== */
+/* 12. PRODUCT DETAILS */
 
 .product-details-section {
   padding: 80px 8%;
+  background: var(--ivory);
 }
 
 .product-detail-layout {
@@ -544,18 +420,14 @@ textarea:focus-visible {
 }
 
 .product-detail-info h2 {
-  color: var(--dark);
+  color: var(--brand-plum);
   font-size: 42px;
   line-height: 1.15;
 }
 
-
-/* =====================================================
-   13. TABLET RESPONSIVE
-   ===================================================== */
+/* 13. TABLET */
 
 @media (max-width: 1000px) {
-
   .header {
     padding: 15px 4%;
     gap: 12px;
@@ -580,37 +452,24 @@ textarea:focus-visible {
   .collection-photo {
     height: 300px;
   }
-
 }
 
-
-/* =====================================================
-   14. MOBILE RESPONSIVE
-   ===================================================== */
+/* 14. MOBILE */
 
 @media (max-width: 650px) {
-
-  /* General */
-
   .section-padding {
     padding: 65px 6%;
   }
 
   .announcement {
     padding: 8px 10px;
-
     font-size: 8px;
     letter-spacing: 1.5px;
   }
 
-
-  /* Header */
-
   .header {
     min-height: 75px;
-
     padding: 12px 5%;
-
     display: flex;
     justify-content: space-between;
     gap: 10px;
@@ -635,19 +494,13 @@ textarea:focus-visible {
 
   .header nav {
     display: none;
-
     position: absolute;
     top: 100%;
     left: 0;
-
     width: 100%;
-
     padding: 20px;
-
     background: var(--ivory);
-
     border-top: 1px solid var(--border);
-
     flex-direction: column;
     align-items: flex-start;
     gap: 18px;
@@ -673,23 +526,14 @@ textarea:focus-visible {
     height: 23px;
   }
 
-
-  /* Introduction fallback */
-
   .intro {
     padding: 70px 7%;
   }
-
-
-  /* Section headings */
 
   .section-heading {
     align-items: flex-start;
     flex-direction: column;
   }
-
-
-  /* Collections */
 
   .collection-grid {
     grid-template-columns: 1fr;
@@ -699,9 +543,6 @@ textarea:focus-visible {
   .collection-photo {
     height: 350px;
   }
-
-
-  /* Brand cards */
 
   .brand-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -716,9 +557,6 @@ textarea:focus-visible {
     font-size: 17px;
   }
 
-
-  /* Product details */
-
   .product-details-section {
     padding: 55px 6%;
   }
@@ -732,68 +570,43 @@ textarea:focus-visible {
     font-size: 37px;
   }
 
-
-  /* Cart panel */
-
   .cart-panel {
     padding: 50px 22px;
   }
-
 }
 
-
-/* =====================================================
-   15. SMALL MOBILE
-   ===================================================== */
+/* 15. SMALL MOBILE */
 
 @media (max-width: 480px) {
-
   .product-details-section {
     padding: 45px 5%;
   }
-
 }
 
-
-/* =====================================================
-   16. EDITORIAL SCROLL REVEAL
-   ===================================================== */
-
-/* Normal appearance if animation is unavailable */
+/* 16. EDITORIAL SCROLL REVEAL */
 
 [data-editorial-reveal] {
   opacity: 1;
   transform: none;
 }
 
-/* Animation activates when JavaScript is ready */
-
 .reveal-active [data-editorial-reveal] {
   opacity: 0;
-
   transform: translateY(28px);
-
   transition:
     opacity 0.9s ease,
     transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-
   will-change: opacity, transform;
 }
-
-/* Visible state */
 
 .reveal-active [data-editorial-reveal].is-revealed {
   opacity: 1;
   transform: translateY(0);
 }
 
-
-/* =====================================================
-   17. ACCESSIBILITY — REDUCED MOTION
-   ===================================================== */
+/* 17. ACCESSIBILITY — REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
-
   html {
     scroll-behavior: auto;
   }
@@ -814,5 +627,4 @@ textarea:focus-visible {
     transform: none !important;
     will-change: auto;
   }
-
 }
