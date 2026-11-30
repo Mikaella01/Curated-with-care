@@ -1,5 +1,4 @@
 
-
 /* =========================================
    CURATED WITH CARE BY M.
    PRODUCT EDITOR
@@ -168,7 +167,7 @@ function createVariant(data = {}) {
     size: data.size || "",
     price: data.price ?? "",
     image: data.image || "",
-    file: data.file || null
+    file: data.file instanceof File ? data.file : null
   };
 }
 
@@ -199,14 +198,11 @@ function getVariantDatabaseData() {
 }
 
 
-
 /* =========================================
    3B. USE EXISTING HTML VARIATION EDITOR
 ========================================= */
 
 function createVariantEditor() {
-
-  // Use the existing elements in admin-product.html.
   const section = document.getElementById("variants-section");
   const list = document.getElementById("variant-list");
   const addButton = document.getElementById("add-variant");
@@ -217,21 +213,16 @@ function createVariantEditor() {
     );
   }
 
-  // Attach the Add Variation listener only once.
   if (addButton.dataset.listenerAttached !== "true") {
-
     addButton.dataset.listenerAttached = "true";
 
     addButton.addEventListener("click", function(event) {
-
       event.preventDefault();
 
       productVariants.push(createVariant());
 
       renderVariantEditor();
-
       markAsChanged();
-
     });
   }
 
@@ -244,7 +235,6 @@ function createVariantEditor() {
 ========================================= */
 
 function clearVariantPreviewUrls() {
-
   variantPreviewUrls.forEach(function(url) {
     URL.revokeObjectURL(url);
   });
@@ -254,7 +244,6 @@ function clearVariantPreviewUrls() {
 
 
 function renderVariantEditor() {
-
   const list = document.getElementById("variant-list");
 
   if (!list) return;
@@ -264,26 +253,23 @@ function renderVariantEditor() {
   list.innerHTML = "";
 
   if (productVariants.length === 0) {
-
     const empty = document.createElement("p");
 
     empty.textContent =
-      "No variations added yet. You can add different sizes, versions or product options here.";
+      "No variants added yet. Select the button below to add your first option.";
 
-    empty.className = "variant-empty-message";
+    // Match the class already used in admin-product.html.
+    empty.className = "variants-empty";
 
     list.appendChild(empty);
 
     return;
   }
 
-
   productVariants.forEach(function(variant, index) {
-
     const card = document.createElement("div");
 
     card.className = "variant-card";
-
 
     const heading = document.createElement("h3");
 
@@ -293,7 +279,6 @@ function renderVariantEditor() {
 
 
     function createField(labelText, value, placeholder, type, property) {
-
       const wrapper = document.createElement("div");
 
       wrapper.className = "variant-field";
@@ -314,11 +299,8 @@ function renderVariantEditor() {
       }
 
       input.addEventListener("input", function() {
-
         variant[property] = input.value;
-
         markAsChanged();
-
       });
 
       wrapper.appendChild(label);
@@ -338,7 +320,6 @@ function renderVariantEditor() {
       "name"
     );
 
-
     createField(
       "Size",
       variant.size,
@@ -346,7 +327,6 @@ function renderVariantEditor() {
       "text",
       "size"
     );
-
 
     createField(
       "Price",
@@ -374,7 +354,6 @@ function renderVariantEditor() {
     imageUrlInput.placeholder = "Paste an image URL (optional)";
 
     imageUrlInput.addEventListener("input", function() {
-
       variant.image = imageUrlInput.value.trim();
 
       if (variant.file) {
@@ -382,7 +361,6 @@ function renderVariantEditor() {
       }
 
       markAsChanged();
-
     });
 
     imageUrlInput.addEventListener("change", function() {
@@ -411,13 +389,11 @@ function renderVariantEditor() {
     fileInput.accept = "image/*";
 
     fileInput.addEventListener("change", function() {
-
       const file = fileInput.files[0];
 
       if (!file) return;
 
       if (!file.type.startsWith("image/")) {
-
         formMessage.textContent =
           "Please select a valid variation photograph.";
 
@@ -432,9 +408,7 @@ function renderVariantEditor() {
       hasUnsavedImageChanges = true;
 
       renderVariantEditor();
-
       markAsChanged();
-
     });
 
     uploadWrapper.appendChild(uploadLabel);
@@ -448,25 +422,18 @@ function renderVariantEditor() {
     let previewSource = "";
 
     if (variant.file) {
-
       previewSource = URL.createObjectURL(variant.file);
 
       variantPreviewUrls.push(previewSource);
-
     } else if (variant.image) {
-
       previewSource = variant.image;
-
     }
 
-
     if (previewSource) {
-
       const preview = document.createElement("img");
 
       preview.src = previewSource;
       preview.alt = "Variation photograph";
-
       preview.className = "variant-image-preview";
 
       preview.onerror = function() {
@@ -474,7 +441,6 @@ function renderVariantEditor() {
       };
 
       card.appendChild(preview);
-
     }
 
 
@@ -484,26 +450,21 @@ function renderVariantEditor() {
 
     removeButton.type = "button";
     removeButton.textContent = "Remove Variation";
-
     removeButton.className = "variant-remove-button";
 
     removeButton.addEventListener("click", function() {
-
       productVariants.splice(index, 1);
 
       renderVariantEditor();
-
       markAsChanged();
-
     });
 
     card.appendChild(removeButton);
 
     list.appendChild(card);
-
   });
-
 }
+
 
 /* =========================================
    4. GALLERY ITEM HELPERS
@@ -556,9 +517,7 @@ function addGalleryFiles(files) {
   files.forEach(function(file) {
     if (!file.type.startsWith("image/")) return;
 
-    galleryItems.push(
-      createGalleryItem("file", file)
-    );
+    galleryItems.push(createGalleryItem("file", file));
 
     hasUnsavedImageChanges = true;
   });
@@ -577,7 +536,6 @@ const DRAFT_STORE_NAME = "images";
 
 function openDraftDatabase() {
   return new Promise(function(resolve, reject) {
-
     if (!window.indexedDB) {
       reject(new Error("Browser draft storage is unavailable."));
       return;
@@ -600,7 +558,6 @@ function openDraftDatabase() {
     request.onerror = function() {
       reject(request.error);
     };
-
   });
 }
 
@@ -609,7 +566,6 @@ async function storeDraftImages() {
   const db = await openDraftDatabase();
 
   return new Promise(function(resolve, reject) {
-
     const transaction = db.transaction(
       DRAFT_STORE_NAME,
       "readwrite"
@@ -637,7 +593,6 @@ async function storeDraftImages() {
       db.close();
       reject(transaction.error || new Error("Draft image storage failed."));
     };
-
   });
 }
 
@@ -646,7 +601,6 @@ async function loadDraftImages() {
   const db = await openDraftDatabase();
 
   return new Promise(function(resolve, reject) {
-
     const transaction = db.transaction(
       DRAFT_STORE_NAME,
       "readonly"
@@ -666,7 +620,6 @@ async function loadDraftImages() {
       db.close();
       reject(request.error);
     };
-
   });
 }
 
@@ -676,7 +629,6 @@ async function deleteDraftImages() {
     const db = await openDraftDatabase();
 
     await new Promise(function(resolve, reject) {
-
       const transaction = db.transaction(
         DRAFT_STORE_NAME,
         "readwrite"
@@ -693,7 +645,6 @@ async function deleteDraftImages() {
       transaction.onabort = function() {
         reject(transaction.error);
       };
-
     });
 
     db.close();
@@ -737,13 +688,11 @@ function applyFormFields(fields) {
   }
 
   if (Array.isArray(fields.variants)) {
-
     productVariants = fields.variants.map(function(variant) {
       return createVariant(variant);
     });
 
     renderVariantEditor();
-
   }
 }
 
@@ -873,7 +822,6 @@ async function restoreDraft() {
       selectedMainImage = images.main || null;
 
       if (Array.isArray(images.gallery)) {
-
         if (
           images.gallery.every(function(item) {
             return item && (
@@ -900,15 +848,10 @@ async function restoreDraft() {
         }
       }
 
-
-      /* RESTORE VARIANT PHOTOS */
-
       if (Array.isArray(images.variants)) {
-
         productVariants = images.variants.map(function(variant) {
           return createVariant(variant);
         });
-
       }
 
     } catch (imageError) {
@@ -961,14 +904,12 @@ document.getElementById("restore-draft")
 
 document.getElementById("discard-draft")
   .addEventListener("click", async function() {
-
     await clearDraft();
 
     dirty = false;
     hasUnsavedImageChanges = false;
 
     formMessage.textContent = "Saved draft discarded.";
-
   });
 
 
@@ -996,9 +937,11 @@ function clearGalleryPreviewUrls() {
 
 function makePreviewItem(src, alt, onRemove, onOpen) {
   const item = document.createElement("div");
+
   item.className = "image-preview-item";
 
   const image = document.createElement("img");
+
   image.src = src;
   image.alt = alt;
 
@@ -1008,6 +951,7 @@ function makePreviewItem(src, alt, onRemove, onOpen) {
   });
 
   const removeButton = document.createElement("button");
+
   removeButton.type = "button";
   removeButton.textContent = "×";
   removeButton.setAttribute("aria-label", "Remove image");
@@ -1048,13 +992,11 @@ function buildViewerPhotos() {
     });
 
   } else if (mainImageField.value.trim()) {
-
     viewerPhotos.push({
       type: "main-url",
       src: mainImageField.value.trim(),
       name: "Main product image"
     });
-
   }
 
   galleryItems.forEach(function(item, index) {
@@ -1065,6 +1007,7 @@ function buildViewerPhotos() {
       src = URL.createObjectURL(item.file);
       viewerUrls.push(src);
       name = item.file.name;
+
     } else {
       src = item.url;
       name = "Gallery image " + (index + 1);
@@ -1198,13 +1141,11 @@ function deleteCurrentPhoto() {
   if (photo.type === "main-file") {
     selectedMainImage = null;
     mainImageInput.value = "";
-  }
 
-  else if (photo.type === "main-url") {
+  } else if (photo.type === "main-url") {
     mainImageField.value = "";
-  }
 
-  else if (
+  } else if (
     photo.type === "gallery-url" ||
     photo.type === "gallery-file"
   ) {
@@ -1453,7 +1394,6 @@ function renderGalleryPreview() {
   galleryPreview.innerHTML = "";
 
   galleryItems.forEach(function(galleryItem, index) {
-
     const url = getGalleryImageSource(galleryItem);
 
     if (galleryItem.type === "file") {
@@ -1495,7 +1435,6 @@ function renderGalleryPreview() {
 
     galleryPreview.appendChild(item);
   });
-
 
   if (galleryItems.length === 0) {
     galleryPreview.innerHTML =
@@ -1588,8 +1527,6 @@ async function loadProductForEditing() {
   }
 
   currentProduct = data;
-
-  /* LOAD EXISTING VARIATIONS */
 
   productVariants = Array.isArray(data.variants)
     ? data.variants.map(function(variant) {
@@ -1718,7 +1655,6 @@ async function uploadGalleryImages() {
   let uploadedCount = 0;
 
   for (let i = 0; i < galleryItems.length; i++) {
-
     const item = galleryItems[i];
 
     if (item.type !== "file") continue;
@@ -1786,9 +1722,7 @@ async function uploadGalleryImages() {
 ========================================= */
 
 async function uploadVariantImages() {
-
   for (let i = 0; i < productVariants.length; i++) {
-
     const variant = productVariants[i];
 
     if (!variant.file) continue;
@@ -1844,17 +1778,13 @@ async function uploadVariantImages() {
 ========================================= */
 
 function validateVariants() {
-
   for (let i = 0; i < productVariants.length; i++) {
-
     const variant = productVariants[i];
 
     if (!variant.name.trim()) {
-
       throw new Error(
         "Please enter a name for variation " + (i + 1) + "."
       );
-
     }
 
     if (
@@ -1862,16 +1792,12 @@ function validateVariants() {
       !Number.isFinite(Number(variant.price)) ||
       Number(variant.price) < 0
     ) {
-
       throw new Error(
         "Please enter a valid price for variation: " +
         variant.name
       );
-
     }
-
   }
-
 }
 
 
@@ -1930,8 +1856,6 @@ function prepareProduct() {
       return item.url;
     }),
 
-    /* SAVE PRODUCT VARIATIONS */
-
     variants: getVariantDatabaseData(),
 
     tag: getValue("tag"),
@@ -1962,40 +1886,24 @@ async function saveProduct() {
       return;
     }
 
-
-    /* VALIDATE VARIATIONS */
-
     validateVariants();
-
-
-    /* UPLOAD MAIN IMAGE */
 
     if (selectedMainImage) {
       formMessage.textContent = "Uploading main image...";
       await uploadMainProductImage();
     }
 
-
-    /* UPLOAD GALLERY IMAGES */
-
     if (galleryItems.some(item => item.type === "file")) {
       await uploadGalleryImages();
     }
 
-
-    /* UPLOAD VARIATION IMAGES */
-
     await uploadVariantImages();
-
-
-    /* PREPARE PRODUCT DATA */
 
     const productData = prepareProduct();
 
     let result;
 
     if (currentProduct) {
-
       const { data, error } = await supabaseClient
         .from("products")
         .update(productData)
@@ -2008,7 +1916,6 @@ async function saveProduct() {
       result = data;
 
     } else {
-
       const { data, error } = await supabaseClient
         .from("products")
         .insert([{
@@ -2023,7 +1930,6 @@ async function saveProduct() {
       result = data;
     }
 
-
     dirty = false;
     hasUnsavedImageChanges = false;
 
@@ -2037,19 +1943,15 @@ async function saveProduct() {
         : "Product created successfully! Product ID: " + result.id;
 
     if (pendingDestination) {
-
       window.location.href = pendingDestination;
 
     } else {
-
       setTimeout(function() {
         window.location.href = "admin-dashboard.html";
       }, 1200);
-
     }
 
   } catch (error) {
-
     console.error("Product saving error:", error);
 
     formMessage.textContent =
@@ -2068,9 +1970,8 @@ async function saveProduct() {
 
 
 /* =========================================
-   SAVE BUTTON EVENT LISTENER
+   20A. SAVE BUTTON EVENT LISTENER
 ========================================= */
-
 
 productForm.addEventListener("submit", function(event) {
   event.preventDefault();
@@ -2173,15 +2074,6 @@ window.addEventListener("pagehide", function() {
 });
 
 
-function clearVariantPreviewUrls() {
-  variantPreviewUrls.forEach(function(url) {
-    URL.revokeObjectURL(url);
-  });
-
-  variantPreviewUrls = [];
-}
-
-
 /* =========================================
    24. START PAGE
 ========================================= */
@@ -2192,24 +2084,17 @@ async function startProductPage() {
   if (!authorised) return;
 
   try {
-
-    /* CREATE VARIATION EDITOR */
-
     createVariantEditor();
 
-
     if (editId) {
-
       await loadProductForEditing();
 
     } else {
-
       initialiseGalleryFromField();
 
       productVariants = [];
 
       renderVariantEditor();
-
     }
 
     renderMainImagePreview();
@@ -2222,13 +2107,11 @@ async function startProductPage() {
     formMessage.textContent = "";
 
   } catch (error) {
-
     console.error(error);
 
     formMessage.textContent = error.message;
 
     saveButton.disabled = true;
-
   }
 }
 
@@ -2238,7 +2121,6 @@ startProductPage();
 
 /* =========================================
    25. PRODUCT INFORMATION ASSISTANT
-   FREE PRODUCT RESEARCH HELPER
 ========================================= */
 
 const findProductButton = document.getElementById(
@@ -2259,9 +2141,7 @@ const assistantMessage = document.getElementById(
 ========================================= */
 
 if (findProductButton) {
-
   findProductButton.addEventListener("click", function(event) {
-
     event.preventDefault();
 
     const name = document.getElementById("name").value.trim();
@@ -2272,23 +2152,17 @@ if (findProductButton) {
       "product-source-link"
     ).value.trim();
 
-
     if (!name) {
-
       assistantMessage.textContent =
         "Please enter the product name first.";
 
       return;
     }
 
-
     let searchUrl;
 
-
     if (sourceLink) {
-
       try {
-
         const url = new URL(sourceLink);
 
         if (!["https:", "http:"].includes(url.protocol)) {
@@ -2298,7 +2172,6 @@ if (findProductButton) {
         searchUrl = url.href;
 
       } catch (error) {
-
         assistantMessage.textContent =
           "Please enter a valid website link.";
 
@@ -2306,7 +2179,6 @@ if (findProductButton) {
       }
 
     } else {
-
       const searchText = encodeURIComponent(
         brand + " " + name +
         " official product ingredients how to use"
@@ -2314,32 +2186,21 @@ if (findProductButton) {
 
       searchUrl =
         "https://www.google.com/search?q=" + searchText;
-
     }
 
-
-    const searchWindow = window.open(
-      searchUrl,
-      "_blank"
-    );
-
+    const searchWindow = window.open(searchUrl, "_blank");
 
     if (searchWindow) {
-
       searchWindow.opener = null;
 
       assistantMessage.textContent =
         "Product search opened. Find the manufacturer's information and paste it into the box below.";
 
     } else {
-
       assistantMessage.textContent =
         "Your browser blocked the new tab. Please allow pop-ups for this website and try again.";
-
     }
-
   });
-
 }
 
 
@@ -2348,27 +2209,21 @@ if (findProductButton) {
 ========================================= */
 
 if (organiseProductButton) {
-
   organiseProductButton.addEventListener("click", function(event) {
-
     event.preventDefault();
 
     const sourceText = document.getElementById(
       "product-source-text"
     ).value.trim();
 
-
     if (!sourceText) {
-
       assistantMessage.textContent =
         "Please paste product information first.";
 
       return;
     }
 
-
     function extractSection(labels, text) {
-
       const labelPattern = labels.join("|");
 
       const nextHeading =
@@ -2390,7 +2245,6 @@ if (organiseProductButton) {
 
 
     function fillField(id, value) {
-
       if (!value) return false;
 
       const field = document.getElementById(id);
@@ -2436,7 +2290,6 @@ if (organiseProductButton) {
       sourceText
     );
 
-
     let filledCount = 0;
 
     if (fillField("description", description)) {
@@ -2459,20 +2312,14 @@ if (organiseProductButton) {
       filledCount++;
     }
 
-
     if (filledCount > 0) {
-
       assistantMessage.textContent =
         filledCount +
         " section(s) organised successfully. Please review the information before saving.";
 
     } else {
-
       assistantMessage.textContent =
         "No recognised sections found. Please use headings such as Description:, Benefits:, Key Ingredients:, Full Ingredients: and How to Use:.";
-
     }
-
   });
-
 }
