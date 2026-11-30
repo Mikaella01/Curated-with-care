@@ -2071,7 +2071,6 @@ async function saveProduct() {
    SAVE BUTTON EVENT LISTENER
 ========================================= */
 
-alert("SAVE BUTTON LISTENER IS BEING ATTACHED");
 
 productForm.addEventListener("submit", function(event) {
   event.preventDefault();
