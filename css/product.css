@@ -1,96 +1,190 @@
 
-/* =========================================
+/* =========================================================
    CURATED WITH CARE BY M.
-   PRODUCT.CSS
-   STANDALONE PRODUCT PAGE
-========================================= */
+   PRODUCT.CSS — EDITORIAL VELVET EDITION
+
+   Warm porcelain • Royal plum • Champagne taupe
+   Designed to preserve authentic product photography
+   ========================================================= */
 
 
-/* =========================================
-   1. PRODUCT PAGE HEADER
-========================================= */
+/* =========================================================
+   01. PRODUCT PAGE FOUNDATION
+========================================================= */
+
+:root {
+  --product-ivory: #F7F4EE;
+  --product-cream: #EEE8DF;
+  --product-white: #FFFFFF;
+
+  --product-plum: #48243D;
+  --product-velvet: #291522;
+
+  --product-champagne: #B9A38E;
+  --product-taupe: #8C786A;
+
+  --product-text: #382A32;
+  --product-muted: #81766F;
+
+  --product-border: rgba(72, 36, 61, 0.13);
+
+  --product-serif: 'Cormorant Garamond', serif;
+  --product-sans: 'Montserrat', sans-serif;
+
+  --product-transition: 0.4s cubic-bezier(.22, 1, .36, 1);
+}
+
+
+.product-detail-body {
+  margin: 0;
+  background: var(--product-ivory);
+  color: var(--product-text);
+  font-family: var(--product-sans);
+  font-size: 14px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+.product-detail-body *,
+.product-detail-body *::before,
+.product-detail-body *::after {
+  box-sizing: border-box;
+}
+
+.product-detail-body img {
+  display: block;
+  max-width: 100%;
+}
+
+.product-detail-body a {
+  color: inherit;
+}
+
+.product-detail-body button {
+  font: inherit;
+}
+
+.product-detail-body [hidden] {
+  display: none !important;
+}
+
+
+/* =========================================================
+   02. PRODUCT PAGE HEADER
+========================================================= */
 
 .product-page-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  padding: 25px 6%;
   position: relative;
-  z-index: 110;
-  background: rgba(248, 245, 239, 0.96);
-  border-bottom: 1px solid var(--border);
+  z-index: 20;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+
+  width: 100%;
+  min-height: 82px;
+  padding: 18px 6%;
+
+  background: rgba(247, 244, 238, 0.96);
+  border-bottom: 1px solid var(--product-border);
+}
+
+.product-back-link,
+.product-bag-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--product-plum);
+  font-family: var(--product-sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.7px;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  transition: color var(--product-transition);
 }
 
 .product-back-link {
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 0.5px;
-  text-decoration: none;
-  transition: color 0.3s ease;
+  justify-self: start;
 }
 
-.product-back-link:hover {
-  color: var(--deep-rose);
+.product-back-link span {
+  font-size: 19px;
+  line-height: 1;
+  transition: transform var(--product-transition);
+}
+
+.product-back-link:hover span {
+  transform: translateX(-4px);
+}
+
+.product-back-link:hover,
+.product-bag-link:hover {
+  color: var(--product-champagne);
 }
 
 .product-brand-name {
-  color: var(--dark);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 25px;
+  justify-self: center;
+
+  color: var(--product-plum);
+  font-family: var(--product-serif);
+  font-size: clamp(20px, 2.2vw, 29px);
   font-weight: 500;
-  letter-spacing: 0.5px;
+  letter-spacing: -0.5px;
+  line-height: 1;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .product-brand-name span {
-  color: var(--deep-rose);
-  font-family: 'Great Vibes', cursive;
-  font-size: 23px;
-}
-
-.product-page-header .bag-button {
-  position: relative;
-  z-index: 111;
+  color: var(--product-champagne);
+  font-style: italic;
 }
 
 .product-bag-link {
-  color: var(--dark);
+  justify-self: end;
+}
+
+.product-bag-link #bagCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 23px;
+  height: 23px;
+  padding: 0 6px;
+
+  border: 1px solid var(--product-champagne);
+  border-radius: 50%;
+
+  color: var(--product-plum);
   font-size: 10px;
-  letter-spacing: 1.5px;
-  text-decoration: none;
 }
 
 
-/* =========================================
-   2. PRODUCT PAGE LAYOUT
-========================================= */
-
-.product-detail-body {
-  background: var(--ivory);
-}
-
-.product-detail-body main {
-  overflow: hidden;
-}
+/* =========================================================
+   03. MAIN PRODUCT PRESENTATION
+========================================================= */
 
 .standalone-product-page {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.82fr);
   align-items: start;
-  gap: 75px;
-  max-width: 1250px;
-  margin: 75px auto 95px;
-  padding: 0 5%;
+  gap: clamp(45px, 7vw, 110px);
+
+  width: min(1320px, 88%);
+  margin: 0 auto;
+  padding: clamp(55px, 8vw, 110px) 0;
 }
 
 
-/* =========================================
-   3. PRODUCT GALLERY
-========================================= */
+/* =========================================================
+   04. PRODUCT GALLERY
+========================================================= */
 
 .product-page-gallery {
-  position: relative;
   min-width: 0;
 }
 
@@ -99,219 +193,339 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 1 / 1;
+
+  width: 100%;
+  aspect-ratio: 1 / 1.04;
   overflow: hidden;
-  background: #f1ece5;
-  border: 1px solid rgba(231, 220, 211, 0.6);
+
+  background: var(--product-white);
 }
 
-.gallery-main img {
-  display: block;
+.gallery-main > img {
   width: 100%;
   height: 100%;
+  padding: clamp(20px, 4vw, 55px);
+
   object-fit: contain;
-  transition: transform 0.5s ease;
+  object-position: center;
+
+  transition: transform 0.7s cubic-bezier(.22, 1, .36, 1);
 }
 
-.gallery-main:hover img {
+.gallery-main:hover > img {
   transform: scale(1.025);
 }
 
 .gallery-arrow {
   position: absolute;
-  top: 50%;
   z-index: 2;
+  top: 50%;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  transform: translateY(-50%);
-  border: 1px solid rgba(231, 220, 211, 0.8);
+
+  width: 42px;
+  height: 42px;
+  padding: 0;
+
+  border: 1px solid rgba(72, 36, 61, 0.16);
   border-radius: 50%;
-  background: rgba(248, 245, 239, 0.85);
-  color: var(--dark);
-  font-size: 26px;
+
+  background: rgba(247, 244, 238, 0.9);
+  color: var(--product-plum);
+
+  font-family: var(--product-serif);
+  font-size: 27px;
+  line-height: 1;
+
   cursor: pointer;
-  transition: background 0.3s ease;
+  transform: translateY(-50%);
+  transition:
+    background var(--product-transition),
+    color var(--product-transition),
+    border-color var(--product-transition);
 }
 
 .gallery-arrow:hover {
-  background: var(--white);
+  border-color: var(--product-plum);
+  background: var(--product-plum);
+  color: var(--product-white);
 }
 
-#previousPhoto {
-  left: 12px;
+.gallery-previous {
+  left: 18px;
 }
 
-#nextPhoto {
-  right: 12px;
+.gallery-next {
+  right: 18px;
 }
 
 .product-thumbnails {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
-  overflow-x: auto;
+
   margin-top: 18px;
-  padding: 4px 2px 14px;
-  scroll-behavior: smooth;
 }
 
 .product-thumbnail {
-  flex: 0 0 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   width: 76px;
-  height: 76px;
-  padding: 3px;
-  border: 1px solid transparent;
-  background: #f1ece5;
+  height: 82px;
+  padding: 5px;
+
+  border: 1px solid var(--product-border);
+  background: var(--product-white);
+
   cursor: pointer;
-  transition: border-color 0.3s ease;
+  opacity: 0.7;
+
+  transition:
+    opacity var(--product-transition),
+    border-color var(--product-transition);
+}
+
+.product-thumbnail:hover,
+.product-thumbnail.selected {
+  border-color: var(--product-plum);
+  opacity: 1;
 }
 
 .product-thumbnail img {
-  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-}
-
-.product-thumbnail.selected {
-  border: 2px solid var(--deep-rose);
+  object-fit: contain;
 }
 
 .gallery-hint {
-  margin-top: 12px;
-  color: var(--muted);
+  margin: 13px 0 0;
+
+  color: var(--product-muted);
   font-size: 9px;
-  letter-spacing: 1.5px;
-  text-align: center;
+  font-weight: 400;
+  letter-spacing: 1.8px;
   text-transform: uppercase;
 }
 
 
-/* =========================================
-   4. PRODUCT INFORMATION
-========================================= */
+/* =========================================================
+   05. PRODUCT INFORMATION
+========================================================= */
 
 .standalone-product-info {
+  position: sticky;
+  top: 35px;
   min-width: 0;
-  padding-top: 20px;
+  padding-top: 12px;
 }
 
-.standalone-product-info .eyebrow {
-  color: var(--deep-rose);
+.standalone-product-info > .eyebrow {
+  margin: 0 0 15px;
+
+  color: var(--product-champagne);
   font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 2.5px;
+  font-weight: 600;
+  letter-spacing: 3px;
   text-transform: uppercase;
 }
 
 .standalone-product-info h1 {
-  max-width: 520px;
-  margin: 12px 0;
-  color: var(--dark);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(34px, 4vw, 48px);
-  font-weight: 500;
-  line-height: 1.12;
-}
+  margin: 0;
 
-.standalone-product-info > p {
-  color: var(--muted);
+  color: var(--product-plum);
+  font-family: var(--product-serif);
+  font-size: clamp(38px, 4.5vw, 61px);
+  font-weight: 500;
+  letter-spacing: -1.5px;
+  line-height: 1.04;
 }
 
 .product-size {
-  margin: 15px 0;
-  color: var(--muted);
+  margin: 15px 0 0;
+
+  color: var(--product-muted);
   font-size: 11px;
-  letter-spacing: 0.8px;
+  font-weight: 400;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
 }
 
 .product-detail-price {
-  margin: 22px 0;
-  color: var(--dark);
-  font-size: 16px;
+  margin: 23px 0 30px;
+
+  color: var(--product-plum);
+  font-family: var(--product-serif);
+  font-size: 29px;
   font-weight: 500;
+  line-height: 1.2;
 }
 
-#productAddToCart {
-  width: 100%;
-  max-width: 420px;
-  min-height: 52px;
-  border: 1px solid var(--deep-rose);
-  background: var(--deep-rose);
-  color: var(--white);
-  font-family: 'Montserrat', sans-serif;
+
+/* =========================================================
+   06. PRODUCT VARIATIONS
+========================================================= */
+
+.product-variant-selector {
+  margin: 24px 0 8px;
+}
+
+.product-variant-heading {
+  margin: 0 0 13px;
+
+  color: var(--product-muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.product-variant-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.product-variant-option {
+  min-height: 42px;
+  padding: 9px 17px;
+
+  border: 1px solid var(--product-border);
+  background: transparent;
+  color: var(--product-text);
+
   font-size: 10px;
   font-weight: 500;
-  letter-spacing: 2px;
+  letter-spacing: 0.8px;
+
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition:
+    background var(--product-transition),
+    border-color var(--product-transition),
+    color var(--product-transition);
+}
+
+.product-variant-option:hover,
+.product-variant-option.selected {
+  border-color: var(--product-plum);
+  background: var(--product-plum);
+  color: var(--product-white);
+}
+
+
+/* =========================================================
+   07. ADD TO BAG BUTTON
+========================================================= */
+
+#productAddToCart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 56px;
+  margin: 0;
+
+  border: 1px solid var(--product-plum);
+  border-radius: 0;
+
+  background: var(--product-plum);
+  color: var(--product-white);
+
+  font-family: var(--product-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.3px;
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transition:
+    background var(--product-transition),
+    color var(--product-transition),
+    border-color var(--product-transition);
 }
 
 #productAddToCart:hover {
-  background: transparent;
-  color: var(--deep-rose);
+  border-color: var(--product-velvet);
+  background: var(--product-velvet);
 }
 
 .add-to-cart-message {
-  min-height: 18px;
-  margin-top: 12px;
-  color: var(--deep-rose);
+  min-height: 20px;
+  margin: 12px 0 0;
+
+  color: var(--product-taupe);
   font-size: 11px;
+  line-height: 1.6;
 }
 
 
-/* =========================================
-   5. PRODUCT DESCRIPTION
-========================================= */
+/* =========================================================
+   08. PRODUCT DESCRIPTION AND BENEFITS
+========================================================= */
 
 .product-description-block {
-  margin: 35px 0;
-  padding-top: 25px;
-  border-top: 1px solid var(--border);
+  margin-top: 32px;
+  padding-top: 23px;
+
+  border-top: 1px solid var(--product-border);
 }
 
-.product-description-block .product-section-label,
-.product-description-block h3 {
-  margin-bottom: 13px;
-  color: var(--deep-rose);
-  font-size: 10px;
-  font-weight: 500;
+.product-section-label {
+  margin: 0 0 12px;
+
+  color: var(--product-plum);
+  font-size: 9px;
+  font-weight: 600;
   letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
-.product-description-block p:not(.product-section-label),
-.product-description-block li {
-  color: var(--muted);
+#productDescription {
+  margin: 0;
+
+  color: var(--product-muted);
   font-size: 12px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 2;
 }
 
-.product-description-block ul {
-  padding-left: 18px;
+#productBenefits {
+  display: grid;
+  gap: 10px;
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.product-description-block li {
-  padding-left: 4px;
-  margin-bottom: 5px;
+#productBenefits li {
+  position: relative;
+  padding-left: 19px;
+
+  color: var(--product-muted);
+  font-size: 12px;
+  line-height: 1.8;
 }
 
+#productBenefits li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
 
-/* =========================================
-   6. EDITORIAL SHARED STYLES
-========================================= */
-
-.product-editorial-eyebrow {
-  margin: 0 0 15px;
-  color: var(--deep-rose);
-  font-family: 'Montserrat', sans-serif;
+  color: var(--product-champagne);
+  content: "✦";
   font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
 }
+
+
+/* =========================================================
+   09. EDITORIAL SECTION SHARED STYLES
+========================================================= */
 
 .product-editorial-section,
 .product-glance-section,
@@ -319,536 +533,790 @@
 .product-skin-section,
 .product-ingredients-section,
 .product-how-to-section,
-.product-routine-section {
-  padding: 85px 7%;
+.product-routine-section,
+.related-products-section {
+  padding: clamp(65px, 9vw, 115px) 6%;
 }
 
-.product-section-heading {
+.product-editorial-eyebrow {
+  margin: 0 0 15px;
+
+  color: var(--product-champagne);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.product-section-heading,
+.related-products-heading {
   max-width: 650px;
-  margin: 0 auto 45px;
+  margin: 0 auto 48px;
   text-align: center;
 }
 
 .product-section-heading h2,
+.related-products-heading h2,
 .product-editorial-inner h2,
 .product-choice-inner h2,
-.product-how-to-inner h2,
-.related-products-heading h2 {
-  margin: 0 0 15px;
-  color: var(--dark);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(32px, 4vw, 45px);
+.product-how-to-inner h2 {
+  margin: 0;
+
+  color: var(--product-plum);
+  font-family: var(--product-serif);
+  font-size: clamp(36px, 4vw, 53px);
   font-weight: 500;
-  line-height: 1.15;
+  letter-spacing: -0.8px;
+  line-height: 1.12;
 }
 
-.product-section-heading > p:last-child {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 300;
+.product-section-heading > p:last-child,
+.related-products-heading > p:last-child {
+  margin: 15px 0 0;
+
+  color: var(--product-muted);
+  font-size: 11px;
   line-height: 1.9;
 }
 
 
-/* =========================================
-   7. THE BEAUTY EDIT
-========================================= */
+/* =========================================================
+   10. THE BEAUTY EDIT
+========================================================= */
 
 .product-editorial-section {
-  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+
+  background: var(--product-velvet);
+  color: var(--product-white);
   text-align: center;
 }
 
 .product-editorial-inner {
-  max-width: 720px;
+  position: relative;
+  z-index: 1;
+
+  width: min(760px, 100%);
   margin: 0 auto;
 }
 
+.product-editorial-section .product-editorial-eyebrow {
+  color: var(--product-champagne);
+}
+
 .product-editorial-inner h2 {
-  margin-bottom: 22px;
-  font-size: clamp(34px, 4vw, 48px);
+  color: var(--product-white);
 }
 
 .product-editorial-inner > p:last-child {
   max-width: 620px;
-  margin: 0 auto;
-  color: var(--muted);
+  margin: 25px auto 0;
+
+  color: rgba(255, 255, 255, 0.76);
   font-size: 13px;
-  font-weight: 300;
   line-height: 2.1;
 }
 
 
-/* =========================================
-   8. AT A GLANCE
-========================================= */
+/* =========================================================
+   11. AT A GLANCE
+========================================================= */
 
 .product-glance-section {
-  background: var(--ivory);
+  background: var(--product-cream);
 }
 
 .product-glance-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  max-width: 1050px;
+
+  width: min(1100px, 100%);
   margin: 0 auto;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+
+  border-top: 1px solid var(--product-border);
+  border-bottom: 1px solid var(--product-border);
 }
 
 .product-glance-item {
-  padding: 28px 20px;
-  border-right: 1px solid var(--border);
+  min-width: 0;
+  padding: 29px 20px;
   text-align: center;
 }
 
-.product-glance-item:last-child {
-  border-right: none;
+.product-glance-item + .product-glance-item {
+  border-left: 1px solid var(--product-border);
 }
 
 .product-glance-label {
-  margin: 0 0 12px;
-  color: var(--deep-rose);
+  margin: 0 0 10px;
+
+  color: var(--product-champagne);
   font-size: 9px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 1.8px;
+  text-transform: uppercase;
 }
 
 .product-glance-value {
   margin: 0;
-  color: var(--dark);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 19px;
+
+  color: var(--product-plum);
+  font-family: var(--product-serif);
+  font-size: 21px;
+  font-weight: 500;
   line-height: 1.4;
 }
 
 
-/* =========================================
-   9. WHY WE CHOSE IT
-========================================= */
+/* =========================================================
+   12. WHY WE CHOSE IT
+========================================================= */
 
 .product-choice-section {
-  background: #eee6df;
+  background: var(--product-ivory);
   text-align: center;
 }
 
 .product-choice-inner {
-  max-width: 700px;
+  width: min(760px, 100%);
   margin: 0 auto;
 }
 
-.product-choice-inner h2 {
-  margin-bottom: 22px;
-}
-
 .product-choice-inner > p:last-child {
-  color: var(--muted);
+  margin: 25px 0 0;
+
+  color: var(--product-muted);
   font-size: 13px;
-  font-weight: 300;
   line-height: 2.1;
 }
 
 
-/* =========================================
-   10. SKIN DETAILS
-========================================= */
+/* =========================================================
+   13. SKIN CONCERNS AND SUITABILITY
+========================================================= */
 
 .product-skin-section {
-  background: var(--ivory);
+  background: var(--product-cream);
 }
 
 #productSkinDetails {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 35px;
-  max-width: 850px;
+  gap: 45px;
+
+  width: min(950px, 100%);
   margin: 0 auto;
 }
 
 .product-detail-subheading {
-  margin-bottom: 18px;
-  color: var(--dark);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 25px;
+  margin: 0 0 18px;
+
+  color: var(--product-plum);
+  font-family: var(--product-serif);
+  font-size: 27px;
   font-weight: 500;
 }
 
 #productSkinDetails ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 #productSkinDetails li {
-  padding: 13px 0;
-  border-bottom: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
+  padding: 9px 15px;
+
+  border: 1px solid var(--product-border);
+  background: rgba(255, 255, 255, 0.45);
+
+  color: var(--product-muted);
+  font-size: 10px;
+  line-height: 1.5;
 }
 
 
-/* =========================================
-   11. INGREDIENT EDIT
-========================================= */
+/* =========================================================
+   14. INGREDIENTS
+========================================================= */
 
 .product-ingredients-section {
-  background: var(--cream);
+  background: var(--product-ivory);
 }
 
 .product-ingredients-content {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  max-width: 1050px;
+  gap: 18px;
+
+  width: min(1100px, 100%);
   margin: 0 auto;
 }
 
 .product-ingredient-item {
-  padding: 28px 24px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.45);
-  text-align: center;
+  min-width: 0;
+  padding: 27px 24px;
+
+  border: 1px solid var(--product-border);
+  background: var(--product-white);
 }
 
 .product-ingredient-item h3 {
   margin: 0 0 12px;
-  color: var(--dark);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 23px;
+
+  color: var(--product-plum);
+  font-family: var(--product-serif);
+  font-size: 24px;
   font-weight: 500;
+  line-height: 1.25;
 }
 
 .product-ingredient-item p {
   margin: 0;
-  color: var(--muted);
+
+  color: var(--product-muted);
   font-size: 11px;
-  font-weight: 300;
   line-height: 1.9;
 }
 
 .product-full-ingredients {
-  max-width: 850px;
-  margin: 35px auto 0;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
+  width: min(1100px, 100%);
+  margin: 25px auto 0;
+  padding: 19px 22px;
+
+  border: 1px solid var(--product-border);
+  background: var(--product-cream);
 }
 
 .product-full-ingredients summary {
-  color: var(--deep-rose);
-  cursor: pointer;
+  color: var(--product-plum);
   font-size: 10px;
-  letter-spacing: 1.5px;
-  text-align: center;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+
+  cursor: pointer;
 }
 
 .product-full-ingredients p {
-  margin-top: 20px;
-  color: var(--muted);
+  margin: 18px 0 0;
+
+  color: var(--product-muted);
   font-size: 11px;
   line-height: 2;
+  overflow-wrap: anywhere;
 }
 
 
-/* =========================================
-   12. HOW TO USE
-========================================= */
+/* =========================================================
+   15. HOW TO USE
+========================================================= */
 
 .product-how-to-section {
-  background: #eee6df;
-}
-
-.product-how-to-inner {
-  max-width: 750px;
-  margin: 0 auto;
+  background: var(--product-velvet);
+  color: var(--product-white);
   text-align: center;
 }
 
+.product-how-to-inner {
+  width: min(760px, 100%);
+  margin: 0 auto;
+}
+
+.product-how-to-inner .product-editorial-eyebrow {
+  color: var(--product-champagne);
+}
+
 .product-how-to-inner h2 {
-  margin-bottom: 30px;
+  color: var(--product-white);
 }
 
 #productHowToContent {
-  color: var(--muted);
+  margin-top: 30px;
+  text-align: left;
+}
+
+#productHowToContent p,
+#productHowToContent li {
+  color: rgba(255, 255, 255, 0.8);
   font-size: 12px;
-  font-weight: 300;
   line-height: 2;
 }
 
 #productHowToContent ol {
-  max-width: 600px;
-  margin: 0 auto;
-  padding-left: 25px;
-  text-align: left;
+  display: grid;
+  gap: 15px;
+
+  margin: 0;
+  padding-left: 23px;
 }
 
 #productHowToContent li {
-  padding: 10px 0 10px 8px;
+  padding-left: 8px;
+}
+
+#productHowToContent li::marker {
+  color: var(--product-champagne);
 }
 
 
-/* =========================================
-   13. COMPLETE THE RITUAL
-========================================= */
+/* =========================================================
+   16. COMPLETE THE RITUAL
+========================================================= */
 
 .product-routine-section {
-  background: var(--ivory);
+  background: var(--product-cream);
 }
 
 .product-routine-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
-  max-width: 1050px;
+
+  width: min(1100px, 100%);
   margin: 0 auto;
 }
 
 .product-routine-card {
   min-width: 0;
+  padding-bottom: 20px;
+
+  background: var(--product-white);
   text-align: center;
+}
+
+.product-routine-card > a {
+  display: block;
+  overflow: hidden;
+  background: var(--product-white);
 }
 
 .product-routine-card img {
-  display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
-  margin-bottom: 18px;
-  background: #f1ece5;
+  padding: 22px;
+
   object-fit: contain;
+  transition: transform var(--product-transition);
+}
+
+.product-routine-card > a:hover img {
+  transform: scale(1.04);
 }
 
 .product-routine-card > p {
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 1px;
+  margin: 15px 12px 7px;
+
+  color: var(--product-champagne);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
 }
 
 .product-routine-card h3 {
-  margin: 8px 0;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 22px;
+  margin: 0 15px;
+
+  color: var(--product-plum);
+  font-family: var(--product-serif);
+  font-size: 23px;
   font-weight: 500;
+  line-height: 1.3;
 }
 
-.product-routine-card a {
-  color: var(--dark);
+.product-routine-card h3 a {
   text-decoration: none;
-  transition: color 0.3s ease;
 }
 
-.product-routine-card a:hover {
-  color: var(--deep-rose);
+.product-routine-card h3 a:hover {
+  color: var(--product-champagne);
+}
+
+.product-routine-card h3 + p {
+  color: var(--product-text);
+  font-family: var(--product-serif);
+  font-size: 19px;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 
-/* =========================================
-   14. YOU MAY ALSO LOVE
-========================================= */
+/* =========================================================
+   17. YOU MAY ALSO LOVE
+========================================================= */
 
 .related-products-section {
-  max-width: none;
-  margin: 0;
-  padding: 85px 7%;
-  background: var(--cream);
-}
-
-.related-products-section[hidden] {
-  display: none !important;
-}
-
-.related-products-heading {
-  margin-bottom: 45px;
-  text-align: center;
-}
-
-.related-products-heading h2 {
-  margin: 5px 0 15px;
-  color: var(--dark);
-  font-size: clamp(30px, 4vw, 42px);
-}
-
-.related-products-heading > p:last-child {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
+  background: var(--product-ivory);
 }
 
 .related-products-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  justify-content: center;
-  gap: 20px;
-  max-width: 1050px;
+  gap: 22px;
+
+  width: min(1200px, 100%);
   margin: 0 auto;
 }
 
 .related-product-card {
-  width: 100%;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  padding-bottom: 20px;
-  background: rgba(255, 255, 255, 0.35);
+
+  background: var(--product-white);
+  text-align: left;
 }
 
 .related-product-image {
   overflow: hidden;
-  background: var(--cream);
+  background: var(--product-white);
+}
+
+.related-product-image a {
+  display: block;
 }
 
 .related-product-image img {
-  display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  transition: transform 0.5s ease;
+  aspect-ratio: 1 / 1.08;
+  padding: 20px;
+
+  object-fit: contain;
+  transition: transform var(--product-transition);
 }
 
-.related-product-card:hover .related-product-image img {
-  transform: scale(1.04);
+.related-product-image a:hover img {
+  transform: scale(1.045);
 }
 
 .related-product-info {
-  padding: 15px 15px 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+
+  padding: 19px 18px 22px;
 }
 
 .related-product-brand {
-  margin: 3px 0;
-  color: var(--deep-rose);
+  margin: 0 0 8px;
+
+  color: var(--product-champagne);
   font-size: 9px;
+  font-weight: 600;
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
 
 .related-product-info h3 {
-  margin: 8px 0;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 21px;
+  margin: 0;
+
+  color: var(--product-plum);
+  font-family: var(--product-serif);
+  font-size: 23px;
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .related-product-info h3 a {
-  color: var(--dark);
   text-decoration: none;
+  transition: color var(--product-transition);
+}
+
+.related-product-info h3 a:hover {
+  color: var(--product-champagne);
 }
 
 .related-product-price {
-  margin: 6px 0;
-  color: var(--dark);
-  font-size: 12px;
+  margin: 12px 0 17px;
+
+  color: var(--product-text);
+  font-family: var(--product-serif);
+  font-size: 20px;
 }
 
 .related-add-button {
   width: 100%;
-  margin-top: 10px;
-  padding: 10px 5px;
-  border: 1px solid var(--border);
+  min-height: 42px;
+  margin-top: auto;
+  padding: 10px 15px;
+
+  border: 1px solid var(--product-plum);
   background: transparent;
-  color: var(--deep-rose);
+  color: var(--product-plum);
+
   font-size: 9px;
-  letter-spacing: 1.5px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition:
+    background var(--product-transition),
+    color var(--product-transition);
 }
 
 .related-add-button:hover {
-  background: var(--deep-rose);
-  color: var(--white);
+  background: var(--product-plum);
+  color: var(--product-white);
 }
 
 .related-view-link {
-  display: block;
-  margin-top: 9px;
-  color: var(--deep-rose);
-  font-size: 9px;
+  display: inline-block;
+  margin-top: 14px;
+  padding-bottom: 3px;
+
+  border-bottom: 1px solid var(--product-border);
+
+  color: var(--product-muted);
+  font-size: 10px;
   letter-spacing: 0.7px;
-  text-align: center;
+  text-decoration: none;
+
+  transition:
+    color var(--product-transition),
+    border-color var(--product-transition);
+}
+
+.related-view-link:hover {
+  border-color: var(--product-plum);
+  color: var(--product-plum);
+}
+
+
+/* =========================================================
+   18. SHOPPING BAG TOAST
+========================================================= */
+
+.bag-toast {
+  position: fixed;
+  z-index: 1000;
+  right: 25px;
+  bottom: 25px;
+
+  width: min(390px, calc(100% - 32px));
+  padding: 22px;
+
+  border: 1px solid var(--product-border);
+  background: var(--product-white);
+
+  box-shadow: 0 15px 55px rgba(41, 21, 34, 0.16);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+
+  transition:
+    opacity var(--product-transition),
+    visibility var(--product-transition),
+    transform var(--product-transition);
+}
+
+.bag-toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.bag-toast-close {
+  position: absolute;
+  top: 9px;
+  right: 12px;
+
+  width: 28px;
+  height: 28px;
+  padding: 0;
+
+  border: 0;
+  background: transparent;
+  color: var(--product-muted);
+
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.bag-toast-content {
+  display: grid;
+  grid-template-columns: 85px 1fr;
+  align-items: center;
+  gap: 18px;
+}
+
+.bag-toast-content > img {
+  width: 85px;
+  height: 95px;
+  padding: 5px;
+
+  background: var(--product-ivory);
+  object-fit: contain;
+}
+
+.bag-toast-details {
+  min-width: 0;
+  padding-right: 12px;
+}
+
+.bag-toast-heading {
+  margin: 0 0 7px;
+
+  color: var(--product-champagne);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.7px;
+}
+
+#bagToastName {
+  margin: 0;
+
+  color: var(--product-plum);
+  font-family: var(--product-serif);
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+#bagToastPrice {
+  margin: 6px 0 12px;
+
+  color: var(--product-muted);
+  font-family: var(--product-serif);
+  font-size: 17px;
+}
+
+#bagToastView {
+  display: inline-block;
+  padding-bottom: 3px;
+
+  border-bottom: 1px solid var(--product-champagne);
+
+  color: var(--product-plum);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
   text-decoration: none;
 }
 
 
-/* =========================================
-   15. HIDDEN PRODUCT SECTIONS
-========================================= */
+/* =========================================================
+   19. TABLET
+========================================================= */
 
-.product-editorial-section[hidden],
-.product-glance-section[hidden],
-.product-choice-section[hidden],
-.product-skin-section[hidden],
-.product-ingredients-section[hidden],
-.product-how-to-section[hidden],
-.product-routine-section[hidden],
-.related-products-section[hidden] {
-  display: none !important;
-}
-
-
-/* =========================================
-   16. TABLET RESPONSIVE DESIGN
-========================================= */
-
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
 
   .standalone-product-page {
-    gap: 40px;
-    padding: 0 4%;
+    grid-template-columns: minmax(0, 1fr) minmax(290px, 0.85fr);
+    gap: 38px;
+    width: 90%;
   }
 
   .product-glance-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .product-glance-item:nth-child(2) {
-    border-right: none;
+  .product-glance-item:nth-child(3) {
+    border-left: 0;
+    border-top: 1px solid var(--product-border);
   }
 
-  .product-glance-item:nth-child(-n+2) {
-    border-bottom: 1px solid var(--border);
+  .product-glance-item:nth-child(4) {
+    border-top: 1px solid var(--product-border);
   }
 
   .related-products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 600px;
+    gap: 20px;
   }
+
 }
 
 
-/* =========================================
-   17. MOBILE PRODUCT PAGE
-========================================= */
+/* =========================================================
+   20. MOBILE
+========================================================= */
 
-@media (max-width: 750px) {
+@media (max-width: 700px) {
 
   .product-page-header {
-    gap: 10px;
-    padding: 18px 4%;
+    min-height: 68px;
+    padding: 14px 5%;
   }
 
-  .product-back-link {
-    font-size: 9px;
+  .product-back-link,
+  .product-bag-link {
+    gap: 6px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .product-back-link span {
+    font-size: 16px;
   }
 
   .product-brand-name {
-    font-size: 19px;
+    font-size: clamp(15px, 4vw, 21px);
   }
 
-  .product-brand-name span {
-    font-size: 19px;
+  .product-bag-link #bagCount {
+    min-width: 20px;
+    height: 20px;
+    font-size: 9px;
   }
 
   .standalone-product-page {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    margin: 35px auto 55px;
-    padding: 0 5%;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+
+    width: 100%;
+    padding: 28px 5% 65px;
+  }
+
+  .product-page-gallery,
+  .standalone-product-info {
+    width: 100%;
   }
 
   .standalone-product-info {
-    padding-top: 5px;
+    position: static;
+    padding-top: 0;
+  }
+
+  .gallery-main {
+    aspect-ratio: 1 / 1;
+  }
+
+  .gallery-main > img {
+    padding: 25px;
+  }
+
+  .gallery-arrow {
+    width: 35px;
+    height: 35px;
+    font-size: 23px;
+  }
+
+  .gallery-previous {
+    left: 10px;
+  }
+
+  .gallery-next {
+    right: 10px;
+  }
+
+  .product-thumbnail {
+    width: 65px;
+    height: 70px;
   }
 
   .standalone-product-info h1 {
-    font-size: 34px;
+    font-size: clamp(37px, 10vw, 49px);
+  }
+
+  .product-detail-price {
+    margin: 18px 0 25px;
+    font-size: 27px;
   }
 
   .product-editorial-section,
@@ -859,96 +1327,145 @@
   .product-how-to-section,
   .product-routine-section,
   .related-products-section {
-    padding: 60px 6%;
+    padding: 65px 6%;
   }
 
-  .product-ingredients-content {
-    grid-template-columns: 1fr;
+  .product-section-heading,
+  .related-products-heading {
+    margin-bottom: 35px;
   }
 
-  .product-routine-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+  .product-section-heading h2,
+  .related-products-heading h2,
+  .product-editorial-inner h2,
+  .product-choice-inner h2,
+  .product-how-to-inner h2 {
+    font-size: 39px;
+  }
+
+  .product-glance-item {
+    padding: 23px 12px;
+  }
+
+  .product-glance-value {
+    font-size: 19px;
   }
 
   #productSkinDetails {
     grid-template-columns: 1fr;
-    gap: 25px;
+    gap: 30px;
   }
 
-  .product-section-heading {
-    margin-bottom: 32px;
-  }
-}
-
-
-/* =========================================
-   18. SMALL MOBILE SCREENS
-========================================= */
-
-@media (max-width: 480px) {
-
-  .product-page-header {
-    padding-right: 4%;
-    padding-left: 4%;
+  .product-ingredients-content {
+    grid-template-columns: 1fr;
+    gap: 13px;
   }
 
-  .product-back-link,
-  .product-bag-link {
-    font-size: 9px;
-  }
-
-  .standalone-product-info h1 {
-    font-size: 31px;
-  }
-
-  .product-glance-item {
-    padding: 22px 10px;
-  }
-
-  .product-glance-value {
-    font-size: 17px;
-  }
-
-  .related-products-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-
-  .related-product-info {
-    padding: 12px 10px 0;
-  }
-
-  .related-product-info h3 {
-    font-size: 18px;
+  .product-ingredient-item {
+    padding: 23px;
   }
 
   .product-routine-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
+
+  .product-routine-card h3 {
+    font-size: 19px;
+  }
+
+  .product-routine-card img {
+    padding: 13px;
+  }
+
+  .related-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .related-product-info {
+    padding: 14px 12px 17px;
+  }
+
+  .related-product-info h3 {
+    font-size: 20px;
+  }
+
+  .related-product-image img {
+    padding: 12px;
+  }
+
+  .bag-toast {
+    right: 16px;
+    bottom: 16px;
+    padding: 18px;
+  }
+
 }
 
 
-/* =========================================
-   19. REDUCED MOTION
-========================================= */
+/* =========================================================
+   21. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 390px) {
+
+  .product-page-header {
+    grid-template-columns: 1fr auto;
+    row-gap: 10px;
+  }
+
+  .product-brand-name {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .product-back-link {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .product-bag-link {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .product-glance-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-glance-item + .product-glance-item {
+    border-top: 1px solid var(--product-border);
+    border-left: 0;
+  }
+
+  .product-routine-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* =========================================================
+   22. ACCESSIBILITY AND MOTION
+========================================================= */
+
+.product-detail-body a:focus-visible,
+.product-detail-body button:focus-visible,
+.product-detail-body summary:focus-visible {
+  outline: 2px solid var(--product-champagne);
+  outline-offset: 4px;
+}
 
 @media (prefers-reduced-motion: reduce) {
 
-  .gallery-main img,
-  .gallery-arrow,
-  .product-thumbnail,
-  #productAddToCart,
-  .product-routine-card a,
-  .related-product-image img,
-  .related-add-button,
-  .product-back-link {
-    transition: none !important;
-  }
-
-  .gallery-main:hover img,
-  .related-product-card:hover .related-product-image img {
-    transform: none;
+  .product-detail-body *,
+  .product-detail-body *::before,
+  .product-detail-body *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 
 }
