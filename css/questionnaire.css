@@ -1,26 +1,43 @@
 
-/* =========================================
+/* =====================================================
    CURATED WITH CARE BY M.
    THE PERSONAL EDIT — QUESTIONNAIRE
-========================================= */
+   PORCELAIN IVORY & ROYAL PLUM EDITION
+   ===================================================== */
 
 
-/* 1. BRAND COLOURS */
+/* =====================================================
+   01. QUESTIONNAIRE DESIGN TOKENS
+   ===================================================== */
 
 :root {
-  --ivory: #faf7f2;
-  --cream: #f3ede6;
-  --soft-blush: #eadbd7;
-  --dusty-rose: #b99491;
-  --taupe: #9b8980;
-  --dark: #49413d;
-  --muted: #8d817b;
-  --white: #ffffff;
-  --border: #e7ded6;
+  --questionnaire-ivory: #F7F4EE;
+  --questionnaire-cream: #EEE8DF;
+  --questionnaire-white: #FFFFFF;
+
+  --questionnaire-plum: #48243D;
+  --questionnaire-velvet: #291522;
+
+  --questionnaire-champagne: #B9A38E;
+  --questionnaire-taupe: #8C786A;
+
+  --questionnaire-text: #382A32;
+  --questionnaire-muted: #81766F;
+
+  --questionnaire-border: rgba(72, 36, 61, 0.14);
+  --questionnaire-soft-border: rgba(72, 36, 61, 0.08);
+
+  --questionnaire-heading-font: "Cormorant Garamond", serif;
+  --questionnaire-body-font: "Montserrat", sans-serif;
+
+  --questionnaire-transition:
+    0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 
-/* 2. GENERAL RESET */
+/* =====================================================
+   02. FOUNDATION
+   ===================================================== */
 
 * {
   box-sizing: border-box;
@@ -29,273 +46,486 @@
 }
 
 html {
+  min-height: 100%;
   scroll-behavior: smooth;
 }
 
 body {
-  background: var(--ivory);
-  color: var(--dark);
-  font-family: "Montserrat", sans-serif;
-  font-size: 14px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  background: var(--questionnaire-ivory);
+  color: var(--questionnaire-text);
+
+  font-family: var(--questionnaire-body-font);
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.8;
-  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: var(--questionnaire-plum);
+  color: var(--questionnaire-white);
 }
 
 
-/* 3. HEADER */
+/* =====================================================
+   03. HEADER
+   ===================================================== */
 
 .questionnaire-header {
+  position: relative;
+  padding: 32px 20px 27px;
+
   text-align: center;
-  padding: 30px 20px 25px;
-  background: var(--ivory);
-  border-bottom: 1px solid var(--border);
+
+  background: var(--questionnaire-ivory);
+  border-bottom: 1px solid var(--questionnaire-soft-border);
+}
+
+.questionnaire-header::after {
+  content: "";
+  display: block;
+
+  width: 42px;
+  height: 1px;
+
+  margin: 21px auto 0;
+
+  background: var(--questionnaire-champagne);
 }
 
 .brand-name {
   display: inline-block;
-  color: var(--dark);
+
+  color: var(--questionnaire-plum);
   text-decoration: none;
-  font-family: "Cormorant Garamond", serif;
+
+  font-family: var(--questionnaire-heading-font);
   font-size: 27px;
-  letter-spacing: 2px;
   font-weight: 500;
+  letter-spacing: 2.5px;
+  line-height: 1.2;
 }
 
 .brand-name span {
   display: block;
-  font-family: "Montserrat", sans-serif;
+
+  margin-top: 3px;
+
+  color: var(--questionnaire-champagne);
+
+  font-family: var(--questionnaire-body-font);
   font-size: 9px;
-  letter-spacing: 5px;
-  margin-top: -3px;
+  font-weight: 500;
+  letter-spacing: 6px;
 }
 
 .header-caption {
-  color: var(--muted);
+  margin-top: 13px;
+
+  color: var(--questionnaire-muted);
+
   font-size: 9px;
-  letter-spacing: 2.5px;
-  margin-top: 14px;
+  font-weight: 500;
+  letter-spacing: 2.7px;
+  text-transform: uppercase;
 }
 
 
-/* 4. MAIN AREA */
+/* =====================================================
+   04. MAIN LAYOUT
+   ===================================================== */
 
 .questionnaire-main {
   width: 100%;
-  max-width: 1050px;
+  max-width: 1100px;
+
+  flex: 1;
+
   margin: 0 auto;
-  padding: 75px 25px 100px;
+  padding: 75px 30px 100px;
 }
 
 
-/* 5. INTRODUCTION */
+/* =====================================================
+   05. INTRODUCTION
+   ===================================================== */
 
 .intro-screen {
-  max-width: 720px;
-  margin: 35px auto;
+  position: relative;
+
+  width: 100%;
+  max-width: 760px;
+
+  margin: 15px auto 35px;
+  padding: 85px 65px 80px;
+
+  overflow: hidden;
+
   text-align: center;
-  padding: 70px 45px;
-  background: var(--white);
-  border: 1px solid var(--border);
+
+  background: var(--questionnaire-white);
+  border: 1px solid var(--questionnaire-border);
+  box-shadow: 0 25px 70px rgba(41, 21, 34, 0.045);
+}
+
+.intro-screen::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 50%;
+
+  width: 85px;
+  height: 2px;
+
+  transform: translateX(-50%);
+
+  background: var(--questionnaire-champagne);
+}
+
+.intro-screen::after {
+  content: "";
+
+  position: absolute;
+  top: -110px;
+  right: -120px;
+
+  width: 280px;
+  height: 280px;
+
+  border: 1px solid rgba(185, 163, 142, 0.12);
+  border-radius: 50%;
+
+  pointer-events: none;
 }
 
 .eyebrow {
   display: block;
-  color: var(--dusty-rose);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 3px;
+
+  margin-bottom: 19px;
+
+  color: var(--questionnaire-champagne);
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3.2px;
   line-height: 1.8;
-  margin-bottom: 20px;
+  text-transform: uppercase;
 }
 
 .intro-screen h1 {
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(48px, 7vw, 76px);
+  margin-bottom: 27px;
+
+  color: var(--questionnaire-plum);
+
+  font-family: var(--questionnaire-heading-font);
+  font-size: clamp(54px, 7vw, 78px);
   font-weight: 400;
-  line-height: 1.1;
-  margin-bottom: 28px;
+  letter-spacing: -1.5px;
+  line-height: 1.05;
 }
 
 .intro-description {
   max-width: 510px;
-  margin: 0 auto 15px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 2;
+
+  margin: 0 auto 13px;
+
+  color: var(--questionnaire-muted);
+
+  font-size: 12px;
+  line-height: 2.1;
 }
 
 .intro-note {
-  margin: 32px auto;
-  color: var(--taupe);
-  font-family: "Cormorant Garamond", serif;
-  font-size: 20px;
+  margin: 32px auto 35px;
+
+  color: var(--questionnaire-plum);
+
+  font-family: var(--questionnaire-heading-font);
+  font-size: 21px;
   font-style: italic;
+  line-height: 1.6;
 }
 
 .privacy-note {
   margin-top: 20px;
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 0.5px;
+
+  color: var(--questionnaire-muted);
+
+  font-size: 9px;
+  letter-spacing: 0.4px;
 }
 
 
-/* 6. BUTTONS */
+/* =====================================================
+   06. BUTTONS
+   ===================================================== */
 
 .primary-button,
 .secondary-button {
+  min-height: 53px;
+  padding: 15px 29px;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 52px;
-  padding: 14px 32px;
-  border: 1px solid var(--dark);
-  font-family: "Montserrat", sans-serif;
-  font-size: 10px;
-  font-weight: 500;
+
+  border: 1px solid var(--questionnaire-plum);
+  border-radius: 0;
+
+  font-family: var(--questionnaire-body-font);
+  font-size: 9px;
+  font-weight: 600;
   letter-spacing: 2px;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+
   cursor: pointer;
-  transition: all 0.3s ease;
+
+  transition:
+    background var(--questionnaire-transition),
+    color var(--questionnaire-transition),
+    border-color var(--questionnaire-transition),
+    transform var(--questionnaire-transition);
 }
 
 .primary-button {
-  background: var(--dark);
-  color: var(--white);
+  background: var(--questionnaire-plum);
+  color: var(--questionnaire-white);
 }
 
 .primary-button:hover {
-  background: var(--dusty-rose);
-  border-color: var(--dusty-rose);
+  background: var(--questionnaire-velvet);
+  border-color: var(--questionnaire-velvet);
+  transform: translateY(-2px);
 }
 
 .secondary-button {
   background: transparent;
-  color: var(--dark);
+  color: var(--questionnaire-plum);
 }
 
 .secondary-button:hover {
-  background: var(--cream);
+  background: var(--questionnaire-cream);
+  border-color: var(--questionnaire-champagne);
+}
+
+.primary-button:active,
+.secondary-button:active {
+  transform: translateY(0);
+}
+
+.primary-button:focus-visible,
+.secondary-button:focus-visible {
+  outline: 2px solid var(--questionnaire-champagne);
+  outline-offset: 4px;
 }
 
 
-/* 7. QUESTIONNAIRE AREA */
+/* =====================================================
+   07. QUESTIONNAIRE CONTAINER
+   ===================================================== */
 
 .questions-screen {
-  max-width: 800px;
+  width: 100%;
+  max-width: 820px;
+
   margin: 0 auto;
 }
+
+
+/* =====================================================
+   08. PROGRESS INDICATOR
+   ===================================================== */
 
 .progress-area {
   margin-bottom: 65px;
 }
 
 .progress-area p {
-  margin-bottom: 12px;
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 2px;
+  margin-bottom: 13px;
+
+  color: var(--questionnaire-muted);
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2.3px;
+  text-transform: uppercase;
 }
 
 .progress-track {
-  height: 2px;
   width: 100%;
-  background: var(--border);
+  height: 3px;
+
   overflow: hidden;
+
+  background: rgba(72, 36, 61, 0.09);
 }
 
 .progress-fill {
-  height: 100%;
   width: 11.11%;
-  background: var(--dusty-rose);
-  transition: width 0.4s ease;
+  height: 100%;
+
+  background: var(--questionnaire-plum);
+
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 
-/* 8. QUESTION HEADINGS */
+/* =====================================================
+   09. QUESTION STEPS
+   ===================================================== */
 
 .question-step {
-  border: none;
   min-width: 0;
-  animation: questionAppear 0.45s ease;
+  border: 0;
+
+  animation: questionAppear 0.45s ease both;
 }
 
 .question-step .eyebrow {
-  margin-bottom: 15px;
+  margin-bottom: 16px;
 }
 
 .question-step h2 {
-  max-width: 680px;
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(34px, 5vw, 49px);
+  max-width: 700px;
+
+  margin-bottom: 17px;
+
+  color: var(--questionnaire-plum);
+
+  font-family: var(--questionnaire-heading-font);
+  font-size: clamp(39px, 5vw, 55px);
   font-weight: 400;
-  line-height: 1.2;
-  margin-bottom: 15px;
+  letter-spacing: -0.5px;
+  line-height: 1.13;
 }
 
 .question-description {
-  color: var(--muted);
-  font-size: 12px;
+  max-width: 620px;
+
+  margin-bottom: 32px;
+
+  color: var(--questionnaire-muted);
+
+  font-size: 11px;
   line-height: 1.9;
-  margin-bottom: 35px;
 }
 
 
-/* 9. ANSWER OPTIONS */
+/* =====================================================
+   10. ANSWER OPTION GRIDS
+   ===================================================== */
 
 .option-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 13px;
-  margin-top: 35px;
+
+  gap: 12px;
+
+  margin-top: 34px;
 }
 
 .option-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 35px;
+
+  gap: 11px;
+
+  margin-top: 32px;
 }
+
+
+/* =====================================================
+   11. ANSWER CARDS
+   ===================================================== */
 
 .option-card {
   position: relative;
+
   display: flex;
   align-items: center;
-  min-height: 68px;
-  padding: 17px 20px;
-  background: var(--white);
-  border: 1px solid var(--border);
+
+  min-height: 70px;
+  padding: 17px 21px;
+
+  background: var(--questionnaire-white);
+  border: 1px solid var(--questionnaire-border);
+
   cursor: pointer;
-  transition: all 0.25s ease;
+
+  transition:
+    background var(--questionnaire-transition),
+    border-color var(--questionnaire-transition),
+    box-shadow var(--questionnaire-transition),
+    transform var(--questionnaire-transition);
 }
 
 .option-card:hover {
-  border-color: var(--dusty-rose);
-  background: #fdfaf8;
+  background: #FCFAF7;
+  border-color: var(--questionnaire-champagne);
+  transform: translateY(-1px);
 }
 
 .option-card:has(input:checked) {
-  background: #f5eae7;
-  border-color: var(--dusty-rose);
+  background: #F1EAEF;
+  border-color: var(--questionnaire-plum);
+  box-shadow: inset 3px 0 0 var(--questionnaire-plum);
+}
+
+.option-card:has(input:focus-visible) {
+  outline: 2px solid var(--questionnaire-champagne);
+  outline-offset: 3px;
 }
 
 .option-card input {
   width: 17px;
   height: 17px;
-  margin-right: 14px;
-  accent-color: var(--dusty-rose);
+
   flex-shrink: 0;
+
+  margin-right: 15px;
+
+  accent-color: var(--questionnaire-plum);
+
   cursor: pointer;
 }
 
 .option-card span {
-  color: var(--dark);
-  font-size: 12px;
-  line-height: 1.6;
+  color: var(--questionnaire-text);
+
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.option-card:has(input:checked) span {
+  color: var(--questionnaire-plum);
 }
 
 
-/* 10. TEXT FIELDS */
+/* =====================================================
+   12. TEXT FIELDS
+   ===================================================== */
 
 .form-field {
   margin-top: 30px;
@@ -303,91 +533,132 @@ body {
 
 .form-field label {
   display: block;
+
   margin-bottom: 12px;
-  color: var(--dark);
-  font-size: 12px;
-  line-height: 1.8;
+
+  color: var(--questionnaire-plum);
+
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.9;
 }
 
 .form-field textarea,
 .form-field select {
+  display: block;
+
   width: 100%;
-  padding: 17px;
-  background: var(--white);
-  border: 1px solid var(--border);
+  min-height: 54px;
+
+  padding: 16px 17px;
+
+  background: var(--questionnaire-white);
+  border: 1px solid var(--questionnaire-border);
   border-radius: 0;
-  color: var(--dark);
-  font-family: "Montserrat", sans-serif;
-  font-size: 12px;
+
+  color: var(--questionnaire-text);
+
+  font-family: var(--questionnaire-body-font);
+  font-size: 11px;
+  line-height: 1.8;
+
   outline: none;
-  transition: border-color 0.25s ease;
+
+  transition:
+    border-color var(--questionnaire-transition),
+    box-shadow var(--questionnaire-transition);
 }
 
 .form-field textarea {
+  min-height: 110px;
   resize: vertical;
-  min-height: 100px;
 }
 
 .form-field textarea:focus,
 .form-field select:focus {
-  border-color: var(--dusty-rose);
+  border-color: var(--questionnaire-plum);
+  box-shadow: 0 0 0 3px rgba(72, 36, 61, 0.06);
 }
 
 .form-field textarea::placeholder {
-  color: #b4aaa4;
+  color: #A99D96;
+  opacity: 1;
+}
+
+.form-field select {
+  cursor: pointer;
 }
 
 
-/* 11. QUESTION NAVIGATION */
+/* =====================================================
+   13. QUESTION NAVIGATION
+   ===================================================== */
 
 .question-navigation {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+
   gap: 15px;
-  margin-top: 55px;
+
+  margin-top: 58px;
   padding-top: 30px;
-  border-top: 1px solid var(--border);
+
+  border-top: 1px solid var(--questionnaire-border);
 }
 
 .question-navigation button[hidden] {
-  display: none;
+  display: none !important;
 }
 
 .form-message {
-  margin-top: 18px;
-  color: #9b6965;
-  font-size: 12px;
-  min-height: 20px;
+  min-height: 22px;
+
+  margin-top: 17px;
+
+  color: var(--questionnaire-plum);
+
+  font-size: 11px;
+  line-height: 1.7;
 }
 
 
-/* 12. FOOTER */
+/* =====================================================
+   14. FOOTER
+   ===================================================== */
 
 .questionnaire-footer {
-  padding: 35px 20px;
+  padding: 37px 20px 33px;
+
   text-align: center;
-  background: var(--cream);
-  border-top: 1px solid var(--border);
+
+  background: var(--questionnaire-cream);
+  border-top: 1px solid var(--questionnaire-soft-border);
 }
 
 .questionnaire-footer p:first-child {
-  color: var(--dark);
-  font-size: 10px;
-  font-weight: 500;
+  color: var(--questionnaire-plum);
+
+  font-size: 9px;
+  font-weight: 600;
   letter-spacing: 3px;
 }
 
 .questionnaire-footer p:last-child {
-  margin-top: 8px;
-  color: var(--muted);
-  font-family: "Cormorant Garamond", serif;
-  font-size: 17px;
+  margin-top: 9px;
+
+  color: var(--questionnaire-muted);
+
+  font-family: var(--questionnaire-heading-font);
+  font-size: 18px;
   font-style: italic;
+  line-height: 1.5;
 }
 
 
-/* 13. ANIMATION */
+/* =====================================================
+   15. ANIMATION
+   ===================================================== */
 
 @keyframes questionAppear {
   from {
@@ -402,37 +673,78 @@ body {
 }
 
 
-/* 14. RESPONSIVE DESIGN */
+/* =====================================================
+   16. TABLET
+   ===================================================== */
+
+@media (min-width: 651px) and (max-width: 900px) {
+
+  .questionnaire-main {
+    padding: 60px 35px 85px;
+  }
+
+  .intro-screen {
+    padding: 70px 45px;
+  }
+
+  .progress-area {
+    margin-bottom: 55px;
+  }
+
+}
+
+
+/* =====================================================
+   17. MOBILE
+   ===================================================== */
 
 @media (max-width: 650px) {
 
   .questionnaire-header {
-    padding: 23px 15px;
+    padding: 25px 15px 22px;
   }
 
   .brand-name {
     font-size: 23px;
   }
 
+  .brand-name span {
+    font-size: 8px;
+  }
+
+  .header-caption {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
   .questionnaire-main {
-    padding: 40px 17px 70px;
+    padding: 38px 17px 65px;
   }
 
   .intro-screen {
-    margin: 10px auto;
-    padding: 55px 22px;
+    margin: 5px auto 25px;
+    padding: 60px 23px 55px;
   }
 
   .intro-screen h1 {
-    font-size: 49px;
+    font-size: clamp(48px, 12vw, 60px);
   }
 
   .intro-description {
-    font-size: 12px;
+    font-size: 11px;
   }
 
   .intro-note {
-    font-size: 18px;
+    font-size: 19px;
+  }
+
+  .privacy-note {
+    font-size: 9px;
+    line-height: 1.8;
+  }
+
+  .questions-screen {
+    width: 100%;
   }
 
   .progress-area {
@@ -440,36 +752,71 @@ body {
   }
 
   .question-step h2 {
-    font-size: 36px;
+    font-size: clamp(36px, 9vw, 43px);
+  }
+
+  .question-description {
+    font-size: 11px;
+    margin-bottom: 26px;
   }
 
   .option-grid {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 9px;
+    margin-top: 27px;
+  }
+
+  .option-list {
+    gap: 9px;
+    margin-top: 27px;
   }
 
   .option-card {
     min-height: 62px;
-    padding: 15px;
+    padding: 14px 16px;
+  }
+
+  .option-card span {
+    font-size: 11px;
   }
 
   .question-navigation {
-    margin-top: 40px;
+    margin-top: 42px;
+    padding-top: 24px;
+    gap: 10px;
   }
 
   .primary-button,
   .secondary-button {
-    padding: 13px 18px;
-    font-size: 9px;
+    min-height: 49px;
+    padding: 13px 15px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .questionnaire-footer {
+    padding: 30px 15px;
   }
 
 }
 
-@media (min-width: 651px) and (max-width: 900px) {
 
-  .questionnaire-main {
-    padding-left: 35px;
-    padding-right: 35px;
+/* =====================================================
+   18. ACCESSIBILITY & REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 
 }
