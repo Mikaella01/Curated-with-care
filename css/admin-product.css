@@ -1,481 +1,1145 @@
 
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 25px 16px 60px;
-      background: #f8f5ef;
-      color: #514943;
-      font-family: Georgia, serif;
-    }
-
-    .container {
-      max-width: 850px;
-      margin: 0 auto;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      margin-bottom: 35px;
-    }
-
-    .brand {
-      font-size: 12px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      font-size: 32px;
-      font-weight: normal;
-      margin-bottom: 8px;
-    }
-
-    .intro {
-      color: #8d8178;
-      font-size: 14px;
-      margin-bottom: 30px;
-    }
-
-    .form-section {
-      background: #fffefa;
-      border: 1px solid #e9e1d8;
-      padding: 25px;
-      margin-bottom: 20px;
-    }
-
-    .form-section h2 {
-      font-size: 20px;
-      font-weight: normal;
-      margin-top: 0;
-      margin-bottom: 22px;
-    }
-
-    .field {
-      margin-bottom: 20px;
-    }
-
-    label {
-      display: block;
-      font-size: 13px;
-      margin-bottom: 8px;
-    }
-
-    input,
-    textarea,
-    select {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #ded5cc;
-      background: white;
-      color: #514943;
-      font-family: Arial, sans-serif;
-      font-size: 14px;
-      border-radius: 0;
-    }
-
-    textarea {
-      min-height: 95px;
-      resize: vertical;
-    }
-
-    .help {
-      display: block;
-      color: #958980;
-      font-size: 11px;
-      margin-top: 7px;
-      line-height: 1.5;
-    }
-
-    .two-columns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-    }
-
-    .checkbox-field {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-    }
-
-    .checkbox-field input {
-      width: auto;
-    }
-
-    button,
-    .back-button {
-      display: inline-block;
-      padding: 14px 20px;
-      border: none;
-      background: #b99b91;
-      color: white;
-      font-size: 12px;
-      letter-spacing: 1px;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    button:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
-
-    .back-button {
-      background: #eee6df;
-      color: #514943;
-    }
-
-    .form-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 25px;
-    }
-
-    #form-message {
-      font-size: 13px;
-      line-height: 1.5;
-      margin-top: 15px;
-    }
-
-    /* =========================================
-       IMAGE PREVIEWS
-    ========================================= */
-
-    .image-preview {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 16px;
-    }
-
-    .image-preview-item {
-      position: relative;
-      width: 110px;
-      height: 125px;
-      background: #f8f5ef;
-      border: 1px solid #e8dfd5;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .image-preview-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 5px;
-    }
-
-    .image-preview-item button {
-      position: absolute;
-      top: 5px;
-      right: 5px;
-      width: 27px;
-      height: 27px;
-      padding: 0;
-      border: none;
-      border-radius: 50%;
-      background: #ffffff;
-      color: #8b5555;
-      font-size: 18px;
-      line-height: 27px;
-      letter-spacing: 0;
-      cursor: pointer;
-    }
-
-    .image-preview-item button:hover {
-      background: #eadbd5;
-    }
-
-    .image-preview-empty {
-      color: #958980;
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      margin: 5px 0;
-    }
-
-    /* =========================================
-       GALLERY DRAG AND DROP
-    ========================================= */
-
-    #gallery-image-preview .image-preview-item {
-      cursor: grab;
-      transition:
-        opacity 0.15s ease,
-        transform 0.15s ease,
-        border-color 0.15s ease;
-
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: none;
-    }
-
-    #gallery-image-preview .image-preview-item:active {
-      cursor: grabbing;
-    }
-
-    #gallery-image-preview .image-preview-item.gallery-dragging {
-      opacity: 0.45;
-      transform: scale(0.96);
-      border-color: #b99b91;
-      cursor: grabbing;
-    }
-
-    #gallery-image-preview .image-preview-item img {
-      -webkit-user-drag: none;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    /* =========================================
-       PRODUCT VARIANTS
-    ========================================= */
-
-    .variants-intro {
-      color: #8d8178;
-      font-family: Arial, sans-serif;
-      font-size: 13px;
-      line-height: 1.6;
-      margin-bottom: 22px;
-    }
-
-    .variant-card {
-      background: #f8f5ef;
-      border: 1px solid #e8dfd5;
-      padding: 20px;
-      margin-bottom: 18px;
-    }
-
-    .variant-card h3 {
-      font-size: 17px;
-      font-weight: normal;
-      margin: 0 0 20px;
-    }
-
-    .variant-card label {
-      margin-top: 15px;
-    }
-
-    .variant-card input {
-      background: #fffefa;
-    }
-
-    .variant-image-status {
-      color: #8d8178;
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      margin-top: 10px;
-    }
-
-    .variant-image-preview {
-      display: block;
-      width: 115px;
-      height: 125px;
-      object-fit: contain;
-      background: #fffefa;
-      border: 1px solid #e8dfd5;
-      border-radius: 7px;
-      padding: 5px;
-      margin-top: 12px;
-    }
-
-    .variant-card .remove-variant {
-      background: #8b5555;
-      margin-top: 18px;
-    }
-
-    #add-variant {
-      background: #b99b91;
-      margin-top: 5px;
-    }
-
-    .variants-empty {
-      color: #958980;
-      font-family: Arial, sans-serif;
-      font-size: 13px;
-      line-height: 1.6;
-      padding: 15px 0;
-    }
-
-    /* =========================================
-       PHOTO VIEWER
-    ========================================= */
-
-    .image-preview-item {
-      cursor: pointer;
-    }
-
-    .photo-viewer {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: rgba(35, 30, 27, 0.96);
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .photo-viewer.active {
-      display: flex;
-    }
-
-    .photo-viewer-content {
-      width: 100%;
-      max-width: 850px;
-      text-align: center;
-      color: white;
-    }
-
-    .photo-viewer-image {
-      max-width: 100%;
-      max-height: 65vh;
-      object-fit: contain;
-      margin: 15px auto;
-    }
-
-    .photo-viewer-counter {
-      font-family: Arial, sans-serif;
-      font-size: 13px;
-      color: #e5dcd5;
-    }
-
-    .photo-viewer-controls {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .photo-viewer-controls button {
-      background: #b99b91;
-      min-width: 48px;
-    }
-
-    .photo-viewer-controls .delete-photo {
-      background: #8b5555;
-    }
-
-    .photo-viewer-close {
-      position: absolute;
-      top: 18px;
-      right: 20px;
-      background: transparent;
-      font-size: 28px;
-      padding: 8px 14px;
-    }
-
-    /* =========================================
-       DRAFT NOTICE
-    ========================================= */
-
-    .draft-notice {
-      display: none;
-      background: #eee6df;
-      border: 1px solid #ded0c5;
-      padding: 16px;
-      margin-bottom: 20px;
-      font-family: Arial, sans-serif;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .draft-notice.active {
-      display: block;
-    }
-
-    .draft-notice button {
-      margin: 10px 8px 0 0;
-    }
-
-    /* =========================================
-       CONFIRMATION DIALOG
-    ========================================= */
-
-    .confirm-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 1100;
-      background: rgba(35, 30, 27, 0.65);
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .confirm-overlay.active {
-      display: flex;
-    }
-
-    .confirm-dialog {
-      width: 100%;
-      max-width: 420px;
-      background: #fffefa;
-      padding: 28px;
-      text-align: center;
-      border: 1px solid #e9e1d8;
-    }
-
-    .confirm-dialog h2 {
-      font-weight: normal;
-      font-size: 22px;
-    }
-
-    .confirm-dialog p {
-      color: #8d8178;
-      font-family: Arial, sans-serif;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .confirm-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 22px;
-    }
-
-    .confirm-actions .discard-button {
-      background: #8b5555;
-    }
-
-    .confirm-actions .continue-button {
-      background: #eee6df;
-      color: #514943;
-    }
-
-    /* =========================================
-       MOBILE
-    ========================================= */
-
-    @media (max-width: 550px) {
-
-      .two-columns {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
-
-      .form-section {
-        padding: 19px;
-      }
-
-      .image-preview-item {
-        width: 95px;
-        height: 110px;
-      }
-
-      .variant-card {
-        padding: 15px;
-      }
-
-    }
+/* =====================================================
+   CURATED WITH CARE BY M.
+   ADMIN PRODUCT EDITOR
+   DRAMATIC VELVET — EDITORIAL EDITION
+===================================================== */
+
+
+/* =====================================================
+   01. DESIGN FOUNDATION
+===================================================== */
+
+:root {
+  --admin-ivory: #F7F4EE;
+  --admin-cream: #EEE8DF;
+  --admin-white: #FFFFFF;
+
+  --admin-plum: #48243D;
+  --admin-velvet: #291522;
+
+  --admin-champagne: #B9A38E;
+  --admin-taupe: #8C786A;
+
+  --admin-text: #382A32;
+  --admin-muted: #81766F;
+
+  --admin-border: rgba(72, 36, 61, 0.13);
+  --admin-soft-border: #E8E0D8;
+
+  --admin-danger: #985D59;
+
+  --admin-heading-font: "Cormorant Garamond", Georgia, serif;
+  --admin-body-font: "Montserrat", Arial, sans-serif;
+
+  --admin-shadow:
+    0 12px 35px rgba(41, 21, 34, 0.045);
+
+  --admin-radius: 4px;
+}
+
+
+/* =====================================================
+   02. RESET
+===================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--admin-ivory);
+  color: var(--admin-text);
+  font-family: var(--admin-body-font);
+  font-size: 13px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+}
+
+
+/* =====================================================
+   03. PAGE LAYOUT
+===================================================== */
+
+.container {
+  width: min(100% - 48px, 1040px);
+  margin: 0 auto;
+  padding: 38px 0 90px;
+}
+
+
+/* =====================================================
+   04. EDITOR HEADER
+===================================================== */
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 19px 24px;
+  margin-bottom: 65px;
+
+  background: var(--admin-velvet);
+  color: var(--admin-ivory);
+
+  border-radius: var(--admin-radius);
+  box-shadow: var(--admin-shadow);
+}
+
+.brand {
+  font-family: var(--admin-heading-font);
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 42px;
+  padding: 10px 18px;
+
+  border: 1px solid rgba(255,255,255,0.28);
+  border-radius: 2px;
+
+  color: var(--admin-ivory);
+  background: transparent;
+
+  text-decoration: none;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+header .back-button:hover {
+  background: var(--admin-ivory);
+  color: var(--admin-velvet);
+}
+
+
+/* =====================================================
+   05. PAGE INTRODUCTION
+===================================================== */
+
+.container > h1 {
+  margin: 0;
+
+  color: var(--admin-plum);
+
+  font-family: var(--admin-heading-font);
+  font-size: clamp(42px, 6vw, 58px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.container > .intro {
+  max-width: 600px;
+  margin: 13px 0 42px;
+
+  color: var(--admin-muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+
+/* =====================================================
+   06. FORM SECTIONS
+===================================================== */
+
+.form-section {
+  position: relative;
+
+  margin: 0 0 22px;
+  padding: 30px 34px;
+
+  background: var(--admin-white);
+
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius);
+
+  box-shadow: var(--admin-shadow);
+}
+
+.form-section h2 {
+  margin: 0 0 24px;
+  padding-bottom: 16px;
+
+  color: var(--admin-plum);
+
+  border-bottom: 1px solid var(--admin-soft-border);
+
+  font-family: var(--admin-heading-font);
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.form-section h3 {
+  color: var(--admin-plum);
+  font-family: var(--admin-heading-font);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.form-section > p {
+  color: var(--admin-muted);
+}
+
+
+/* =====================================================
+   07. FIELD LAYOUT
+===================================================== */
+
+.field {
+  margin-bottom: 23px;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+
+  color: var(--admin-text);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+input:not([type="checkbox"]):not([type="file"]),
+textarea,
+select {
+  display: block;
+  width: 100%;
+
+  min-height: 47px;
+  padding: 12px 14px;
+
+  border: 1px solid #E5DDD5;
+  border-radius: 2px;
+
+  background: #FEFDFC;
+  color: var(--admin-text);
+
+  font-size: 12px;
+  font-weight: 400;
+
+  outline: none;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+textarea {
+  min-height: 125px;
+  resize: vertical;
+  line-height: 1.8;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #B1A69E;
+  opacity: 1;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--admin-champagne);
+  background: var(--admin-white);
+  box-shadow: 0 0 0 3px rgba(185, 163, 142, 0.13);
+}
+
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--admin-champagne);
+  outline-offset: 3px;
+}
+
+.help,
+small.help {
+  display: block;
+  margin-top: 8px;
+
+  color: var(--admin-muted);
+
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+
+/* =====================================================
+   08. PRODUCT INFORMATION ASSISTANT
+===================================================== */
+
+#product-assistant {
+  background:
+    linear-gradient(
+      135deg,
+      #FFFFFF 0%,
+      #F8F5F0 100%
+    );
+
+  border-top: 3px solid var(--admin-champagne);
+}
+
+#product-assistant h2 {
+  margin-bottom: 8px;
+}
+
+#product-assistant > .help {
+  margin: 0 0 24px;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: 24px;
+}
+
+.form-actions button,
+#add-variant,
+#add-variant-button,
+#find-product-information,
+#organise-product-information,
+#restore-draft,
+#save-before-leaving,
+#discard-before-leaving,
+#continue-editing {
+  min-height: 45px;
+  padding: 12px 20px;
+
+  border: 1px solid var(--admin-plum);
+  border-radius: 2px;
+
+  background: var(--admin-plum);
+  color: white;
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.form-actions button:hover,
+#find-product-information:hover,
+#organise-product-information:hover,
+#add-variant:hover,
+#add-variant-button:hover {
+  background: var(--admin-velvet);
+  border-color: var(--admin-velvet);
+}
+
+#organise-product-information {
+  background: transparent;
+  color: var(--admin-plum);
+}
+
+#organise-product-information:hover {
+  background: var(--admin-plum);
+  color: white;
+}
+
+#assistant-message,
+#form-message {
+  min-height: 20px;
+  margin: 16px 0 0;
+
+  color: var(--admin-plum);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+
+/* =====================================================
+   09. DRAFT NOTICE
+===================================================== */
+
+.draft-notice {
+  display: none;
+
+  margin: 0 0 22px;
+  padding: 23px 26px;
+
+  background: #F4EEE7;
+
+  border: 1px solid var(--admin-champagne);
+  border-left: 4px solid var(--admin-champagne);
+
+  border-radius: var(--admin-radius);
+}
+
+.draft-notice.active {
+  display: block;
+}
+
+.draft-notice strong {
+  display: block;
+  margin-bottom: 6px;
+
+  color: var(--admin-plum);
+
+  font-family: var(--admin-heading-font);
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.draft-notice p {
+  color: var(--admin-muted);
+  font-size: 11px;
+}
+
+#restore-draft {
+  margin: 8px 8px 0 0;
+}
+
+#discard-draft {
+  margin-top: 8px;
+  background: transparent;
+  color: var(--admin-plum);
+}
+
+#discard-draft:hover {
+  background: var(--admin-plum);
+  color: white;
+}
+
+#draft-status {
+  min-height: 22px;
+  margin: 0 0 17px;
+  color: var(--admin-muted);
+}
+
+
+/* =====================================================
+   10. PRODUCT VARIANTS
+===================================================== */
+
+#variants-section {
+  background: #FBF9F6;
+}
+
+.variants-intro {
+  margin-top: -10px;
+  margin-bottom: 22px;
+
+  color: var(--admin-muted);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+#variant-list {
+  display: grid;
+  gap: 16px;
+}
+
+.variants-empty {
+  padding: 22px;
+  background: var(--admin-ivory);
+  border: 1px dashed #D9CBBE;
+  color: var(--admin-muted);
+  font-size: 11px;
+}
+
+#add-variant {
+  margin-top: 20px;
+}
+
+#variant-editor {
+  background: #FBF9F6;
+}
+
+#variant-editor #variant-list > div {
+  padding: 23px !important;
+  margin-top: 14px !important;
+
+  background: var(--admin-white) !important;
+  border: 1px solid var(--admin-border) !important;
+  border-radius: 3px !important;
+}
+
+#variant-editor #variant-list h3 {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--admin-soft-border);
+}
+
+#variant-editor #variant-list input {
+  min-height: 44px;
+}
+
+#variant-editor #variant-list img {
+  width: 130px !important;
+  height: 130px !important;
+  object-fit: contain !important;
+  padding: 8px;
+  background: var(--admin-ivory);
+  border: 1px solid var(--admin-soft-border) !important;
+}
+
+#variant-editor #variant-list button {
+  min-height: 38px;
+  padding: 9px 14px;
+
+  border: 1px solid #D9C4BE !important;
+  border-radius: 2px !important;
+
+  background: #FBF5F3 !important;
+  color: var(--admin-danger) !important;
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+#variant-editor #variant-list button:hover {
+  background: var(--admin-danger) !important;
+  color: white !important;
+}
+
+
+/* =====================================================
+   11. IMAGE UPLOAD AREAS
+===================================================== */
+
+input[type="file"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+
+  padding: 13px;
+
+  border: 1px dashed #CFC0B3;
+  border-radius: 2px;
+
+  background: #FAF8F5;
+  color: var(--admin-muted);
+
+  font-size: 11px;
+}
+
+input[type="file"]::file-selector-button {
+  margin-right: 14px;
+  padding: 9px 13px;
+
+  border: 0;
+  border-radius: 2px;
+
+  background: var(--admin-plum);
+  color: white;
+
+  font-family: var(--admin-body-font);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+}
+
+.image-preview {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+
+  min-height: 35px;
+  margin-top: 17px;
+}
+
+.image-preview-item {
+  position: relative;
+
+  width: 125px;
+  height: 125px;
+
+  overflow: hidden;
+
+  background: var(--admin-ivory);
+  border: 1px solid var(--admin-border);
+  border-radius: 3px;
+
+  box-shadow: 0 5px 15px rgba(41, 21, 34, 0.06);
+
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.image-preview-item:hover {
+  box-shadow: 0 9px 22px rgba(41, 21, 34, 0.12);
+}
+
+.image-preview-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 7px;
+
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.image-preview-item > button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+
+  display: grid;
+  place-items: center;
+
+  width: 27px;
+  height: 27px;
+  padding: 0;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: var(--admin-velvet);
+  color: white;
+
+  font-size: 17px;
+  line-height: 1;
+}
+
+.image-preview-item > button:hover {
+  background: var(--admin-danger);
+}
+
+.image-preview-empty {
+  width: 100%;
+  margin: 0;
+  padding: 17px;
+
+  background: var(--admin-ivory);
+  border: 1px dashed #D9CBBE;
+
+  color: var(--admin-muted);
+  font-size: 10px;
+}
+
+.gallery-dragging {
+  opacity: 0.45;
+  transform: scale(0.94);
+  box-shadow: 0 12px 28px rgba(41, 21, 34, 0.2);
+}
+
+
+/* =====================================================
+   12. PRODUCT DISPLAY
+===================================================== */
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 17px 19px;
+
+  background: var(--admin-ivory);
+  border: 1px solid var(--admin-border);
+}
+
+.checkbox-field input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+
+  accent-color: var(--admin-plum);
+  cursor: pointer;
+}
+
+.checkbox-field label {
+  margin: 0;
+
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+
+  cursor: pointer;
+}
+
+
+/* =====================================================
+   13. MAIN FORM ACTIONS
+===================================================== */
+
+#product-form > .form-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  margin-top: 30px;
+  padding: 25px;
+
+  background: var(--admin-velvet);
+  border-radius: var(--admin-radius);
+}
+
+#save-product {
+  min-height: 48px;
+  padding: 13px 27px;
+
+  background: var(--admin-champagne);
+  border: 1px solid var(--admin-champagne);
+  border-radius: 2px;
+
+  color: var(--admin-velvet);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  transition: all 0.25s ease;
+}
+
+#save-product:hover:not(:disabled) {
+  background: var(--admin-ivory);
+  border-color: var(--admin-ivory);
+}
+
+#product-form > .form-actions .back-button {
+  border-color: rgba(255,255,255,0.3);
+}
+
+#product-form > .form-actions .back-button:hover {
+  background: var(--admin-ivory);
+  color: var(--admin-velvet);
+}
+
+
+/* =====================================================
+   14. PHOTO VIEWER
+===================================================== */
+
+.photo-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+
+  background: rgba(25, 13, 23, 0.96);
+  backdrop-filter: blur(8px);
+}
+
+.photo-viewer.active {
+  display: flex;
+}
+
+.photo-viewer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: min(100%, 850px);
+  max-height: 90vh;
+}
+
+.photo-viewer-close {
+  position: absolute;
+  top: 22px;
+  right: 27px;
+
+  width: 45px;
+  height: 45px;
+
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 50%;
+
+  background: transparent;
+  color: white;
+
+  font-size: 28px;
+}
+
+.photo-viewer-close:hover {
+  background: white;
+  color: var(--admin-velvet);
+}
+
+.photo-viewer-counter {
+  margin: 0 0 18px;
+
+  color: var(--admin-champagne);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.photo-viewer-image {
+  display: block;
+
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 65vh;
+
+  object-fit: contain;
+
+  background: var(--admin-ivory);
+  border: 8px solid white;
+}
+
+.photo-viewer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+
+  margin-top: 22px;
+}
+
+.photo-viewer-controls button {
+  min-height: 40px;
+  padding: 10px 16px;
+
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 2px;
+
+  background: transparent;
+  color: white;
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.photo-viewer-controls button:hover:not(:disabled) {
+  background: white;
+  color: var(--admin-velvet);
+}
+
+.photo-viewer-controls .delete-photo {
+  border-color: #C58D87;
+  color: #E6B5AE;
+}
+
+.photo-viewer-controls .delete-photo:hover {
+  background: var(--admin-danger);
+  border-color: var(--admin-danger);
+  color: white;
+}
+
+
+/* =====================================================
+   15. UNSAVED CHANGES DIALOG
+===================================================== */
+
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(25, 13, 23, 0.72);
+  backdrop-filter: blur(5px);
+}
+
+.confirm-overlay.active {
+  display: flex;
+}
+
+.confirm-dialog {
+  width: min(100%, 460px);
+  padding: 35px;
+
+  background: var(--admin-ivory);
+  border: 1px solid var(--admin-champagne);
+  border-radius: 3px;
+
+  box-shadow: 0 25px 80px rgba(0,0,0,0.25);
+}
+
+.confirm-dialog h2 {
+  margin: 0 0 12px;
+
+  color: var(--admin-plum);
+
+  font-family: var(--admin-heading-font);
+  font-size: 34px;
+  font-weight: 500;
+}
+
+.confirm-dialog p {
+  color: var(--admin-muted);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  margin-top: 24px;
+}
+
+.confirm-actions button {
+  flex: 1 1 130px;
+}
+
+#discard-before-leaving {
+  background: transparent;
+  color: var(--admin-danger);
+  border-color: #D8BDB8;
+}
+
+#discard-before-leaving:hover {
+  background: var(--admin-danger);
+  color: white;
+}
+
+#continue-editing {
+  background: transparent;
+  color: var(--admin-plum);
+  border-color: var(--admin-border);
+}
+
+#continue-editing:hover {
+  background: var(--admin-plum);
+  color: white;
+}
+
+
+/* =====================================================
+   16. RESPONSIVE — TABLET
+===================================================== */
+
+@media (max-width: 760px) {
+
+  .container {
+    width: min(100% - 32px, 650px);
+    padding-top: 20px;
+    padding-bottom: 60px;
+  }
+
+  header {
+    margin-bottom: 45px;
+    padding: 17px 18px;
+  }
+
+  .brand {
+    font-size: 21px;
+  }
+
+  .container > h1 {
+    font-size: 46px;
+  }
+
+  .form-section {
+    padding: 25px;
+  }
+
+  .form-section h2 {
+    font-size: 25px;
+  }
+
+}
+
+
+/* =====================================================
+   17. RESPONSIVE — MOBILE
+===================================================== */
+
+@media (max-width: 520px) {
+
+  body {
+    font-size: 12px;
+  }
+
+  .container {
+    width: calc(100% - 24px);
+    padding-top: 12px;
+    padding-bottom: 45px;
+  }
+
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+
+    margin-bottom: 36px;
+    padding: 19px;
+  }
+
+  .brand {
+    font-size: 23px;
+  }
+
+  .container > h1 {
+    font-size: 42px;
+  }
+
+  .container > .intro {
+    margin-bottom: 30px;
+  }
+
+  .form-section {
+    padding: 21px 17px;
+    margin-bottom: 15px;
+  }
+
+  .form-section h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .two-columns {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  input:not([type="checkbox"]):not([type="file"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  .form-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .form-actions button,
+  .form-actions a {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  #product-form > .form-actions {
+    padding: 19px;
+  }
+
+  .image-preview {
+    gap: 10px;
+  }
+
+  .image-preview-item {
+    width: calc(50% - 5px);
+    height: 145px;
+  }
+
+  .photo-viewer {
+    padding: 15px;
+  }
+
+  .photo-viewer-image {
+    max-height: 55vh;
+  }
+
+  .photo-viewer-controls {
+    gap: 7px;
+  }
+
+  .photo-viewer-controls button {
+    padding: 9px 11px;
+    font-size: 8px;
+  }
+
+  .confirm-dialog {
+    padding: 25px 20px;
+  }
+
+  .confirm-actions {
+    flex-direction: column;
+  }
+
+  .confirm-actions button {
+    width: 100%;
+  }
+
+}
+
+
+/* =====================================================
+   18. ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+}
