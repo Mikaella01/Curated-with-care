@@ -1,275 +1,524 @@
 
-    .confirmation-page {
-      max-width: 900px;
-      margin: 65px auto;
-      padding: 25px;
-      text-align: center;
-      color: #756963;
-    }
+/* =====================================================
+   CURATED WITH CARE BY M.
+   ORDER CONFIRMATION
+   LUXURY EDITORIAL EDITION
+===================================================== */
 
-    .confirmation-icon {
-      width: 65px;
-      height: 65px;
-      margin: 0 auto 25px;
-      border: 1px solid #c8b8ad;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 27px;
-      color: #986b72;
-    }
 
-    .confirmation-brand {
-      letter-spacing: 2.5px;
-      font-size: 10px;
-      color: #987b75;
-    }
+/* =====================================================
+   01. FOUNDATION
+===================================================== */
 
-    .confirmation-page h1 {
-      font-family: Georgia, serif;
-      font-weight: normal;
-      font-size: 38px;
-      margin: 20px 0;
-      color: #655650;
-    }
+:root {
+  --confirm-ivory: #F7F4EE;
+  --confirm-cream: #EEE8DF;
+  --confirm-white: #FFFFFF;
+  --confirm-plum: #48243D;
+  --confirm-velvet: #291522;
+  --confirm-champagne: #B9A38E;
+  --confirm-text: #382A32;
+  --confirm-muted: #81766F;
+  --confirm-border: rgba(72, 36, 61, 0.13);
+  --confirm-shadow: 0 18px 50px rgba(41, 21, 34, 0.055);
+}
 
-    .confirmation-message {
-      font-family: Georgia, serif;
-      font-size: 15px;
-      line-height: 1.9;
-      margin: 0 auto 30px;
-      max-width: 570px;
-    }
+body {
+  margin: 0;
+  background: var(--confirm-ivory);
+  color: var(--confirm-text);
+  font-family: 'Montserrat', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
 
-    .order-reference {
-      background: #f5f1e9;
-      padding: 25px;
-      margin: 30px auto;
-      max-width: 500px;
-      border: 1px solid #e8ded5;
-    }
+.confirmation-page {
+  width: min(1050px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 85px 0 100px;
+}
 
-    .order-reference p {
-      margin: 7px 0;
-      font-size: 11px;
-    }
 
-    .order-reference strong {
-      font-family: Georgia, serif;
-      font-size: 20px;
-      font-weight: normal;
-      color: #986b72;
-      letter-spacing: 1px;
-    }
+/* =====================================================
+   02. CONFIRMATION INTRODUCTION
+===================================================== */
 
-    .confirmation-content {
-      max-width: 650px;
-      margin: 35px auto;
-      text-align: left;
-    }
+.confirmation-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 25px;
+  border: 1px solid var(--confirm-champagne);
+  border-radius: 50%;
+  color: var(--confirm-plum);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 400;
+}
 
-    .confirmation-card {
-      background: #fbf7f4;
-      padding: 28px;
-      margin-bottom: 22px;
-      border: 1px solid #eee4de;
-    }
+.confirmation-brand {
+  margin: 0 0 17px;
+  color: var(--confirm-champagne);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-align: center;
+}
 
-    .confirmation-card h2 {
-      font-family: Georgia, serif;
-      font-size: 23px;
-      font-weight: normal;
-      color: #655650;
-      margin: 0 0 22px;
-    }
+.confirmation-page > h1 {
+  margin: 0;
+  color: var(--confirm-plum);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(43px, 6vw, 66px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -1px;
+  text-align: center;
+}
 
-    .confirmation-product {
-      display: flex;
-      gap: 18px;
-      align-items: center;
-      padding: 17px 0;
-      border-bottom: 1px solid #e8dad4;
-    }
+.confirmation-message {
+  max-width: 580px;
+  margin: 19px auto 0;
+  color: var(--confirm-muted);
+  font-size: 11px;
+  line-height: 2;
+  text-align: center;
+}
 
-    .confirmation-product img {
-      width: 90px;
-      height: 105px;
-      object-fit: contain;
-      background: white;
-      padding: 5px;
-      box-sizing: border-box;
-      flex-shrink: 0;
-    }
 
-    .confirmation-product-info {
-      flex: 1;
-      line-height: 1.7;
-      font-size: 12px;
-      min-width: 0;
-    }
+/* =====================================================
+   03. ORDER REFERENCE
+===================================================== */
 
-    .confirmation-product-info strong {
-      font-family: Georgia, serif;
-      font-size: 15px;
-      font-weight: normal;
-      color: #655650;
-    }
+.order-reference {
+  max-width: 520px;
+  margin: 48px auto 65px;
+  padding: 30px 25px;
+  background: var(--confirm-velvet);
+  color: var(--confirm-white);
+  text-align: center;
+  box-shadow: var(--confirm-shadow);
+}
 
-    .confirmation-product-info p {
-      margin: 4px 0;
-    }
+.order-reference p:first-child {
+  margin: 0 0 13px;
+  color: var(--confirm-champagne);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+}
 
-    .confirmation-product-brand {
-      font-size: 10px;
-      letter-spacing: 1px;
-      color: #987b75;
-      text-transform: uppercase;
-    }
+.order-reference strong {
+  display: block;
+  color: var(--confirm-white);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 31px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
 
-    .confirmation-total {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 25px;
-      padding-top: 20px;
-      border-top: 1px solid #c8b8ad;
-      font-family: Georgia, serif;
-      font-size: 19px;
-      color: #655650;
-    }
+.order-reference p:last-child {
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
 
-    /* CUSTOMER DETAILS */
 
-    .customer-details {
-      font-size: 13px;
-      line-height: 2;
-      color: #756963;
-    }
+/* =====================================================
+   04. CONFIRMATION CONTENT
+===================================================== */
 
-    .customer-details p {
-      margin: 3px 0;
-    }
+.confirmation-content {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: start;
+  gap: 25px;
+}
 
-    .customer-details .customer-name {
-      font-family: Georgia, serif;
-      font-size: 17px;
-      color: #655650;
-      margin-bottom: 8px;
-    }
+.confirmation-card {
+  min-width: 0;
+  padding: 30px;
+  background: var(--confirm-white);
+  border: 1px solid rgba(72, 36, 61, 0.07);
+  box-shadow: var(--confirm-shadow);
+}
 
-    /* GIFT MESSAGE */
+.confirmation-card h2,
+.confirmation-gift h2 {
+  margin: 0 0 25px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid var(--confirm-border);
+  color: var(--confirm-plum);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 500;
+}
 
-    .confirmation-gift {
-      background: #f5f1e9;
-      border: 1px solid #e5d8ce;
-      padding: 25px;
-      margin-bottom: 22px;
-    }
 
-    .confirmation-gift h2 {
-      font-family: Georgia, serif;
-      font-weight: normal;
-      font-size: 22px;
-      color: #655650;
-      margin: 0 0 12px;
-    }
+/* =====================================================
+   05. CONFIRMED PRODUCTS
+===================================================== */
 
-    .confirmation-gift p {
-      font-size: 13px;
-      line-height: 1.9;
-      color: #897c74;
-      margin: 8px 0;
-    }
+#confirmationItems {
+  display: flex;
+  flex-direction: column;
+}
 
-    .confirmation-gift .gift-message-text {
-      font-family: Georgia, serif;
-      font-size: 16px;
-      font-style: italic;
-      color: #986b72;
-      padding: 12px 0;
-    }
+.confirmation-product {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--confirm-border);
+}
 
-    .confirmation-email-note {
-      max-width: 540px;
-      margin: 30px auto;
-      padding: 20px;
-      background: #f5f1e9;
-      font-size: 12px;
-      line-height: 1.9;
-    }
+.confirmation-product img {
+  display: block;
+  width: 90px;
+  height: 105px;
+  padding: 7px;
+  background: var(--confirm-ivory);
+  border: 1px solid rgba(72, 36, 61, 0.06);
+  object-fit: contain;
+}
 
-    .confirmation-email-note strong {
-      font-family: Georgia, serif;
-      font-size: 16px;
-      font-weight: normal;
-      color: #655650;
-    }
+.confirmation-product-info {
+  min-width: 0;
+}
 
-    .confirmation-demo-note {
-      max-width: 570px;
-      margin: 25px auto;
-      font-size: 11px;
-      line-height: 1.9;
-      color: #98877f;
-    }
+.confirmation-product-brand {
+  margin: 0 0 7px;
+  color: var(--confirm-champagne);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
 
-    .confirmation-button {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 17px 32px;
-      background: #986b72;
-      color: white;
-      text-decoration: none;
-      font-size: 10px;
-      letter-spacing: 1.7px;
-      transition: background 0.3s;
-    }
+.confirmation-product-info strong {
+  display: block;
+  color: var(--confirm-plum);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
 
-    .confirmation-button:hover {
-      background: #756963;
-    }
+.confirmation-product-info p:not(.confirmation-product-brand) {
+  margin: 7px 0 0;
+  color: var(--confirm-muted);
+  font-size: 9px;
+  line-height: 1.5;
+}
 
-    .confirmation-empty {
-      text-align: center;
-      line-height: 1.9;
-      font-size: 13px;
-    }
+.confirmation-product-info p:last-child {
+  color: var(--confirm-text);
+  font-weight: 600;
+}
 
-    .confirmation-empty a {
-      color: #986b72;
-    }
 
-    .confirmation-closing {
-      margin-top: 35px;
-      font-family: Georgia, serif;
-      font-size: 15px;
-      font-style: italic;
-      color: #987b75;
-    }
+/* =====================================================
+   06. CONFIRMATION TOTAL
+===================================================== */
 
-    @media (max-width: 600px) {
-      .confirmation-page {
-        margin: 35px auto;
-        padding: 18px;
-      }
+.confirmation-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--confirm-border);
+  color: var(--confirm-plum);
+}
 
-      .confirmation-page h1 {
-        font-size: 30px;
-      }
+.confirmation-total span:first-child {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+}
 
-      .confirmation-card {
-        padding: 20px;
-      }
+.confirmation-total span:last-child {
+  font-size: 16px;
+  font-weight: 600;
+}
 
-      .confirmation-product img {
-        width: 75px;
-        height: 95px;
-      }
 
-      .confirmation-total {
-        font-size: 17px;
-      }
-    }
-  <
+/* =====================================================
+   07. CUSTOMER DETAILS
+===================================================== */
 
+.customer-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.customer-details p {
+  margin: 0;
+  color: var(--confirm-muted);
+  font-size: 10px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.customer-details .customer-name {
+  margin-bottom: 8px;
+  color: var(--confirm-plum);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+
+/* =====================================================
+   08. GIFT CONFIRMATION
+===================================================== */
+
+.confirmation-gift {
+  grid-column: 1 / -1;
+  padding: 32px;
+  background: var(--confirm-cream);
+  border: 1px solid rgba(72, 36, 61, 0.07);
+  text-align: center;
+}
+
+.confirmation-gift h2 {
+  margin-bottom: 17px;
+  border: 0;
+  padding-bottom: 0;
+}
+
+.confirmation-gift > p:not(.gift-message-text) {
+  color: var(--confirm-muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.gift-message-text {
+  max-width: 600px;
+  margin: 20px auto 0;
+  color: var(--confirm-plum);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  font-style: italic;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+
+/* =====================================================
+   09. EMAIL INFORMATION
+===================================================== */
+
+.confirmation-email-note {
+  max-width: 760px;
+  margin: 45px auto 0;
+  padding: 24px 28px;
+  background: var(--confirm-cream);
+  border-left: 2px solid var(--confirm-champagne);
+  text-align: left;
+}
+
+.confirmation-email-note strong {
+  color: var(--confirm-plum);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.confirmation-email-note p {
+  margin: 10px 0 0;
+  color: var(--confirm-muted);
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+
+/* =====================================================
+   10. DEMONSTRATION NOTICE
+===================================================== */
+
+.confirmation-demo-note {
+  max-width: 700px;
+  margin: 25px auto 0;
+  color: var(--confirm-muted);
+  font-size: 9px;
+  line-height: 1.9;
+  text-align: center;
+}
+
+
+/* =====================================================
+   11. RETURN BUTTON
+===================================================== */
+
+.confirmation-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 54px;
+  margin: 38px auto 0;
+  padding: 0 32px;
+  background: var(--confirm-plum);
+  color: var(--confirm-white);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-align: center;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.confirmation-button:hover {
+  background: var(--confirm-velvet);
+  transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   12. CLOSING SIGNATURE
+===================================================== */
+
+.confirmation-closing {
+  margin: 32px 0 0;
+  color: var(--confirm-champagne);
+  font-family: 'Great Vibes', cursive;
+  font-size: 29px;
+  text-align: center;
+}
+
+
+/* =====================================================
+   13. EMPTY ORDER
+===================================================== */
+
+.confirmation-empty {
+  color: var(--confirm-muted);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.confirmation-empty a {
+  color: var(--confirm-plum);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+
+/* =====================================================
+   14. RESPONSIVE TABLET
+===================================================== */
+
+@media (max-width: 800px) {
+
+  .confirmation-content {
+    grid-template-columns: 1fr;
+  }
+
+  .confirmation-gift {
+    grid-column: auto;
+  }
+
+}
+
+
+/* =====================================================
+   15. RESPONSIVE MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+  .confirmation-page {
+    width: calc(100% - 36px);
+    padding: 60px 0 75px;
+  }
+
+  .confirmation-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 27px;
+  }
+
+  .confirmation-brand {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .confirmation-page > h1 {
+    font-size: 45px;
+  }
+
+  .confirmation-message {
+    font-size: 10px;
+  }
+
+  .order-reference {
+    margin: 38px auto 45px;
+    padding: 26px 18px;
+  }
+
+  .order-reference strong {
+    font-size: 27px;
+  }
+
+  .confirmation-card {
+    padding: 23px 19px;
+  }
+
+  .confirmation-card h2 {
+    font-size: 26px;
+  }
+
+  .confirmation-product {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .confirmation-product img {
+    width: 76px;
+    height: 90px;
+  }
+
+  .confirmation-product-info strong {
+    font-size: 18px;
+  }
+
+  .confirmation-gift {
+    padding: 25px 20px;
+  }
+
+  .confirmation-email-note {
+    margin-top: 32px;
+    padding: 21px;
+  }
+
+  .confirmation-button {
+    width: 100%;
+    padding: 0 15px;
+    font-size: 8px;
+  }
+
+}
+
+
+/* =====================================================
+   16. ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}
