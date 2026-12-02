@@ -1882,3 +1882,108 @@ footer .copyright {
     animation: none !important;
   }
 }
+
+
+/* =========================================================
+   19. HERO — CINEMATIC DEPTH
+========================================================= */
+
+.homepage .hero-world {
+  perspective: 1200px;
+}
+
+.homepage .hero-world__background {
+  transform-origin: center;
+  will-change: transform;
+}
+
+.homepage .hero-world__light,
+.homepage .hero-world__mist,
+.homepage .hero-world__objects,
+.homepage .hero-world__liquid {
+  transform-style: preserve-3d;
+}
+
+/* Subtle depth for floating glass objects */
+
+.homepage .hero-orb--one {
+  box-shadow:
+    inset 12px 10px 22px rgba(255, 255, 255, 0.13),
+    inset -12px -14px 25px rgba(41, 21, 34, 0.13),
+    0 20px 50px rgba(0, 0, 0, 0.16);
+}
+
+.homepage .hero-orb--two {
+  box-shadow:
+    inset 8px 7px 15px rgba(255, 255, 255, 0.12),
+    inset -8px -9px 18px rgba(41, 21, 34, 0.12),
+    0 14px 30px rgba(0, 0, 0, 0.13);
+}
+
+/* Fine champagne highlights */
+
+.homepage .hero-world__light::after {
+  position: absolute;
+  top: 20%;
+  right: 15%;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.13),
+    transparent 70%
+  );
+
+  content: "";
+  filter: blur(20px);
+}
+
+/* Gentle background atmosphere */
+
+.homepage .hero-world::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  background: linear-gradient(
+    135deg,
+    transparent 45%,
+    rgba(216, 200, 184, 0.035) 70%,
+    transparent 100%
+  );
+
+  content: "";
+  pointer-events: none;
+}
+
+/* Keep foreground readable */
+
+.homepage .hero-world__content {
+  position: relative;
+  z-index: 5;
+}
+
+.homepage .hero-world__scroll {
+  position: absolute;
+  z-index: 5;
+}
+
+/* Mobile: keep effects subtle */
+
+@media (max-width: 650px) {
+  .homepage .hero-world {
+    perspective: none;
+  }
+
+  .homepage .hero-orb--one,
+  .homepage .hero-orb--two {
+    opacity: 0.65;
+  }
+
+  .homepage .hero-world__light::after {
+    width: 110px;
+    height: 110px;
+  }
+}
