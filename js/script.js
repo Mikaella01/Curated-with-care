@@ -1377,10 +1377,10 @@ console.log(
 
 (function initCinematicStory() {
 
-  const hero = document.querySelector(".hero");
-  const heroImage = document.querySelector(".hero-image");
-  const heroContent = document.querySelector(".hero-content");
-  const intro = document.querySelector(".intro");
+    const hero = document.querySelector(".hero-world");
+  const heroImage = hero?.querySelector(".hero-world__background");
+  const heroContent = hero?.querySelector(".hero-world__content");
+  const intro = document.querySelector(".intro-editorial");
 
   if (!hero || !heroImage || !heroContent || !intro) return;
 
