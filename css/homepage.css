@@ -1163,31 +1163,27 @@
 
 /* Support both previously used modifier naming patterns */
 
-.homepage .concern-card--hydration .concern-editorial-image,
-.homepage .concern-editorial-card--hydration .concern-editorial-image {
+/* Concern images */
+
+.homepage .concern-card--hydration .concern-editorial-image {
   background-image: url("../images/concern-hydration.jpg");
 }
 
-.homepage .concern-card--radiance .concern-editorial-image,
-.homepage .concern-editorial-card--radiance .concern-editorial-image {
+.homepage .concern-card--radiance .concern-editorial-image {
   background-image: url("../images/concern-radiance.jpg");
 }
 
-.homepage .concern-card--pores .concern-editorial-image,
-.homepage .concern-editorial-card--pores .concern-editorial-image {
+.homepage .concern-card--pores .concern-editorial-image {
   background-image: url("../images/concern-pores.jpg");
 }
 
-.homepage .concern-card--comfort .concern-editorial-image,
-.homepage .concern-editorial-card--comfort .concern-editorial-image {
+.homepage .concern-card--comfort .concern-editorial-image {
   background-image: url("../images/concern-comfort.jpg");
 }
 
-.homepage .concern-card--tone .concern-editorial-image,
-.homepage .concern-editorial-card--tone .concern-editorial-image {
+.homepage .concern-card--tone .concern-editorial-image {
   background-image: url("../images/concern-tone.jpg");
 }
-
 /* Dark cinematic overlay */
 
 .homepage .concern-editorial-overlay {
