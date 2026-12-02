@@ -914,44 +914,236 @@ footer .copyright {
 }
 
 
-/* =========================================================
-   14. RESPONSIVE — TABLET
-   ========================================================= */
 
-@media (max-width: 900px) {
-  .hero-world {
-    min-height: 680px;
+/* =====================================================
+   14. SMALL MOBILE
+   ===================================================== */
+
+@media (max-width: 380px) {
+
+  .hero-world__content h1 {
+    font-size: 46px;
   }
 
-  .intro-editorial {
-    gap: 40px;
+  .hero-world__content p {
+    font-size: 18px;
   }
 
-  .intro-editorial__visual,
-  .intro-editorial__visual img {
-    min-height: 390px;
-    height: 390px;
+  .hero-world__button {
+    gap: 12px;
+    padding: 14px 15px;
   }
 
-  .collection-grid {
-    gap: 15px;
+  .brand-edit-item {
+    padding: 16px 10px;
   }
 
-  .concern-editorial-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .brand-edit-name {
+    font-size: 20px;
   }
 
-  .concern-editorial-card {
-    min-height: 310px;
+  .brand-medicube .brand-edit-name {
+    font-size: 36px;
   }
 
-  .gift-section {
-    min-height: 480px;
+  .brand-anua .brand-edit-name {
+    font-size: 42px;
   }
 
-  .gift-image {
-    min-height: 480px;
+  .brand-torriden .brand-edit-name {
+    font-size: 34px;
   }
+
+}
+
+
+/* =====================================================
+   15. ACCESSIBILITY — REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-world *,
+  .hero-world *::before,
+  .hero-world *::after,
+  .brand-edit-item,
+  .brand-edit-item::before,
+  .brand-edit-item::after,
+  .concern-editorial-card,
+  .concern-editorial-image,
+  .collection-photo,
+  .newsletter *,
+  .instagram-link {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hero-world__background,
+  .hero-world__content {
+    transform: none !important;
+  }
+
+  .hero-world__scroll span {
+    animation: none !important;
+  }
+
+  .brand-edit-item:hover,
+  .concern-editorial-card:hover .concern-editorial-image,
+  .collection-card:hover .collection-photo {
+    transform: none !important;
+  }
+
+}
+
+
+/* =====================================================
+   16. HERO — CINEMATIC EDITORIAL MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Gentle background movement */
+
+  .homepage .hero-world__background {
+    animation: cwcHeroBackgroundDrift 28s ease-in-out infinite alternate;
+    transform-origin: center center;
+    will-change: transform;
+  }
+
+  @keyframes cwcHeroBackgroundDrift {
+
+    from {
+      transform: scale(1.035) translate3d(0, 0, 0);
+    }
+
+    to {
+      transform: scale(1.085) translate3d(0, -1.2%, 0);
+    }
+
+  }
+
+
+  /* Atmospheric lighting */
+
+  .homepage .hero-world__light {
+    animation: cwcHeroLightDrift 20s ease-in-out infinite alternate;
+  }
+
+  @keyframes cwcHeroLightDrift {
+
+    from {
+      opacity: 0.55;
+    }
+
+    to {
+      opacity: 0.82;
+    }
+
+  }
+
+
+  /* Floating mist */
+
+  .homepage .hero-world__mist {
+    animation: cwcHeroMist 18s ease-in-out infinite alternate;
+  }
+
+  @keyframes cwcHeroMist {
+
+    from {
+      opacity: 0.25;
+    }
+
+    to {
+      opacity: 0.43;
+    }
+
+  }
+
+
+  /* Hero text entrance */
+
+  .homepage .hero-world__content {
+    animation: cwcHeroContentReveal 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+  }
+
+  @keyframes cwcHeroContentReveal {
+
+    from {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+  }
+
+
+  /* Scroll indicator entrance */
+
+  .homepage .hero-world__scroll {
+    animation: cwcHeroScrollReveal 1s ease-out 0.8s both;
+  }
+
+  @keyframes cwcHeroScrollReveal {
+
+    from {
+      opacity: 0;
+      transform: translate(-50%, 10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+  }
+
+}
+
+
+/* =====================================================
+   17. MOBILE — SUBTLE HERO MOTION
+   ===================================================== */
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+
+  .homepage .hero-world__background {
+    animation-duration: 34s;
+  }
+
+  .homepage .hero-world__light {
+    animation-duration: 25s;
+  }
+
+  .homepage .hero-world__mist {
+    animation-duration: 22s;
+  }
+
+}
+
+
+/* =====================================================
+   18. REDUCED MOTION — FINAL HERO OVERRIDE
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .homepage .hero-world__background,
+  .homepage .hero-world__light,
+  .homepage .hero-world__mist,
+  .homepage .hero-world__content,
+  .homepage .hero-world__scroll {
+    animation: none !important;
+  }
+
 }
 
 
