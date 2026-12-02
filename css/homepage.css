@@ -2510,3 +2510,158 @@ footer .copyright {
     transform: none;
   }
 }
+
+/* =========================================================
+   22. SKIN CONCERNS — EDITORIAL LUXURY CARDS
+========================================================= */
+
+.homepage .concern-editorial-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: 0 16px 42px rgba(41, 21, 34, 0.12);
+}
+
+.homepage .concern-editorial-image {
+  transition:
+    transform 1.2s cubic-bezier(.2, .65, .25, 1),
+    filter 0.8s ease;
+}
+
+/* Fine champagne frame */
+
+.homepage .concern-editorial-card::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  z-index: 3;
+  border: 1px solid rgba(232, 215, 193, 0.58);
+  pointer-events: none;
+  transition:
+    inset 0.8s cubic-bezier(.2, .65, .25, 1),
+    border-color 0.5s ease;
+}
+
+/* Deep plum overlay */
+
+.homepage .concern-editorial-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(
+    180deg,
+    rgba(41, 21, 34, 0.02) 20%,
+    rgba(41, 21, 34, 0.24) 52%,
+    rgba(41, 21, 34, 0.82) 100%
+  );
+  padding: clamp(22px, 3vw, 36px);
+}
+
+/* Small editorial category label */
+
+.homepage .concern-editorial-overlay > span:first-child {
+  color: var(--home-champagne);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.homepage .concern-editorial-overlay > span:first-child::after {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 1px;
+  margin-top: 12px;
+  background: var(--home-champagne);
+  opacity: 0.8;
+}
+
+/* Concern title */
+
+.homepage .concern-editorial-overlay h3 {
+  color: var(--home-ivory);
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(27px, 3vw, 39px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin: 0 0 17px;
+}
+
+/* Discover link */
+
+.homepage .concern-discover {
+  color: rgba(248, 245, 240, 0.88);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: color 0.35s ease;
+}
+
+.homepage .concern-discover::after {
+  content: "↗";
+  display: inline-block;
+  margin-left: 8px;
+  color: var(--home-champagne);
+  transition: transform 0.35s ease;
+}
+
+/* Hover details */
+
+.homepage .concern-editorial-card:hover .concern-editorial-image {
+  transform: scale(1.055);
+  filter: saturate(0.9);
+}
+
+.homepage .concern-editorial-card:hover::before {
+  inset: 17px;
+  border-color: rgba(232, 215, 193, 0.9);
+}
+
+.homepage .concern-editorial-card:hover .concern-discover {
+  color: var(--home-champagne);
+}
+
+.homepage .concern-editorial-card:hover .concern-discover::after {
+  transform: translate(3px, -3px);
+}
+
+/* Mobile refinement */
+
+@media (max-width: 700px) {
+  .homepage .concern-editorial-card::before {
+    inset: 8px;
+  }
+
+  .homepage .concern-editorial-card:hover::before {
+    inset: 11px;
+  }
+
+  .homepage .concern-editorial-overlay {
+    padding: 22px;
+  }
+
+  .homepage .concern-editorial-overlay h3 {
+    font-size: clamp(25px, 7vw, 32px);
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage .concern-editorial-image,
+  .homepage .concern-editorial-card::before,
+  .homepage .concern-discover,
+  .homepage .concern-discover::after {
+    transition: none;
+  }
+
+  .homepage .concern-editorial-card:hover .concern-editorial-image {
+    transform: none;
+  }
+}
