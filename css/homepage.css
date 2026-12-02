@@ -3317,10 +3317,6 @@ footer#about .footer-links a {
     min-width: 0;
   }
 
-  .homepage .brand-edit-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .homepage .brand-edit-item {
     padding: 18px 14px;
   }
