@@ -139,12 +139,6 @@ if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   function animate() {
     const time = clock.getElapsedTime();
 
-    mainBottle.position.y = -0.1 + Math.sin(time * 0.65) * 0.07;
-    mainBottle.rotation.y = Math.sin(time * 0.3) * 0.06;
-
-    secondBottle.position.y =
-      -0.75 + Math.sin(time * 0.55 + 1) * 0.06;
-
     spheres.forEach((item) => {
       item.mesh.position.y =
         item.startY + Math.sin(time * 0.6 + item.phase) * 0.1;
