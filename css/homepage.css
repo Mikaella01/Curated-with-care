@@ -3395,3 +3395,34 @@ footer#about .footer-links a {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* =========================================================
+   NEWSLETTER — FINAL CASCADE CORRECTION
+========================================================= */
+
+.homepage .newsletter #newsletterEmail {
+  border-color: rgba(197, 181, 162, 0.55);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--home-ivory);
+}
+
+.homepage .newsletter #newsletterEmail:focus {
+  border-color: var(--home-champagne);
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.homepage .newsletter #newsletterForm button {
+  border-color: var(--home-champagne);
+  background: var(--home-champagne);
+  color: var(--home-deep-plum);
+}
+
+.homepage .newsletter #newsletterForm button:hover {
+  border-color: var(--home-ivory);
+  background: transparent;
+  color: var(--home-ivory);
+}
+
+.homepage .newsletter #newsletterMessage {
+  color: var(--home-ivory);
+}
