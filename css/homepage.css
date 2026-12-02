@@ -2960,3 +2960,128 @@ footer .copyright {
     transform: none;
   }
 }
+
+/* =========================================================
+   25. GIFT FINDER — LUXURY INTERACTIVE FINISH
+========================================================= */
+
+.homepage .gift-finder {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 10% 10%,
+      rgba(197, 181, 162, .18),
+      transparent 42%
+    ),
+    var(--home-ivory);
+}
+
+.homepage .gift-finder .finder-box {
+  position: relative;
+  max-width: 900px;
+  margin: 42px auto 0;
+  padding: clamp(24px, 5vw, 52px);
+  background: rgba(255, 255, 255, .72);
+  border: 1px solid rgba(119, 102, 92, .2);
+  box-shadow: 0 24px 65px rgba(41, 21, 34, .08);
+}
+
+.homepage .gift-finder .finder-box::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(197, 181, 162, .35);
+  pointer-events: none;
+}
+
+.homepage .gift-finder .finder-box > * {
+  position: relative;
+  z-index: 1;
+}
+
+.homepage .gift-finder .finder-box label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--home-plum);
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.homepage .gift-finder .finder-box select {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid rgba(119, 102, 92, .3);
+  border-radius: 0;
+  background: rgba(255, 255, 255, .85);
+  color: var(--home-deep-plum);
+  font-family: "Montserrat", sans-serif;
+  font-size: 12px;
+  outline: none;
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+.homepage .gift-finder .finder-box select:focus {
+  border-color: var(--home-plum);
+  box-shadow: 0 0 0 3px rgba(72, 36, 61, .08);
+}
+
+.homepage .gift-finder #findGift {
+  min-height: 50px;
+  padding: 0 28px;
+  border: 1px solid var(--home-plum);
+  border-radius: 0;
+  background: var(--home-plum);
+  color: var(--home-ivory);
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background .35s ease,
+    color .35s ease,
+    transform .35s ease;
+}
+
+.homepage .gift-finder #findGift:hover {
+  background: transparent;
+  color: var(--home-plum);
+  transform: translateY(-2px);
+}
+
+.homepage .gift-finder #giftResult {
+  margin-top: 24px;
+  color: var(--home-plum);
+  line-height: 1.8;
+}
+
+.homepage .gift-finder #giftResult:empty {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .homepage .gift-finder .finder-box {
+    margin-top: 28px;
+    padding: 28px 20px;
+  }
+
+  .homepage .gift-finder .finder-box::before {
+    inset: 7px;
+  }
+
+  .homepage .gift-finder #findGift {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage .gift-finder .finder-box select,
+  .homepage .gift-finder #findGift {
+    transition: none;
+  }
+}
