@@ -2657,3 +2657,339 @@ footer .copyright {
     transition: none;
   }
 }
+
+
+/* =========================================================
+   23. BRAND DIRECTORY — THE CURATED EDIT
+========================================================= */
+
+.homepage .brand-edit {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  color: var(--home-ivory);
+
+  background:
+    radial-gradient(
+      ellipse at 85% 15%,
+      rgba(197, 181, 162, 0.13),
+      transparent 32%
+    ),
+    radial-gradient(
+      ellipse at 5% 90%,
+      rgba(111, 65, 91, 0.22),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #291522 0%,
+      #48243D 55%,
+      #35182D 100%
+    );
+}
+
+/* Atmospheric details */
+
+.homepage .brand-edit::before {
+  position: absolute;
+  top: -180px;
+  right: -130px;
+  z-index: -1;
+
+  width: 430px;
+  height: 430px;
+
+  border: 1px solid rgba(197, 181, 162, 0.13);
+  border-radius: 50%;
+
+  content: "";
+}
+
+.homepage .brand-edit::after {
+  position: absolute;
+  top: -125px;
+  right: -75px;
+  z-index: -1;
+
+  width: 320px;
+  height: 320px;
+
+  border: 1px solid rgba(197, 181, 162, 0.1);
+  border-radius: 50%;
+
+  content: "";
+}
+
+/* Main content */
+
+.homepage .brand-edit-inner {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* Heading */
+
+.homepage .brand-edit-heading {
+  max-width: 700px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.homepage .brand-edit-heading .eyebrow {
+  color: var(--home-champagne);
+}
+
+.homepage .brand-edit-heading h2 {
+  margin-bottom: 18px;
+  color: var(--home-ivory);
+  letter-spacing: -0.035em;
+}
+
+.homepage .brand-edit-heading p {
+  max-width: 490px;
+  margin: 0 auto;
+  color: rgba(248, 245, 240, 0.72);
+}
+
+/* Intro line */
+
+.homepage .brand-edit-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  padding: 18px 0;
+  margin-bottom: 5px;
+
+  border-top: 1px solid rgba(197, 181, 162, 0.25);
+  border-bottom: 1px solid rgba(197, 181, 162, 0.25);
+
+  color: var(--home-champagne);
+  font-family: var(--home-sans);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Brand grid */
+
+.homepage .brand-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-left: 1px solid rgba(197, 181, 162, 0.2);
+  border-top: 1px solid rgba(197, 181, 162, 0.2);
+}
+
+/* Individual brand panels */
+
+.homepage .brand-edit-item {
+  position: relative;
+  min-height: 205px;
+  padding: 27px 24px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  border-right: 1px solid rgba(197, 181, 162, 0.2);
+  border-bottom: 1px solid rgba(197, 181, 162, 0.2);
+
+  background: rgba(255, 255, 255, 0.015);
+
+  transition:
+    background 0.45s ease,
+    transform 0.45s ease;
+}
+
+/* Number */
+
+.homepage .brand-edit-number {
+  color: var(--home-champagne);
+  font-family: var(--home-sans);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+/* Brand name */
+
+.homepage .brand-edit-name {
+  margin: 24px 0 8px;
+
+  color: var(--home-ivory);
+  font-family: var(--home-serif);
+  font-size: clamp(24px, 2.5vw, 33px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+/* Description */
+
+.homepage .brand-edit-description {
+  max-width: 210px;
+
+  color: rgba(248, 245, 240, 0.62);
+  font-family: var(--home-sans);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* Arrow */
+
+.homepage .brand-edit-arrow {
+  position: absolute;
+  right: 23px;
+  bottom: 25px;
+
+  color: var(--home-champagne);
+  font-size: 17px;
+
+  transition:
+    transform 0.35s ease,
+    color 0.35s ease;
+}
+
+/* Brand panel hover */
+
+@media (hover: hover) and (pointer: fine) {
+  .homepage .brand-edit-item:hover {
+    z-index: 1;
+    background: rgba(197, 181, 162, 0.09);
+    transform: translateY(-4px);
+  }
+
+  .homepage .brand-edit-item:hover .brand-edit-arrow {
+    color: #FFFFFF;
+    transform: translate(4px, -4px);
+  }
+}
+
+/* Footer */
+
+.homepage .brand-edit-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+
+  padding-top: 28px;
+}
+
+.homepage .brand-edit-footer p {
+  max-width: 430px;
+  margin: 0;
+
+  color: rgba(248, 245, 240, 0.7);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.homepage .brand-edit-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  padding-bottom: 8px;
+
+  border-bottom: 1px solid var(--home-champagne);
+
+  color: var(--home-champagne);
+  font-family: var(--home-sans);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+
+  transition:
+    color 0.3s ease,
+    gap 0.3s ease;
+}
+
+.homepage .brand-edit-footer a::after {
+  content: "→";
+  font-size: 15px;
+}
+
+.homepage .brand-edit-footer a:hover {
+  gap: 18px;
+  color: #FFFFFF;
+}
+
+/* Tablet */
+
+@media (max-width: 850px) {
+  .homepage .brand-edit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .homepage .brand-edit-item {
+    min-height: 190px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 550px) {
+  .homepage .brand-edit {
+    padding-top: 85px;
+    padding-bottom: 80px;
+  }
+
+  .homepage .brand-edit-heading {
+    margin-bottom: 38px;
+  }
+
+  .homepage .brand-edit-intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .homepage .brand-edit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .homepage .brand-edit-item {
+    min-height: 175px;
+    padding: 19px 15px;
+  }
+
+  .homepage .brand-edit-name {
+    font-size: 25px;
+  }
+
+  .homepage .brand-edit-description {
+    font-size: 9px;
+  }
+
+  .homepage .brand-edit-arrow {
+    right: 14px;
+    bottom: 17px;
+  }
+
+  .homepage .brand-edit-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 360px) {
+  .homepage .brand-edit-item {
+    min-height: 165px;
+    padding: 15px 11px;
+  }
+
+  .homepage .brand-edit-name {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage .brand-edit-item,
+  .homepage .brand-edit-arrow,
+  .homepage .brand-edit-footer a {
+    transition: none;
+  }
+}
