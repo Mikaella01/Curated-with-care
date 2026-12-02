@@ -2838,3 +2838,125 @@ footer .copyright {
     transition: none;
   }
 }
+
+/* =========================================================
+   24. GIFT FEATURE — CINEMATIC EDITORIAL FINISH
+========================================================= */
+
+.homepage .gift-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--home-deep-plum);
+}
+
+.homepage .gift-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.homepage .gift-image img {
+  transition:
+    transform 1.4s cubic-bezier(.2, .65, .25, 1),
+    filter 0.8s ease;
+}
+
+.homepage .gift-section:hover .gift-image img {
+  transform: scale(1.035);
+  filter: saturate(.9);
+}
+
+.homepage .gift-content {
+  position: relative;
+  z-index: 1;
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(197, 181, 162, .12),
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      var(--home-deep-plum),
+      var(--home-plum)
+    );
+  color: var(--home-ivory);
+}
+
+.homepage .gift-content::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  right: 28px;
+  bottom: 28px;
+  border: 1px solid rgba(197, 181, 162, .2);
+  pointer-events: none;
+}
+
+.homepage .gift-content > * {
+  position: relative;
+  z-index: 1;
+}
+
+.homepage .gift-content h2 {
+  color: var(--home-ivory);
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+
+.homepage .gift-content p {
+  color: rgba(248, 245, 240, .76);
+  line-height: 1.9;
+}
+
+.homepage .gift-content .primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid var(--home-champagne);
+  background: var(--home-champagne);
+  color: var(--home-deep-plum);
+  transition:
+    background .4s ease,
+    color .4s ease,
+    border-color .4s ease;
+}
+
+.homepage .gift-content .primary-button::after {
+  content: "↗";
+  transition: transform .35s ease;
+}
+
+.homepage .gift-content .primary-button:hover {
+  background: transparent;
+  color: var(--home-ivory);
+  border-color: var(--home-ivory);
+}
+
+.homepage .gift-content .primary-button:hover::after {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 700px) {
+  .homepage .gift-content::before {
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage .gift-image img,
+  .homepage .gift-content .primary-button,
+  .homepage .gift-content .primary-button::after {
+    transition: none;
+  }
+
+  .homepage .gift-section:hover .gift-image img {
+    transform: none;
+  }
+}
