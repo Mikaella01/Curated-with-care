@@ -2938,14 +2938,12 @@ footer .copyright {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .homepage .gift-image img,
+
+  @media (prefers-reduced-motion: reduce) {
   .homepage .gift-content .primary-button,
   .homepage .gift-content .primary-button::after {
     transition: none;
   }
-
-
 }
 
 /* =========================================================
