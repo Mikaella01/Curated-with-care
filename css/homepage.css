@@ -1541,3 +1541,344 @@ footer .copyright {
     animation: none !important;
   }
 }
+
+
+/* =========================================================
+   18. CINEMATIC HERO ATMOSPHERE
+========================================================= */
+
+.homepage .hero-world {
+  isolation: isolate;
+}
+
+/* Warm champagne light */
+
+.homepage .hero-world__light {
+  position: absolute;
+  z-index: 1;
+  top: 5%;
+  right: -12%;
+  width: 65%;
+  height: 90%;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(201, 179, 174, 0.19) 0%,
+    rgba(185, 163, 142, 0.10) 32%,
+    transparent 70%
+  );
+
+  filter: blur(35px);
+  animation: heroLightDrift 12s ease-in-out infinite alternate;
+}
+
+/* Soft atmospheric mist */
+
+.homepage .hero-world__mist {
+  position: absolute;
+  z-index: 1;
+  inset: 20% -10% 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 75% 65%,
+      rgba(216, 200, 184, 0.12),
+      transparent 55%
+    );
+
+  filter: blur(45px);
+  animation: heroMistDrift 16s ease-in-out infinite alternate;
+}
+
+/* Liquid decorative ribbons */
+
+.homepage .hero-world__liquid {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.homepage .liquid-ribbon {
+  position: absolute;
+  display: block;
+  width: 480px;
+  height: 170px;
+
+  border: 1px solid rgba(216, 200, 184, 0.24);
+  border-radius: 50%;
+
+  transform: rotate(-28deg);
+  filter: blur(0.3px);
+
+  box-shadow:
+    inset 0 0 35px rgba(216, 200, 184, 0.045),
+    0 0 35px rgba(216, 200, 184, 0.035);
+}
+
+.homepage .liquid-ribbon--one {
+  top: 20%;
+  right: -8%;
+  animation: heroRibbonOne 15s ease-in-out infinite alternate;
+}
+
+.homepage .liquid-ribbon--two {
+  right: 7%;
+  bottom: 9%;
+  width: 340px;
+  height: 115px;
+  opacity: 0.65;
+  animation: heroRibbonTwo 18s ease-in-out infinite alternate;
+}
+
+/* Floating glass orbs */
+
+.homepage .hero-world__objects {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.homepage .hero-orb {
+  position: absolute;
+  display: block;
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 30% 25%,
+    rgba(255, 255, 255, 0.36),
+    rgba(216, 200, 184, 0.08) 40%,
+    rgba(72, 36, 61, 0.04) 75%
+  );
+
+  box-shadow:
+    inset -8px -10px 22px rgba(255, 255, 255, 0.06),
+    0 12px 35px rgba(0, 0, 0, 0.10);
+
+  backdrop-filter: blur(3px);
+}
+
+.homepage .hero-orb--one {
+  top: 19%;
+  right: 20%;
+  width: 105px;
+  height: 105px;
+  animation: heroOrbFloatOne 9s ease-in-out infinite;
+}
+
+.homepage .hero-orb--two {
+  top: 57%;
+  right: 9%;
+  width: 62px;
+  height: 62px;
+  opacity: 0.75;
+  animation: heroOrbFloatTwo 11s ease-in-out infinite;
+}
+
+.homepage .hero-orb--three {
+  right: 37%;
+  bottom: 13%;
+  width: 35px;
+  height: 35px;
+  opacity: 0.65;
+  animation: heroOrbFloatThree 8s ease-in-out infinite;
+}
+
+/* Floating champagne petals */
+
+.homepage .hero-petal {
+  position: absolute;
+  display: block;
+  width: 15px;
+  height: 29px;
+
+  border: 1px solid rgba(216, 200, 184, 0.38);
+  border-radius: 100% 0 100% 0;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.24),
+    rgba(185, 163, 142, 0.10)
+  );
+
+  box-shadow: 0 0 18px rgba(216, 200, 184, 0.08);
+}
+
+.homepage .hero-petal--one {
+  top: 29%;
+  right: 39%;
+  animation: heroPetalOne 13s ease-in-out infinite;
+}
+
+.homepage .hero-petal--two {
+  top: 68%;
+  right: 26%;
+  transform: scale(0.75);
+  animation: heroPetalTwo 16s ease-in-out infinite;
+}
+
+.homepage .hero-petal--three {
+  top: 43%;
+  right: 6%;
+  transform: scale(0.55);
+  animation: heroPetalThree 12s ease-in-out infinite;
+}
+
+/* Keep the text above all decorative layers */
+
+.homepage .hero-world__content,
+.homepage .hero-world__scroll {
+  z-index: 4;
+}
+
+/* Atmosphere animations */
+
+@keyframes heroLightDrift {
+  from {
+    transform: translate3d(-15px, -10px, 0) scale(0.95);
+    opacity: 0.65;
+  }
+  to {
+    transform: translate3d(20px, 15px, 0) scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes heroMistDrift {
+  from {
+    transform: translateX(-20px);
+    opacity: 0.45;
+  }
+  to {
+    transform: translateX(25px);
+    opacity: 0.8;
+  }
+}
+
+@keyframes heroRibbonOne {
+  from {
+    transform: translate3d(0, 0, 0) rotate(-28deg);
+  }
+  to {
+    transform: translate3d(-30px, 20px, 0) rotate(-20deg);
+  }
+}
+
+@keyframes heroRibbonTwo {
+  from {
+    transform: translate3d(0, 0, 0) rotate(-28deg);
+  }
+  to {
+    transform: translate3d(20px, -15px, 0) rotate(-35deg);
+  }
+}
+
+@keyframes heroOrbFloatOne {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-22px) scale(1.04);
+  }
+}
+
+@keyframes heroOrbFloatTwo {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-12px, -18px);
+  }
+}
+
+@keyframes heroOrbFloatThree {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes heroPetalOne {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(-18px, 25px) rotate(35deg);
+  }
+}
+
+@keyframes heroPetalTwo {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg) scale(0.75);
+  }
+  50% {
+    transform: translate(15px, -20px) rotate(-30deg) scale(0.9);
+  }
+}
+
+@keyframes heroPetalThree {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg) scale(0.55);
+  }
+  50% {
+    transform: translate(-12px, 18px) rotate(25deg) scale(0.7);
+  }
+}
+
+/* Mobile refinements */
+
+@media (max-width: 650px) {
+  .homepage .hero-world__light {
+    right: -35%;
+    width: 100%;
+    opacity: 0.75;
+  }
+
+  .homepage .liquid-ribbon {
+    width: 290px;
+    height: 110px;
+  }
+
+  .homepage .hero-orb--one {
+    top: 14%;
+    right: 7%;
+    width: 65px;
+    height: 65px;
+  }
+
+  .homepage .hero-orb--two {
+    top: 68%;
+    right: 5%;
+    width: 42px;
+    height: 42px;
+  }
+
+  .homepage .hero-orb--three {
+    display: none;
+  }
+
+  .homepage .hero-petal--three {
+    display: none;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage .hero-world__light,
+  .homepage .hero-world__mist,
+  .homepage .liquid-ribbon,
+  .homepage .hero-orb,
+  .homepage .hero-petal {
+    animation: none !important;
+  }
+}
