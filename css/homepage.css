@@ -2665,3 +2665,176 @@ footer .copyright {
     transform: none;
   }
 }
+
+/* =========================================================
+   23. BRAND DIRECTORY — EDITORIAL LUXURY FINISH
+========================================================= */
+
+.homepage .brand-edit {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(197, 181, 162, 0.13),
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      var(--home-deep-plum),
+      var(--home-plum) 55%,
+      #563448
+    );
+}
+
+.homepage .brand-edit::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  top: -220px;
+  right: -120px;
+  border: 1px solid rgba(197, 181, 162, 0.13);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.homepage .brand-edit-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.homepage .brand-edit-heading h2 {
+  color: var(--home-ivory);
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.homepage .brand-edit-heading p {
+  color: rgba(248, 245, 240, 0.72);
+}
+
+.homepage .brand-edit-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 0;
+  margin: 30px 0 12px;
+  border-top: 1px solid rgba(197, 181, 162, 0.25);
+  border-bottom: 1px solid rgba(197, 181, 162, 0.25);
+  color: var(--home-champagne);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.homepage .brand-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid rgba(197, 181, 162, 0.2);
+  border-left: 1px solid rgba(197, 181, 162, 0.2);
+}
+
+.homepage .brand-edit-item {
+  position: relative;
+  min-height: 190px;
+  padding: 25px 22px;
+  border-right: 1px solid rgba(197, 181, 162, 0.2);
+  border-bottom: 1px solid rgba(197, 181, 162, 0.2);
+  background: rgba(255, 255, 255, 0.015);
+  transition:
+    background 0.45s ease,
+    transform 0.45s ease;
+}
+
+.homepage .brand-edit-number {
+  color: var(--home-champagne);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.homepage .brand-edit-name {
+  display: block;
+  margin: 28px 0 9px;
+  color: var(--home-ivory);
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(22px, 2.2vw, 29px);
+  font-weight: 500;
+}
+
+.homepage .brand-edit-description {
+  color: rgba(248, 245, 240, 0.62);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.homepage .brand-edit-arrow {
+  position: absolute;
+  top: 24px;
+  right: 22px;
+  color: var(--home-champagne);
+  transition: transform 0.35s ease;
+}
+
+.homepage .brand-edit-item:hover {
+  background: rgba(255, 255, 255, 0.065);
+}
+
+.homepage .brand-edit-item:hover .brand-edit-arrow {
+  transform: translate(4px, -4px);
+}
+
+.homepage .brand-edit-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-top: 30px;
+  color: rgba(248, 245, 240, 0.75);
+}
+
+.homepage .brand-edit-footer a {
+  color: var(--home-champagne);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(197, 181, 162, 0.55);
+  padding-bottom: 5px;
+  transition: border-color 0.3s ease;
+}
+
+.homepage .brand-edit-footer a:hover {
+  border-color: var(--home-ivory);
+}
+
+@media (max-width: 800px) {
+  .homepage .brand-edit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .homepage .brand-edit-item {
+    min-height: 165px;
+    padding: 20px 15px;
+  }
+
+  .homepage .brand-edit-name {
+    font-size: 23px;
+    margin-top: 24px;
+  }
+
+  .homepage .brand-edit-intro,
+  .homepage .brand-edit-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage .brand-edit-item,
+  .homepage .brand-edit-arrow,
+  .homepage .brand-edit-footer a {
+    transition: none;
+  }
+}
