@@ -2158,3 +2158,234 @@ footer .copyright {
     right: 0;
   }
 }
+
+
+/* =========================================================
+   21. COLLECTIONS — EDITORIAL CAMPAIGN STYLE
+========================================================= */
+
+.homepage .collections {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 5% 90%,
+      rgba(201, 179, 174, 0.13),
+      transparent 35%
+    ),
+    var(--home-cream);
+}
+
+/* Decorative section detail */
+
+.homepage .collections::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 55px;
+
+  background: linear-gradient(
+    to bottom,
+    var(--home-champagne),
+    transparent
+  );
+
+  content: "";
+}
+
+/* Section heading */
+
+.homepage .collections .section-heading {
+  position: relative;
+  margin-bottom: clamp(40px, 6vw, 75px);
+}
+
+.homepage .collections .section-heading h2 {
+  letter-spacing: -0.035em;
+}
+
+.homepage .collections .section-heading p {
+  max-width: 430px;
+}
+
+/* Collection cards */
+
+.homepage .collection-grid {
+  align-items: start;
+  gap: clamp(18px, 3vw, 42px);
+}
+
+.homepage .collection-card {
+  position: relative;
+  min-width: 0;
+}
+
+.homepage .collection-photo {
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #D8C8B8;
+}
+
+/* Soft photographic overlay */
+
+.homepage .collection-photo::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    rgba(41, 21, 34, 0.02) 35%,
+    rgba(41, 21, 34, 0.23) 100%
+  );
+
+  content: "";
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+/* Image movement */
+
+.homepage .collection-photo {
+  background-size: cover;
+  background-position: center;
+  transition:
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.8s ease;
+}
+
+.homepage .collection-caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px 12px;
+  padding: 21px 2px 0;
+}
+
+.homepage .collection-caption > span:first-child {
+  grid-column: 1 / -1;
+
+  color: var(--home-mocha);
+  font-family: var(--home-sans);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.homepage .collection-caption h3 {
+  grid-column: 1;
+  margin: 0;
+
+  color: var(--home-plum);
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1.05;
+  transition: color 0.3s ease;
+}
+
+.homepage .collection-caption .discover {
+  grid-column: 2;
+  justify-self: end;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  color: var(--home-mocha);
+  font-family: var(--home-sans);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.homepage .collection-caption .discover::after {
+  content: "→";
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Elegant hover */
+
+@media (hover: hover) and (pointer: fine) {
+  .homepage .collection-card:hover .collection-photo {
+    transform: translateY(-7px);
+    filter: saturate(1.05);
+  }
+
+  .homepage .collection-card:hover .collection-photo::before {
+    opacity: 0.65;
+  }
+
+  .homepage .collection-card:hover .collection-caption h3 {
+    color: var(--home-wine);
+  }
+
+  .homepage .collection-card:hover .collection-caption .discover {
+    color: var(--home-plum);
+    transform: translateX(4px);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .homepage .collection-caption {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .homepage .collection-caption .discover {
+    grid-column: 1;
+    justify-self: start;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .homepage .collections {
+    padding-top: 80px;
+    padding-bottom: 85px;
+  }
+
+  .homepage .collection-grid {
+    gap: 35px;
+  }
+
+  .homepage .collection-photo {
+    height: 390px;
+  }
+
+  .homepage .collection-caption {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 10px;
+  }
+
+  .homepage .collection-caption .discover {
+    grid-column: 2;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 380px) {
+  .homepage .collection-photo {
+    height: 320px;
+  }
+
+  .homepage .collection-caption h3 {
+    font-size: 25px;
+  }
+
+  .homepage .collection-caption .discover {
+    font-size: 8px;
+  }
+}
