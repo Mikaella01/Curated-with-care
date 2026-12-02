@@ -3653,3 +3653,138 @@ footer#about .footer-links a {
     bottom: 25px;
   }
 }
+
+/* =========================================================
+   30. LUXURY EDITORIAL INTRODUCTION
+========================================================= */
+
+.homepage .intro-editorial {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(45px, 8vw, 125px);
+  padding-top: clamp(95px, 12vw, 155px);
+  padding-bottom: clamp(95px, 12vw, 155px);
+  background:
+    radial-gradient(
+      ellipse at 85% 20%,
+      rgba(197, 181, 162, 0.18),
+      transparent 42%
+    ),
+    linear-gradient(
+      120deg,
+      #F8F5F0 0%,
+      #F2ECE5 100%
+    );
+}
+
+.homepage .intro-editorial__copy {
+  max-width: 560px;
+  padding-left: clamp(0px, 2vw, 25px);
+}
+
+.homepage .intro-editorial__copy .eyebrow {
+  margin-bottom: 27px;
+  font-size: 9px;
+  letter-spacing: 0.24em;
+}
+
+.homepage .intro-editorial__copy h2 {
+  max-width: 540px;
+  margin-bottom: 30px;
+  font-size: clamp(48px, 5.3vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.homepage .intro-editorial__copy p {
+  max-width: 420px;
+  font-size: 13px;
+  line-height: 2.1;
+}
+
+.homepage .intro-editorial__signature {
+  margin-top: 45px;
+}
+
+.homepage .intro-editorial__visual {
+  min-height: 540px;
+  padding: 0 0 22px 22px;
+}
+
+.homepage .intro-editorial__visual::before {
+  top: 22px;
+  width: calc(100% - 22px);
+  height: calc(100% - 22px);
+  border-color: rgba(165, 143, 119, 0.55);
+}
+
+.homepage .intro-editorial__visual img {
+  height: 540px;
+  object-fit: cover;
+  object-position: center 48%;
+  box-shadow: 0 28px 65px rgba(41, 21, 34, 0.10);
+  transition:
+    transform 1s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 1s ease;
+}
+
+.homepage .intro-editorial__image-note {
+  right: -15px;
+  bottom: 35px;
+  max-width: 245px;
+  padding: 24px 29px;
+  background: #48243D;
+  color: #F8F5F0;
+  font-size: 21px;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  box-shadow: 0 18px 45px rgba(41, 21, 34, 0.18);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .homepage .intro-editorial__visual:hover img {
+    transform: translate(-5px, -5px) scale(1.015);
+    box-shadow: 0 35px 75px rgba(41, 21, 34, 0.15);
+  }
+}
+
+@media (max-width: 760px) {
+  .homepage .intro-editorial {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding-top: 85px;
+    padding-bottom: 90px;
+  }
+
+  .homepage .intro-editorial__copy {
+    max-width: 100%;
+    padding-left: 0;
+  }
+
+  .homepage .intro-editorial__copy h2 {
+    font-size: clamp(43px, 11vw, 62px);
+  }
+
+  .homepage .intro-editorial__visual {
+    min-height: 390px;
+    margin-right: 12px;
+    padding-left: 13px;
+  }
+
+  .homepage .intro-editorial__visual::before {
+    top: 13px;
+    width: calc(100% - 13px);
+    height: calc(100% - 13px);
+  }
+
+  .homepage .intro-editorial__visual img {
+    height: 390px;
+  }
+
+  .homepage .intro-editorial__image-note {
+    right: -12px;
+    bottom: 22px;
+    max-width: 205px;
+    padding: 19px 21px;
+    font-size: 18px;
+  }
+}
