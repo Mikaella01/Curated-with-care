@@ -2855,17 +2855,6 @@ footer .copyright {
   overflow: hidden;
 }
 
-.homepage .gift-image img {
-  transition:
-    transform 1.4s cubic-bezier(.2, .65, .25, 1),
-    filter 0.8s ease;
-}
-
-.homepage .gift-section:hover .gift-image img {
-  transform: scale(1.035);
-  filter: saturate(.9);
-}
-
 .homepage .gift-content {
   position: relative;
   z-index: 1;
@@ -2956,9 +2945,7 @@ footer .copyright {
     transition: none;
   }
 
-  .homepage .gift-section:hover .gift-image img {
-    transform: none;
-  }
+
 }
 
 /* =========================================================
