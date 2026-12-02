@@ -3085,3 +3085,313 @@ footer .copyright {
     transition: none;
   }
 }
+
+/* =========================================================
+   26. NEWSLETTER & FOOTER — FINAL EDITORIAL FINISH
+========================================================= */
+
+/* NEWSLETTER */
+
+.homepage .newsletter {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(197, 181, 162, .15),
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      var(--home-deep-plum),
+      var(--home-plum)
+    );
+  color: var(--home-ivory);
+}
+
+.homepage .newsletter h2 {
+  color: var(--home-ivory);
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+
+.homepage .newsletter p {
+  color: rgba(248, 245, 240, .72);
+  line-height: 1.8;
+}
+
+.homepage .newsletter form {
+  position: relative;
+  max-width: 560px;
+  margin: 30px auto 0;
+}
+
+.homepage .newsletter input[type="email"] {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 18px;
+  border: 1px solid rgba(197, 181, 162, .55);
+  border-radius: 0;
+  background: rgba(255, 255, 255, .07);
+  color: var(--home-ivory);
+  font-family: "Montserrat", sans-serif;
+  font-size: 12px;
+  outline: none;
+  transition:
+    border-color .3s ease,
+    background .3s ease;
+}
+
+.homepage .newsletter input[type="email"]::placeholder {
+  color: rgba(248, 245, 240, .58);
+}
+
+.homepage .newsletter input[type="email"]:focus {
+  border-color: var(--home-champagne);
+  background: rgba(255, 255, 255, .11);
+}
+
+.homepage .newsletter button {
+  min-height: 52px;
+  margin-top: 14px;
+  padding: 0 30px;
+  border: 1px solid var(--home-champagne);
+  border-radius: 0;
+  background: var(--home-champagne);
+  color: var(--home-deep-plum);
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background .35s ease,
+    color .35s ease,
+    border-color .35s ease;
+}
+
+.homepage .newsletter button:hover {
+  background: transparent;
+  color: var(--home-ivory);
+  border-color: var(--home-ivory);
+}
+
+.homepage .newsletter .newsletter-consent {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 18px;
+  color: rgba(248, 245, 240, .68);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.homepage .newsletter .newsletter-consent input {
+  margin-top: 3px;
+  accent-color: var(--home-champagne);
+}
+
+.homepage .newsletter #newsletterMessage {
+  margin-top: 16px;
+  font-size: 12px;
+}
+
+/* FOOTER */
+
+body > footer,
+footer#about {
+  position: relative;
+  overflow: hidden;
+  background: #24131F;
+  color: var(--home-ivory);
+  border-top: 1px solid rgba(197, 181, 162, .2);
+}
+
+footer#about .brand,
+footer#about h2,
+footer#about h3 {
+  color: var(--home-ivory);
+  font-family: "Cormorant Garamond", serif;
+}
+
+footer#about p {
+  color: rgba(248, 245, 240, .65);
+  line-height: 1.8;
+}
+
+footer#about a {
+  color: var(--home-champagne);
+  text-decoration: none;
+  transition: color .3s ease;
+}
+
+footer#about a:hover {
+  color: var(--home-ivory);
+}
+
+footer#about .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+}
+
+footer#about .footer-links a {
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+  .homepage .newsletter form {
+    width: 100%;
+  }
+
+  .homepage .newsletter button {
+    width: 100%;
+  }
+
+  footer#about .footer-links {
+    gap: 14px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage .newsletter input,
+  .homepage .newsletter button,
+  footer#about a {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   27. FINAL RESPONSIVE & CONSISTENCY POLISH
+========================================================= */
+
+/* Prevent accidental horizontal overflow */
+
+.homepage {
+  width: 100%;
+  overflow: clip;
+}
+
+.homepage img {
+  max-width: 100%;
+}
+
+/* Consistent editorial headings */
+
+.homepage .section-heading h2,
+.homepage .concern-edit-heading h2,
+.homepage .brand-edit-heading h2,
+.homepage .gift-finder h2,
+.homepage .intro-editorial__copy h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+
+/* Consistent small editorial labels */
+
+.homepage .section-heading > span,
+.homepage .concern-edit-heading > span,
+.homepage .brand-edit-heading > span,
+.homepage .gift-finder > span,
+.homepage .intro-editorial__copy > span {
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+/* Smooth image rendering */
+
+.homepage .collection-photo,
+.homepage .concern-editorial-image,
+.homepage .gift-image img,
+.homepage .intro-editorial__visual img {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .homepage .brand-edit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .homepage .brand-edit-item {
+    min-width: 0;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .homepage .section-padding {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .homepage .section-heading,
+  .homepage .concern-edit-heading,
+  .homepage .brand-edit-heading {
+    text-align: center;
+  }
+
+  .homepage .collection-card,
+  .homepage .concern-editorial-card {
+    min-width: 0;
+  }
+
+  .homepage .brand-edit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .homepage .brand-edit-item {
+    padding: 18px 14px;
+  }
+
+  .homepage .gift-content {
+    padding: 38px 28px;
+  }
+
+  .homepage .newsletter {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+}
+
+/* Smaller phones */
+
+@media (max-width: 380px) {
+  .homepage .section-padding {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .homepage .brand-edit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .homepage .brand-edit-item {
+    min-height: 145px;
+  }
+
+  .homepage .gift-content {
+    padding: 32px 22px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage *,
+  .homepage *::before,
+  .homepage *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
