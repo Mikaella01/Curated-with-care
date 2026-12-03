@@ -692,15 +692,8 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-   background: #FFFFFF;
+  background: #FFFFFF;
 
-  background:
-    radial-gradient(
-      ellipse at 5% 90%,
-      rgba(201, 179, 174, 0.13),
-      transparent 35%
-    ),
-    var(--home-cream);
 }
 
 .homepage .collections::before {
