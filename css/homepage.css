@@ -1781,7 +1781,7 @@ footer .copyright {
   .homepage .hero-world__light,
   .homepage .hero-world__mist,
   .homepage .liquid-ribbon,
-  .homepage .hero-orb,
+  .homepage .hero-orb {
     animation: none !important;
   }
 
