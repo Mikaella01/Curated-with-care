@@ -239,6 +239,7 @@
 }
 
 .homepage .hero-world__objects {
+  display: none;
   position: absolute;
   z-index: 2;
   inset: 0;
