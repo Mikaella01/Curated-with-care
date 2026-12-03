@@ -1,3 +1,4 @@
+
 /* =========================================================
    14. TABLET RESPONSIVE
 ========================================================= */
@@ -103,13 +104,13 @@
     background-image:
       linear-gradient(
         90deg,
-        rgba(31, 15, 27, 0.84) 0%,
-        rgba(41, 21, 34, 0.65) 60%,
-        rgba(41, 21, 34, 0.43) 100%
+        rgba(13, 39, 53, 0.72) 0%,
+        rgba(20, 54, 70, 0.48) 60%,
+        rgba(20, 54, 70, 0.25) 100%
       ),
       linear-gradient(
         0deg,
-        rgba(31, 15, 27, 0.35),
+        rgba(13, 39, 53, 0.28),
         transparent 65%
       ),
       url("../images/hero-world.jpg");
@@ -427,22 +428,21 @@
     font-size: 27px;
   }
 
-   .homepage .section-padding {
-  padding-left: 16px;
-  padding-right: 16px;
-}
+  .homepage .section-padding {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
 
-.homepage .brand-edit-grid {
-  grid-template-columns: 1fr;
-}
+  .homepage .brand-edit-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
 
-.homepage .brand-edit-item {
-  min-height: 145px;
-}
+  .homepage .brand-edit-item {
+    min-height: 145px;
+  }
 
-.homepage .gift-content {
-  padding: 32px 22px;
+  .homepage .gift-content {
+    padding: 38px 22px;
+  }
 }
-
-}
-
