@@ -2324,13 +2324,7 @@ footer .copyright {
 .homepage .gift-finder {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(
-      ellipse at 10% 10%,
-      rgba(197, 181, 162, .18),
-      transparent 42%
-    ),
-    var(--home-ivory);
+  background: #F7F9FA;
 }
 
 .homepage .gift-finder .finder-box {
@@ -2339,15 +2333,15 @@ footer .copyright {
   margin: 42px auto 0;
   padding: clamp(24px, 5vw, 52px);
   background: rgba(255, 255, 255, .72);
-  border: 1px solid rgba(119, 102, 92, .2);
-  box-shadow: 0 24px 65px rgba(41, 21, 34, .08);
+  border: 1px solid rgba(24, 55, 70, .16);
+  box-shadow: 0 24px 65px rgba(24, 55, 70, .06);
 }
 
 .homepage .gift-finder .finder-box::before {
   content: "";
   position: absolute;
   inset: 10px;
-  border: 1px solid rgba(197, 181, 162, .35);
+  border: 1px solid rgba(24, 55, 70, .12);
   pointer-events: none;
 }
 
@@ -2369,7 +2363,7 @@ footer .copyright {
   width: 100%;
   min-height: 52px;
   padding: 0 16px;
-  border: 1px solid rgba(119, 102, 92, .3);
+  border: 1px solid rgba(24, 55, 70, .22);
   border-radius: 0;
   background: rgba(255, 255, 255, .85);
   color: var(--home-deep-plum);
@@ -2383,7 +2377,7 @@ footer .copyright {
 
 .homepage .gift-finder .finder-box select:focus {
   border-color: var(--home-plum);
-  box-shadow: 0 0 0 3px rgba(72, 36, 61, .08);
+  box-shadow: 0 0 0 3px rgba(24, 55, 70, .08);
 }
 
 .homepage .gift-finder #findGift {
@@ -2979,7 +2973,7 @@ footer#about .footer-links a {
   padding-top: clamp(95px, 12vw, 155px);
   padding-bottom: clamp(95px, 12vw, 155px);
   background: #FFFFFF;
-,
+}
     linear-gradient(
       120deg,
       #F8F5F0 0%,
@@ -3108,13 +3102,7 @@ footer#about .footer-links a {
 .homepage .collections {
   padding-top: clamp(100px, 12vw, 155px);
   padding-bottom: clamp(110px, 13vw, 165px);
-  background:
-    radial-gradient(
-      ellipse at 50% 0%,
-      rgba(197, 181, 162, 0.18),
-      transparent 42%
-    ),
-    #FFFFFF;
+  background: #FFFFFF;
 }
 
 .homepage .collections .section-heading {
@@ -3278,13 +3266,7 @@ footer#about .footer-links a {
 .homepage .concern-edit {
   padding-top: clamp(100px, 12vw, 155px);
   padding-bottom: clamp(105px, 13vw, 165px);
-  background:
-    radial-gradient(
-      ellipse at 50% 0%,
-      rgba(197, 181, 162, 0.16),
-      transparent 42%
-    ),
-    #F7F9FA;
+  background: #F7F9FA;
 }
 
 .homepage .concern-edit-heading {
