@@ -134,19 +134,19 @@
   pointer-events: none;
   background-color: var(--home-deep-plum);
   background-image:
-    linear-gradient(
-      90deg,
-      rgba(10, 31, 42, 0.78) 0%,
-      rgba(16, 42, 54, 0.52) 38%,
-      rgba(16, 42, 54, 0.20) 72%,
-      rgba(16, 42, 54, 0.08) 100%
-    ),
-    linear-gradient(
-      0deg,
-      rgba(10, 31, 42, 0.30),
-      transparent 60%
-    ),
-    url("../images/hero-world.jpg");
+  linear-gradient(
+    90deg,
+    rgba(13, 39, 53, 0.72) 0%,
+    rgba(20, 54, 70, 0.48) 60%,
+    rgba(20, 54, 70, 0.25) 100%
+  ),
+  linear-gradient(
+    0deg,
+    rgba(13, 39, 53, 0.28),
+    transparent 65%
+  ),
+  url("../images/hero-world.jpg");
+   
   background-size: cover;
   background-position: 70% center;
   background-repeat: no-repeat;
