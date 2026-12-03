@@ -1936,8 +1936,6 @@ footer .copyright {
   }
 
   .homepage .hero-orb--three,
-  .homepage .hero-petal--three {
-    display: none;
   }
 
   .homepage .hero-world__light::after {
@@ -2221,7 +2219,6 @@ footer .copyright {
   .homepage .hero-world__mist,
   .homepage .liquid-ribbon,
   .homepage .hero-orb,
-  .homepage .hero-petal {
     animation: none !important;
   }
 
