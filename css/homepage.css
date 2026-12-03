@@ -3140,7 +3140,7 @@ footer#about .footer-links a {
 }
 
 .homepage .collections .section-heading h2 em {
-  color: #947B78;
+  color: #315565;
   font-weight: 400;
 }
 
@@ -3227,12 +3227,12 @@ footer#about .footer-links a {
   }
 
   .homepage .collection-card:hover .collection-caption h3 {
-    color: #8B6479;
+    color: #71818A;
   }
 
   .homepage .collection-card:hover .collection-caption .discover {
     transform: translateX(5px);
-    color: #48243D;
+    color: #183746;
   }
 }
 
