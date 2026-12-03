@@ -3197,7 +3197,7 @@ footer#about .footer-links a {
 .homepage .collection-caption > span:first-child {
   font-size: 8px;
   letter-spacing: 0.22em;
-  color: #8A7568;
+  color: #71818A;
 }
 
 .homepage .collection-caption h3 {
@@ -3308,7 +3308,7 @@ footer#about .footer-links a {
 }
 
 .homepage .concern-edit-heading h2 em {
-  color: #947B78;
+  color: #315565;
   font-weight: 400;
 }
 
@@ -3353,7 +3353,7 @@ footer#about .footer-links a {
 
 .homepage .concern-editorial-overlay::before {
   inset: 12px;
-  border-color: rgba(232, 218, 202, 0.48);
+  border-color: rgba(255, 255, 255, 0.48);
 }
 
 .homepage .concern-editorial-overlay > span:first-child {
