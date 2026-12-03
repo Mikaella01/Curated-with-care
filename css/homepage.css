@@ -2868,9 +2868,9 @@ footer#about .footer-links a {
   background:
     linear-gradient(
       90deg,
-      rgba(35, 15, 29, .42) 0%,
-      rgba(35, 15, 29, .12) 65%,
-      rgba(35, 15, 29, .04) 100%
+      rgba(10, 31, 42, .42)  0%,
+      rgba(10, 31, 42, .12) 65%,
+      rgba(10, 31, 42, .04) 100%
     );
 }
 
