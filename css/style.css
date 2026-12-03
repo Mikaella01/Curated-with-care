@@ -140,12 +140,12 @@ textarea:focus-visible {
 /* 05. ANNOUNCEMENT BAR */
 
 .announcement {
-  background: var(--brand-deep-plum);
-  color: var(--ivory);
+  background: #EAF1F4;
+  color: #315565;
   text-align: center;
   padding: 9px 12px;
   font-size: 9px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 2.5px;
   line-height: 1.7;
 }
