@@ -76,3 +76,294 @@
     padding: 45px;
   }
 }
+
+/* =========================================================
+   15. MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 650px) {
+
+  .homepage .section-padding {
+    padding: 72px 22px;
+  }
+
+  /* Hero */
+
+  .homepage .hero-world {
+    min-height: 690px;
+    min-height: 88svh;
+    padding: 80px 22px 90px;
+    align-items: center;
+    perspective: none;
+  }
+
+  .homepage .hero-world__background {
+    inset: 0;
+
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(31, 15, 27, 0.84) 0%,
+        rgba(41, 21, 34, 0.65) 60%,
+        rgba(41, 21, 34, 0.43) 100%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(31, 15, 27, 0.35),
+        transparent 65%
+      ),
+      url("../images/hero-world.jpg");
+
+    background-position: center;
+    animation-duration: 34s;
+  }
+
+  .homepage .hero-world__content {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px 0;
+  }
+
+  .homepage .hero-world__eyebrow {
+    max-width: 310px;
+    margin-bottom: 18px;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+  }
+
+  .homepage .hero-world__content h1 {
+    font-size: clamp(54px, 13vw, 76px);
+    line-height: 0.95;
+    margin-bottom: 19px;
+  }
+
+  .homepage .hero-world__content p {
+    max-width: 350px;
+    margin-bottom: 25px;
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  .homepage .hero-world__button {
+    min-height: 50px;
+    padding: 0 20px;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+
+  .homepage .hero-world__scroll {
+    left: 22px;
+    bottom: 23px;
+  }
+
+  .homepage .hero-world__light {
+    right: -35%;
+    width: 100%;
+    opacity: 0.75;
+  }
+
+  .homepage .liquid-ribbon {
+    width: 290px;
+    height: 110px;
+  }
+
+  .homepage .hero-orb--one {
+    top: 14%;
+    right: 7%;
+    width: 65px;
+    height: 65px;
+    opacity: 0.65;
+  }
+
+  .homepage .hero-orb--two {
+    top: 68%;
+    right: 5%;
+    width: 42px;
+    height: 42px;
+    opacity: 0.65;
+  }
+
+  .homepage .hero-orb--three,
+  }
+
+  .homepage .hero-world__light::after {
+    width: 110px;
+    height: 110px;
+  }
+
+  /* Introduction */
+
+  .homepage .intro-editorial {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .homepage .intro-editorial__copy h2 {
+    font-size: 49px;
+  }
+
+  .homepage .intro-editorial__visual {
+    min-height: 360px;
+    padding: 0 0 13px 13px;
+  }
+
+  .homepage .intro-editorial__visual img {
+    height: 350px;
+    min-height: 0;
+  }
+
+  .homepage .intro-editorial__visual::before {
+    top: 13px;
+    width: calc(100% - 13px);
+    height: calc(100% - 13px);
+  }
+
+  .homepage .intro-editorial__image-note {
+    right: 0;
+    bottom: 18px;
+    max-width: 185px;
+    padding: 17px 19px;
+    font-size: 19px;
+  }
+
+  /* Collections */
+
+  .homepage .collections {
+    padding-top: 80px;
+    padding-bottom: 85px;
+  }
+
+  .homepage .section-heading {
+    margin-bottom: 35px;
+  }
+
+  .homepage .section-heading h2 {
+    font-size: 45px;
+  }
+
+  .homepage .collection-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .homepage .collection-photo {
+    height: 390px;
+  }
+
+  .homepage .collection-caption {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 10px;
+    padding-top: 15px;
+  }
+
+  .homepage .collection-caption .discover {
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  /* Skin concerns */
+
+  .homepage .concern-edit {
+    padding-top: 80px;
+    padding-bottom: 85px;
+  }
+
+  .homepage .concern-editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .homepage .concern-editorial-card,
+  .homepage .concern-editorial-card:nth-child(4),
+  .homepage .concern-editorial-card:nth-child(5),
+  .homepage .concern-editorial-card:last-child {
+    grid-column: 1;
+    min-height: 360px;
+  }
+
+  .homepage .concern-editorial-overlay {
+    padding: 27px;
+  }
+
+  .homepage .concern-editorial-overlay h3 {
+    font-size: 35px;
+  }
+
+  /* Brand directory */
+
+  .homepage .brand-edit {
+    padding: 85px 22px 80px;
+  }
+
+  .homepage .brand-edit-heading {
+    margin-bottom: 38px;
+  }
+
+  .homepage .brand-edit-intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .homepage .brand-edit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .homepage .brand-edit-item {
+    min-height: 175px;
+    padding: 19px 15px;
+  }
+
+  .homepage .brand-edit-name {
+    font-size: 25px;
+  }
+
+  .homepage .brand-edit-description {
+    font-size: 9px;
+  }
+
+  .homepage .brand-edit-arrow {
+    right: 14px;
+    bottom: 17px;
+  }
+
+  .homepage .brand-edit-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  /* Gift feature */
+
+  .homepage .gift-section {
+    grid-template-columns: 1fr;
+  }
+
+  .homepage .gift-image {
+    min-height: 370px;
+  }
+
+  .homepage .gift-content {
+    padding: 65px 25px 75px;
+  }
+
+  .homepage .gift-content h2 {
+    font-size: 51px;
+  }
+
+  /* Gift finder */
+
+  .homepage .gift-finder > h2 {
+    font-size: 45px;
+  }
+
+  .homepage .finder-box {
+    padding: 30px 22px;
+  }
+
+  /* Newsletter */
+
+  .homepage .newsletter {
+    padding-right: 22px;
+    padding-left: 22px;
+  }
+}
