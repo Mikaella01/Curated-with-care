@@ -429,9 +429,8 @@
   .homepage .concern-editorial-overlay h3 {
     font-size: 27px;
   }
-}
 
-.homepage .section-padding {
+   .homepage .section-padding {
   padding-left: 16px;
   padding-right: 16px;
 }
@@ -447,3 +446,6 @@
 .homepage .gift-content {
   padding: 32px 22px;
 }
+
+}
+
