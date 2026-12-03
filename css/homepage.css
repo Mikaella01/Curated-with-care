@@ -1924,7 +1924,7 @@ footer#about .footer-links a {
     padding-left: 22px;
   }
 
-  .homepage .newsletter form {
+  .homepage #newsletterForm {
     width: 100%;
   }
 
