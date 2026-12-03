@@ -2978,12 +2978,8 @@ footer#about .footer-links a {
   gap: clamp(45px, 8vw, 125px);
   padding-top: clamp(95px, 12vw, 155px);
   padding-bottom: clamp(95px, 12vw, 155px);
-  background:
-    radial-gradient(
-      ellipse at 85% 20%,
-      rgba(197, 181, 162, 0.18),
-      transparent 42%
-    ),
+  background: #FFFFFF;
+,
     linear-gradient(
       120deg,
       #F8F5F0 0%,
@@ -3118,7 +3114,7 @@ footer#about .footer-links a {
       rgba(197, 181, 162, 0.18),
       transparent 42%
     ),
-    #F4EFE8;
+    #FFFFFF;
 }
 
 .homepage .collections .section-heading {
@@ -3288,7 +3284,7 @@ footer#about .footer-links a {
       rgba(197, 181, 162, 0.16),
       transparent 42%
     ),
-    #F1EBE3;
+    #F7F9FA;
 }
 
 .homepage .concern-edit-heading {
