@@ -1,1 +1,78 @@
+/* =========================================================
+   14. TABLET RESPONSIVE
+========================================================= */
 
+@media (max-width: 900px) {
+
+  .homepage .section-padding {
+    padding-right: 35px;
+    padding-left: 35px;
+  }
+
+  /* Introduction */
+
+  .homepage .intro-editorial {
+    gap: 40px;
+  }
+
+  .homepage .intro-editorial__visual,
+  .homepage .intro-editorial__visual img {
+    min-height: 400px;
+    height: 400px;
+  }
+
+  /* Collections */
+
+  .homepage .collection-grid {
+    gap: 18px;
+  }
+
+  .homepage .collection-caption {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .homepage .collection-caption .discover {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  /* Skin concerns */
+
+  .homepage .concern-editorial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .homepage .concern-editorial-card,
+  .homepage .concern-editorial-card:nth-child(4),
+  .homepage .concern-editorial-card:nth-child(5) {
+    grid-column: span 1;
+    min-height: 350px;
+  }
+
+  .homepage .concern-editorial-card:last-child {
+    grid-column: 1 / -1;
+    min-height: 320px;
+  }
+
+  /* Brand directory */
+
+  .homepage .brand-edit {
+    padding-right: 35px;
+    padding-left: 35px;
+  }
+
+  .homepage .brand-edit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .homepage .brand-edit-item {
+    min-height: 190px;
+  }
+
+  /* Gift feature */
+
+  .homepage .gift-content {
+    padding: 45px;
+  }
+}
