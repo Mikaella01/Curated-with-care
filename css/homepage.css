@@ -3183,7 +3183,7 @@ footer#about .footer-links a {
 .homepage .collection-photo::after {
   background: linear-gradient(
     180deg,
-    rgba (10, 31, 42, 0.02) 35%,
+    rgba(10, 31, 42, 0.02) 35%,
     rgba(10, 31, 42, 0.20) 100%
   );
 }
