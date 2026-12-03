@@ -1366,7 +1366,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   min-height: 570px;
-  background: var(--home-cream);
+  background: #FFFFFF;
 }
 
 .homepage .gift-image {
