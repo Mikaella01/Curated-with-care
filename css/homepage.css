@@ -201,12 +201,10 @@
   animation: heroMistDrift 16s ease-in-out infinite alternate;
 }
 
-.homepage .hero-world__liquid {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
+/*Clean hero - no floating decorative objects */
+.homepage .hero-world__liquid,
+.homepage .hero-world__objects {
+   display: none;
 }
 
 .homepage .liquid-ribbon {
