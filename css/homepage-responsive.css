@@ -431,3 +431,19 @@
   }
 }
 
+.homepage .section-padding {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.homepage .brand-edit-grid {
+  grid-template-columns: 1fr;
+}
+
+.homepage .brand-edit-item {
+  min-height: 145px;
+}
+
+.homepage .gift-content {
+  padding: 32px 22px;
+}
