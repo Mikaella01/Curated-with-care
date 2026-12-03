@@ -904,18 +904,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-
-  background:
-    radial-gradient(
-      ellipse at 90% 10%,
-      rgba(197, 181, 162, 0.13),
-      transparent 35%
-    ),
-    linear-gradient(
-      145deg,
-      #F8F5F0 0%,
-      #F0EAE2 100%
-    );
+  background: #F7F9FA;
 }
 
 .homepage .concern-edit::before {
