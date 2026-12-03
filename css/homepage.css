@@ -2886,7 +2886,7 @@ footer#about .footer-links a {
 .homepage .hero-world__eyebrow {
   display: block;
   margin-bottom: 30px;
-  color: #D9C6B4;
+  color: #E6E2DA;
   font-size: 10px;
   letter-spacing: .28em;
   line-height: 1.8;
@@ -2901,7 +2901,7 @@ footer#about .footer-links a {
 }
 
 .homepage .hero-world__content h1 em {
-  color: #D5BFAE;
+  color: #DCE7EB;
   font-weight: 400;
 }
 
@@ -2919,8 +2919,8 @@ footer#about .footer-links a {
   min-height: 58px;
   padding: 0 32px;
   border: 1px solid #D5BFAE;
-  background: #D5BFAE;
-  color: #35182D;
+  background: #FFFFFF;
+  color: #183746;
   letter-spacing: .19em;
   font-size: 9px;
   transition: all .5s ease;
