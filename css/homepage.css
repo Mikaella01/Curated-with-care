@@ -3958,3 +3958,158 @@ footer#about .footer-links a {
     font-size: 31px;
   }
 }
+
+
+/* =========================================================
+   32. SKIN CONCERNS — REFINED BEAUTY EDITORIAL
+========================================================= */
+
+.homepage .concern-edit {
+  padding-top: clamp(100px, 12vw, 155px);
+  padding-bottom: clamp(105px, 13vw, 165px);
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(197, 181, 162, 0.16),
+      transparent 42%
+    ),
+    #F1EBE3;
+}
+
+.homepage .concern-edit-heading {
+  max-width: 760px;
+  margin-bottom: clamp(55px, 7vw, 85px);
+}
+
+.homepage .concern-edit-heading .eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.25em;
+}
+
+.homepage .concern-edit-heading h2 {
+  font-size: clamp(46px, 6vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.homepage .concern-edit-heading h2 em {
+  color: #947B78;
+  font-weight: 400;
+}
+
+.homepage .concern-edit-heading p {
+  max-width: 440px;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.homepage .concern-editorial-grid {
+  max-width: 1450px;
+  margin: 0 auto;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 24px);
+}
+
+.homepage .concern-editorial-card {
+  min-height: clamp(330px, 34vw, 455px);
+  background-color: #79665D;
+  border-radius: 2px;
+}
+
+.homepage .concern-editorial-card:nth-child(4),
+.homepage .concern-editorial-card:nth-child(5) {
+  min-height: clamp(300px, 29vw, 390px);
+}
+
+.homepage .concern-editorial-image {
+  background-position: center;
+  filter: saturate(0.82);
+}
+
+.homepage .concern-editorial-overlay {
+  padding: clamp(22px, 3vw, 38px);
+  background: linear-gradient(
+    180deg,
+    rgba(41, 21, 34, 0.02) 10%,
+    rgba(41, 21, 34, 0.20) 48%,
+    rgba(41, 21, 34, 0.78) 100%
+  );
+}
+
+.homepage .concern-editorial-overlay::before {
+  inset: 12px;
+  border-color: rgba(232, 218, 202, 0.48);
+}
+
+.homepage .concern-editorial-overlay > span:first-child {
+  font-size: 8px;
+  letter-spacing: 0.22em;
+}
+
+.homepage .concern-editorial-overlay h3 {
+  max-width: 300px;
+  font-size: clamp(29px, 3.2vw, 43px);
+  line-height: 1.03;
+}
+
+.homepage .concern-editorial-overlay .concern-discover {
+  font-size: 8px;
+  letter-spacing: 0.18em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .homepage .concern-editorial-card:hover .concern-editorial-image {
+    transform: scale(1.055);
+    filter: saturate(1);
+  }
+}
+
+@media (max-width: 760px) {
+  .homepage .concern-edit {
+    padding-top: 85px;
+    padding-bottom: 95px;
+  }
+
+  .homepage .concern-edit-heading {
+    text-align: left;
+    margin-bottom: 38px;
+  }
+
+  .homepage .concern-edit-heading h2 {
+    font-size: clamp(43px, 11vw, 61px);
+  }
+
+  .homepage .concern-editorial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .homepage .concern-editorial-card,
+  .homepage .concern-editorial-card:nth-child(4),
+  .homepage .concern-editorial-card:nth-child(5) {
+    grid-column: span 1;
+    min-height: 310px;
+  }
+
+  .homepage .concern-editorial-card:nth-child(5) {
+    grid-column: 1 / -1;
+    min-height: 280px;
+  }
+
+  .homepage .concern-editorial-overlay {
+    padding: 20px;
+  }
+
+  .homepage .concern-editorial-overlay::before {
+    inset: 9px;
+  }
+
+  .homepage .concern-editorial-overlay h3 {
+    font-size: clamp(25px, 6vw, 34px);
+  }
+
+  .homepage .concern-editorial-overlay > span:first-child {
+    font-size: 7px;
+    letter-spacing: 0.13em;
+  }
+}
