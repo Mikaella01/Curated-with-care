@@ -1614,46 +1614,46 @@
 
 
 /* =========================================================
-   12. FOOTER
-   ========================================================= */
+   12. FOOTER — LIGHT OCEAN EDITION
+========================================================= */
 
 body > footer,
 footer#about {
   position: relative;
   overflow: hidden;
-  border-top: 1px solid rgba(230, 238, 241, 0.16);
-  background: #102A36;
-  color: var(--home-white);
+  border-top: 1px solid var(--home-border);
+  background: var(--home-cream);
+  color: var(--home-text);
 }
 
 footer .footer-brand,
 footer#about .brand,
 footer#about h2,
 footer#about h3 {
-  color: var(--home-white);
+  color: var(--home-plum);
   font-family: var(--home-serif);
 }
 
 footer p,
 footer#about p {
-  color: rgba(255, 255, 255, 0.68);
+  color: var(--home-muted);
   line-height: 1.8;
 }
 
 footer .footer-links a,
 footer#about a {
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--home-wine);
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
 footer .footer-links a:hover,
 footer#about a:hover {
-  color: var(--home-champagne-light);
+  color: var(--home-plum);
 }
 
 footer .copyright {
-  color: rgba(255, 255, 255, 0.48);
+  color: var(--home-muted);
 }
 
 footer#about .footer-links {
@@ -1667,7 +1667,6 @@ footer#about .footer-links a {
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
-
 
 /* =========================================================
    13. EDITORIAL SCROLL REVEALS
