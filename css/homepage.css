@@ -1150,7 +1150,7 @@
 .homepage .brand-edit::after {
   position: absolute;
   z-index: -1;
-  border: 1px solid rgba(197, 181, 162, 0.13);
+  border: 1px solid rgba(230, 238, 241, 0.16);
   border-radius: 50%;
   content: "";
   pointer-events: none;
