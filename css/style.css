@@ -177,9 +177,9 @@ textarea:focus-visible {
 }
 
 .brand-script {
-  font-family: 'Great Vibes', cursive;
-  font-size: 38px;
-  font-weight: 400;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 500;
   color: var(--brand-plum);
   line-height: 1.2;
 }
