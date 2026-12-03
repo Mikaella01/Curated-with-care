@@ -241,18 +241,20 @@ textarea:focus-visible {
 .primary-button {
   display: inline-block;
   padding: 15px 28px;
-  background: var(--brand-plum);
-  color: var(--ivory);
-  border: 1px solid var(--brand-plum);
+  background: #315565;
+  color: #FFFFFF;
+  border: 1px solid #315565;
   font-size: 9px;
+ font-weight: 500;
   letter-spacing: 1.6px;
   text-align: center;
   transition: all var(--transition-smooth);
 }
 
 .primary-button:hover {
-  background: transparent;
-  color: var(--brand-plum);
+  background: #FFFFFF;
+  color: #315565;
+   border-color: #315565;
 }
 
 .text-link {
