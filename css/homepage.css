@@ -2746,27 +2746,6 @@ footer#about .footer-links a {
   }
 }
 
-/* Smaller phones */
-
-@media (max-width: 380px) {
-  .homepage .section-padding {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
-  .homepage .brand-edit-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .homepage .brand-edit-item {
-    min-height: 145px;
-  }
-
-  .homepage .gift-content {
-    padding: 32px 22px;
-  }
-}
-
 /* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
