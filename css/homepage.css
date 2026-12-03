@@ -11,24 +11,24 @@
 ========================================================= */
 
 :root {
-  --home-plum: #48243D;
-  --home-deep-plum: #291522;
-  --home-velvet: #351B2D;
-  --home-wine: #59374D;
+  --home-plum: #183746;
+  --home-deep-plum: #102A36;
+  --home-velvet: #16323F;
+  --home-wine: #315565;
 
-  --home-champagne: #B9A38E;
-  --home-champagne-light: #D8C8B8;
+  --home-champagne: #C7C2B8;
+  --home-champagne-light: #E6E2DA;
 
-  --home-ivory: #F7F4EE;
-  --home-cream: #EEE8DF;
+  --home-ivory: #FFFFFF;
+  --home-cream: #F7F9FA;
   --home-white: #FFFFFF;
 
-  --home-rose: #C9B3AE;
-  --home-mocha: #77665C;
+  --home-rose: #D8E0E3;
+  --home-mocha: #71808A;
 
-  --home-text: #382A32;
-  --home-muted: #81766F;
-  --home-border: rgba(72, 36, 61, 0.13);
+  --home-text: #263640;
+  --home-muted: #73818A;
+  --home-border: rgba(24, 55, 70, 0.12);
 
   --home-serif: "Cormorant Garamond", Georgia, serif;
   --home-sans: "Montserrat", Arial, sans-serif;
