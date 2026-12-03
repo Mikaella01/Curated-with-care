@@ -707,7 +707,7 @@
 }
 
 .homepage .collection-photo.photo-glow {
-  background-image: url("../images/collection-glow.jpg");
+  background-image: url("../images/Website/collection-glow.jpg");
   background-position: center;
 }
 
@@ -936,15 +936,15 @@
 }
 
 .homepage .concern-card--pores .concern-editorial-image {
-  background-image: url("../images/concern-pores.jpg");
+  background-image: url("../images/Website/concern-pores.jpg");
 }
 
 .homepage .concern-card--comfort .concern-editorial-image {
-  background-image: url("../images/concern-comfort.jpg");
+  background-image: url("../images/Website/concern-comfort.jpg");
 }
 
 .homepage .concern-card--tone .concern-editorial-image {
-  background-image: url("../images/concern-tone.jpg");
+  background-image: url("../images/Website/concern-tone.jpg");
 }
 
 .homepage .concern-editorial-card::before {
