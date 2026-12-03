@@ -2795,22 +2795,6 @@ footer#about .footer-links a {
    CURATED WITH CARE BY M.
 ========================================================= */
 
-.homepage .hero-world {
-  min-height: min(850px, max(650px, 86svh));
-}
-
-/* COLLECTION PHOTOGRAPHY */
-
-.homepage .collection-photo.photo-skincare {
-  background-image:
-    url("https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1200&q=88");
-}
-
-.homepage .collection-photo.photo-glow {
-  background-image:
-    url("https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=1200&q=88");
-}
-
 .homepage .collection-photo.photo-gifts {
   background-image:
     url("https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1200&q=88");
@@ -2879,7 +2863,7 @@ footer#about .footer-links a {
   isolation: isolate;
 }
 
-/* Beautiful floral photograph */
+/* Hero background positioning */
 
 .homepage .hero-world__background {
   background-position: 70% center;
