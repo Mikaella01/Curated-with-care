@@ -1542,7 +1542,7 @@
 
 .homepage .newsletter {
   padding: clamp(70px, 8vw, 110px) 25px;
-  background: var(--home-cream);
+  background: #FFFFFF;
   text-align: center;
 }
 
