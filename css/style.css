@@ -8,22 +8,22 @@
 /* 01. BRAND COLOURS */
 
 :root {
-  --ivory: #F7F4EE;
-  --cream: #EEE8DF;
-  --champagne: #B9A38E;
-  --dusty-rose: #C9B3AE;
-  --soft-rose: #E8DEDA;
-  --taupe: #8C786A;
-  --deep-rose: #8C786A;
-  --dark: #382A32;
-  --muted: #81766F;
+  --ivory: #FFFFFF;
+  --cream: #F7F9FA;
+  --champagne: #B9C9D0;
+  --dusty-rose: #DCE6EA;
+  --soft-rose: #EDF2F4;
+  --taupe: #718A96;
+  --deep-rose: #718A96;
+  --dark: #263640;
+  --muted: #73818A;
   --white: #FFFFFF;
-  --border: rgba(91, 67, 76, 0.14);
-  --sage: #A4A995;
-  --espresso: #291522;
+  --border: rgba(24, 55, 70, 0.12);
+  --sage: #B8C8C9;
+  --espresso: #183746;
 
-  --brand-plum: #48243D;
-  --brand-deep-plum: #291522;
+  --brand-plum: #183746;
+  --brand-deep-plum: #102A36;
   --brand-champagne: var(--champagne);
   --brand-ivory: var(--ivory);
   --brand-cream: var(--cream);
