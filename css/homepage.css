@@ -2795,22 +2795,6 @@ footer#about .footer-links a {
    CURATED WITH CARE BY M.
 ========================================================= */
 
-/* HERO — PLUM FLORAL CAMPAIGN */
-
-.homepage .hero-world__background {
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(35, 15, 29, .88),
-      rgba(53, 24, 45, .48) 55%,
-      rgba(53, 24, 45, .12)
-    ),
-    url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2400&q=90");
-
-  background-position: center;
-  background-size: cover;
-}
-
 .homepage .hero-world {
   min-height: min(850px, max(650px, 86svh));
 }
