@@ -1,0 +1,297 @@
+
+/* =========================================================
+   CURATED WITH CARE BY M.
+   HOMEPAGE HERO — WARM IVORY EDITORIAL
+   ========================================================= */
+
+/* 01. HERO FOUNDATION */
+
+.homepage .hero-world {
+  position: relative;
+  isolation: isolate;
+  min-height: min(850px, max(680px, 88svh));
+  padding: clamp(110px, 14vw, 170px) clamp(25px, 9vw, 140px);
+  background: #F8F5F0;
+  color: #594C44;
+}
+
+/* 02. CINEMATIC BACKGROUND */
+
+.homepage .hero-world__background {
+  inset: -2%;
+  background-color: #F0EAE2;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(248, 245, 240, 0.94) 0%,
+      rgba(248, 245, 240, 0.82) 38%,
+      rgba(248, 245, 240, 0.38) 70%,
+      rgba(248, 245, 240, 0.10) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(226, 216, 205, 0.20),
+      transparent 65%
+    ),
+    url("../images/hero-world.jpg");
+
+  background-size: cover;
+  background-position: 70% center;
+  background-repeat: no-repeat;
+  animation: cwcHeroBackground 32s ease-in-out infinite alternate;
+}
+
+/* 03. SOFT ATMOSPHERE */
+
+.homepage .hero-world__light {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.65),
+    rgba(226, 213, 203, 0.16) 42%,
+    transparent 72%
+  );
+  opacity: 0.65;
+}
+
+.homepage .hero-world__mist {
+  background: radial-gradient(
+    ellipse at 75% 65%,
+    rgba(214, 196, 190, 0.20),
+    transparent 60%
+  );
+  opacity: 0.6;
+}
+
+/* 04. REMOVE DARK OVERLAY */
+
+.homepage .hero-world::after {
+  background: linear-gradient(
+    90deg,
+    rgba(248, 245, 240, 0.12),
+    transparent 75%
+  );
+}
+
+/* 05. TRANSLUCENT EDITORIAL PANEL */
+
+.homepage .hero-world__content {
+  width: min(650px, 72%);
+  padding: clamp(30px, 4vw, 52px);
+
+  background: rgba(255, 253, 250, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+
+  box-shadow:
+    0 25px 65px rgba(104, 85, 72, 0.09);
+
+  animation:
+    cwcHeroContentReveal
+    1.2s cubic-bezier(0.2, 0.7, 0.2, 1)
+    0.15s both;
+}
+
+/* 06. EYEBROW */
+
+.homepage .hero-world__eyebrow {
+  color: #927D72;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  margin-bottom: 27px;
+}
+
+/* 07. MAIN HEADLINE */
+
+.homepage .hero-world__content h1 {
+  color: #55483F;
+  font-family: var(--home-serif);
+  font-size: clamp(65px, 8vw, 108px);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+
+.homepage .hero-world__content h1 em {
+  color: #9B8179;
+  font-weight: 400;
+}
+
+/* 08. DESCRIPTION */
+
+.homepage .hero-world__content p {
+  max-width: 430px;
+  color: #786B62;
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* 09. SHOP BUTTON */
+
+.homepage .hero-world__button {
+  background: #77665C;
+  border-color: #77665C;
+  color: #FFFFFF;
+
+  box-shadow:
+    0 12px 30px rgba(94, 75, 63, 0.14);
+}
+
+.homepage .hero-world__button span {
+  color: inherit;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .homepage .hero-world__button:hover {
+    background: transparent;
+    border-color: #77665C;
+    color: #77665C;
+  }
+
+}
+
+/* 10. SCROLL INDICATOR */
+
+.homepage .hero-world__scroll {
+  color: #786B62;
+}
+
+.homepage .hero-world__scroll > span {
+  background: linear-gradient(
+    90deg,
+    rgba(120, 107, 98, 0.18),
+    rgba(120, 107, 98, 0.85)
+  );
+}
+
+/* 11. TABLET AND MOBILE */
+
+@media (max-width: 900px) {
+
+  .homepage .hero-world {
+    padding-right: 35px;
+    padding-left: 35px;
+  }
+
+  .homepage .hero-world__content {
+    width: min(650px, 85%);
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .homepage .hero-world {
+    min-height: 690px;
+    min-height: 88svh;
+    padding: 85px 20px 100px;
+  }
+
+  .homepage .hero-world__background {
+    inset: 0;
+
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(248, 245, 240, 0.90),
+        rgba(248, 245, 240, 0.48)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(226, 216, 205, 0.18),
+        transparent 70%
+      ),
+      url("../images/hero-world.jpg");
+
+    background-position: center;
+    background-size: cover;
+  }
+
+  .homepage .hero-world__content {
+    width: 100%;
+    max-width: 520px;
+    padding: 28px 22px;
+
+    background: rgba(255, 253, 250, 0.76);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .homepage .hero-world__eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    margin-bottom: 20px;
+  }
+
+  .homepage .hero-world__content h1 {
+    font-size: clamp(49px, 11vw, 72px);
+    line-height: 0.98;
+  }
+
+  .homepage .hero-world__content p {
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  .homepage .hero-world__button {
+    min-height: 50px;
+    padding: 0 19px;
+    font-size: 9px;
+  }
+
+  .homepage .hero-world__scroll {
+    left: 20px;
+    bottom: 25px;
+  }
+
+  .homepage .hero-world__light {
+    right: -35%;
+    width: 100%;
+  }
+
+}
+
+/* 12. SMALL PHONES */
+
+@media (max-width: 380px) {
+
+  .homepage .hero-world {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .homepage .hero-world__content {
+    padding: 23px 17px;
+  }
+
+  .homepage .hero-world__content h1 {
+    font-size: 47px;
+  }
+
+  .homepage .hero-world__button {
+    padding: 0 15px;
+    font-size: 8px;
+  }
+
+  .homepage .hero-world__scroll {
+    left: 18px;
+  }
+
+}
+
+/* 13. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .homepage .hero-world__background,
+  .homepage .hero-world__content,
+  .homepage .hero-world__light,
+  .homepage .hero-world__mist,
+  .homepage .hero-world__scroll > span {
+    animation: none !important;
+  }
+
+}
