@@ -446,3 +446,94 @@
     padding: 38px 22px;
   }
 }
+
+
+/* =========================================================
+   CWC — WARM IVORY HERO MOBILE ADJUSTMENTS
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  .homepage .hero-world {
+    min-height: 690px;
+    min-height: 88svh;
+    padding: 85px 20px 100px;
+    background: #F8F5F0;
+  }
+
+  .homepage .hero-world__background {
+    inset: 0;
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(248, 245, 240, 0.90),
+        rgba(248, 245, 240, 0.48)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(226, 216, 205, 0.18),
+        transparent 70%
+      ),
+      url("../images/hero-world.jpg");
+    background-position: center;
+    background-size: cover;
+  }
+
+  .homepage .hero-world::after {
+    background: linear-gradient(
+      90deg,
+      rgba(248, 245, 240, 0.12),
+      transparent
+    );
+  }
+
+  .homepage .hero-world__content {
+    width: 100%;
+    max-width: 520px;
+    padding: 28px 22px;
+    background: rgba(255, 253, 250, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .homepage .hero-world__content h1 {
+    font-size: clamp(49px, 11vw, 72px);
+    line-height: 0.98;
+  }
+
+  .homepage .hero-world__content p {
+    color: #786B62;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .homepage .hero-world__eyebrow {
+    color: #89766B;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+
+  .homepage .hero-world__scroll {
+    left: 20px;
+    bottom: 25px;
+    color: #786B62;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .homepage .hero-world__content {
+    padding: 23px 17px;
+  }
+
+  .homepage .hero-world__content h1 {
+    font-size: 47px;
+  }
+
+  .homepage .hero-world__button {
+    padding: 0 18px;
+    font-size: 8px;
+  }
+
+}
