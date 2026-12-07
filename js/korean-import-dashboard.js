@@ -252,6 +252,89 @@
     container.appendChild(wrapper);
   }
 
+
+  function renderCatalogueCards(container, rows) {
+    container.replaceChildren();
+
+    if (!rows || rows.length === 0) {
+      container.appendChild(
+        createElement("p", "ki-empty", "No products are currently available.")
+      );
+      return;
+    }
+
+    const findField = (row, names) => {
+      const key = Object.keys(row).find((field) =>
+        names.includes(field.toLowerCase())
+      );
+      return key ? row[key] : null;
+    };
+
+    rows.forEach((product) => {
+      const card = createElement("article", "ki-product-card");
+
+      const name = escapeValue(
+        findField(product, ["product_name", "name"])
+      );
+
+      const brand = escapeValue(
+        findField(product, ["brand_name", "brand"])
+      );
+
+      const category = escapeValue(
+        findField(product, ["product_category", "category"])
+      );
+
+      const code = escapeValue(
+        findField(product, ["catalogue_code", "product_code"])
+      );
+
+      const status = escapeValue(
+        findField(product, ["import_status", "compliance_status"])
+      );
+
+      const title = createElement("h4", "", name);
+      const subtitle = createElement(
+        "p",
+        "ki-product-subtitle",
+        `${brand} · ${category} · ${code}`
+      );
+
+      const statusLine = createElement(
+        "p",
+        "ki-product-status",
+        `Import status: ${status}`
+      );
+
+      const details = document.createElement("details");
+      const summary = createElement("summary", "", "View full product information");
+      const table = document.createElement("table");
+      const tbody = document.createElement("tbody");
+
+      Object.entries(product).forEach(([key, value]) => {
+        const tr = document.createElement("tr");
+        const heading = createElement("th", "", key.replaceAll("_", " "));
+        const cell = document.createElement("td");
+        cell.textContent = escapeValue(value);
+
+        tr.append(heading, cell);
+        tbody.appendChild(tr);
+      });
+
+      table.appendChild(tbody);
+      details.append(summary, table);
+
+      card.append(title, subtitle, statusLine, details);
+      card.dataset.search = Object.values(product)
+        .map(escapeValue)
+        .join(" ")
+        .toLowerCase();
+
+      container.appendChild(card);
+    });
+  }
+
+   
   function renderSummary(container, rows) {
     container.replaceChildren();
 
