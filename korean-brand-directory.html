@@ -136,6 +136,59 @@
       text-transform: capitalize;
     }
 
+    .product-editor {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 18px;
+  background: #F7F9FA;
+  border: 1px solid #D8E0E3;
+  border-radius: 10px;
+}
+
+.product-editor h4 {
+  margin: 0 0 8px;
+  color: #183746;
+  font-family: Georgia, serif;
+}
+
+.product-editor label {
+  display: grid;
+  gap: 6px;
+  color: #315565;
+  font-size: 12px;
+}
+
+.product-editor input:not([type="checkbox"]),
+.product-editor textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px;
+  border: 1px solid #D8E0E3;
+  border-radius: 5px;
+  background: #fff;
+  font: inherit;
+}
+
+.product-editor textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+.product-editor button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 5px;
+  background: #183746;
+  color: white;
+  cursor: pointer;
+}
+
+.product-editor-message {
+  color: #315565;
+  font-size: 12px;
+}
+    
     .page-message {
       color: #71808A;
       font-size: 13px;
