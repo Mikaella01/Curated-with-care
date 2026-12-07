@@ -661,14 +661,14 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 65px;
-    height: 65px;
-    margin-bottom: 15px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
     border-radius: 50%;
     background: #edf2f3;
     color: #315565;
     font-family: Georgia, serif;
-    font-size: 27px;
+    font-size: 21px;
 }
 
 .ki-brand-directory-card h4 {
