@@ -715,12 +715,12 @@ function renderCatalogueCards(container, rows) {
 
 
   cataloguePanel.querySelectorAll(".ki-category-group").forEach((section) => {
-    section.hidden = !section.querySelector(".ki-product-card:not([hidden])");
-  });
+  section.hidden = !section.querySelector(".ki-product-card:not([hidden])");
+});
 
-  cataloguePanel.querySelectorAll(".ki-brand-group").forEach((section) => {
-    section.hidden = !section.querySelector(".ki-product-card:not([hidden])");
-  });
+cataloguePanel.querySelectorAll(".ki-brand-group").forEach((section) => {
+  section.hidden = !section.querySelector(".ki-product-card:not([hidden])");
+});
 });
 
     loadDashboard(root);
