@@ -466,7 +466,11 @@ function renderCatalogueCards(container, rows) {
 
   const directory = createElement("div", "ki-brand-directory");
 
-  brands.forEach((count, brand) => {
+  [...brands.entries()]
+  .sort((a, b) => a[0].localeCompare(b[0], undefined, {
+    sensitivity: "base"
+  }))
+  .forEach(([brand, count]) => {
     const card = createElement("a", "ki-brand-directory-card");
      
      card.dataset.initial = brand.trim().charAt(0).toUpperCase();
