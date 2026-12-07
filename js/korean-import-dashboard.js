@@ -468,6 +468,8 @@ function renderCatalogueCards(container, rows) {
 
   brands.forEach((count, brand) => {
     const card = createElement("a", "ki-brand-directory-card");
+     
+     card.dataset.initial = brand.trim().charAt(0).toUpperCase();
 
     card.href = "korean-brand-directory.html?brand=" +
       encodeURIComponent(brand);
