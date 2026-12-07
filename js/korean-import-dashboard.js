@@ -349,86 +349,182 @@
   }
 
 
-  function renderCatalogueCards(container, rows) {
-    container.replaceChildren();
+  
+function renderCatalogueCards(container, rows) {
+  container.replaceChildren();
 
-    if (!rows || rows.length === 0) {
-      container.appendChild(
-        createElement("p", "ki-empty", "No products are currently available.")
-      );
-      return;
-    }
+  if (!rows || rows.length === 0) {
+    container.appendChild(
+      createElement("p", "ki-empty", "No products are currently available.")
+    );
+    return;
+  }
 
-    const findField = (row, names) => {
-      const key = Object.keys(row).find((field) =>
-        names.includes(field.toLowerCase())
-      );
-      return key ? row[key] : null;
-    };
+  const findField = (row, names) => {
+    const key = Object.keys(row).find((field) =>
+      names.includes(field.toLowerCase())
+    );
+    return key ? row[key] : null;
+  };
 
-    rows.forEach((product) => {
-      const card = createElement("article", "ki-product-card");
+  const groups = new Map();
 
-      const name = escapeValue(
-        findField(product, ["product_name", "name"])
-      );
+  rows.forEach((product) => {
+    const brand = escapeValue(
+      findField(product, ["brand_name", "brand"])
+    );
+    const category = escapeValue(
+      findField(product, ["product_category", "category"])
+    );
 
-      const brand = escapeValue(
-        findField(product, ["brand_name", "brand"])
-      );
+    if (!groups.has(brand)) groups.set(brand, new Map());
 
-      const category = escapeValue(
-        findField(product, ["product_category", "category"])
-      );
+    const categories = groups.get(brand);
 
-      const code = escapeValue(
-        findField(product, ["catalogue_code", "product_code"])
-      );
+    if (!categories.has(category)) categories.set(category, []);
 
-      const status = escapeValue(
-        findField(product, ["import_status", "compliance_status"])
-      );
+    categories.get(category).push(product);
+  });
 
-      const title = createElement("h4", "", name);
-      const subtitle = createElement(
-        "p",
-        "ki-product-subtitle",
-        `${brand} · ${category} · ${code}`
-      );
+  groups.forEach((categories, brand) => {
+    const brandSection = createElement("section", "ki-brand-group");
 
-      const statusLine = createElement(
-        "p",
-        "ki-product-status",
-        `Import status: ${status}`
+    brandSection.appendChild(
+      createElement("h3", "ki-brand-heading", brand)
+    );
+
+    categories.forEach((products, category) => {
+      const categorySection = createElement("section", "ki-category-group");
+
+      categorySection.appendChild(
+        createElement("h4", "ki-category-heading", category)
       );
 
-      const details = document.createElement("details");
-      const summary = createElement("summary", "", "View full product information");
-      const table = document.createElement("table");
-      const tbody = document.createElement("tbody");
+      products.forEach((product) => {
+        const card = createElement("article", "ki-product-card");
 
-      Object.entries(product).forEach(([key, value]) => {
-        const tr = document.createElement("tr");
-        const heading = createElement("th", "", key.replaceAll("_", " "));
-        const cell = document.createElement("td");
-        cell.textContent = escapeValue(value);
+        const name = escapeValue(
+          findField(product, ["product_name", "name"])
+        );
 
-        tr.append(heading, cell);
-        tbody.appendChild(tr);
+        const code = escapeValue(
+          findField(product, ["catalogue_code", "product_code"])
+        );
+
+        const status = escapeValue(
+          findField(product, ["import_status", "compliance_status"])
+        );
+
+        const imageUrl = findField(product, [
+          "product_image_url",
+          "image_url"
+        ]);
+
+        const header = createElement("div", "ki-product-card-header");
+
+        let productImage = null;
+
+        try {
+          const parsedUrl = new URL(imageUrl);
+
+          if (parsedUrl.protocol === "https:") {
+            productImage = document.createElement("img");
+            productImage.className = "ki-product-image";
+            productImage.src = parsedUrl.href;
+            productImage.alt = name;
+            productImage.loading = "lazy";
+
+            productImage.addEventListener("error", () => {
+              productImage.replaceWith(
+                createElement(
+                  "div",
+                  "ki-product-image-placeholder",
+                  "Image pending"
+                )
+              );
+            });
+          }
+        } catch (error) {
+          // Show placeholder if no valid image exists.
+        }
+
+        if (!productImage) {
+          productImage = createElement(
+            "div",
+            "ki-product-image-placeholder",
+            "Product image pending"
+          );
+        }
+
+        const information = createElement(
+          "div",
+          "ki-product-information"
+        );
+
+        const title = createElement("h5", "", name);
+
+        const subtitle = createElement(
+          "p",
+          "ki-product-subtitle",
+          `${brand} · ${category} · ${code}`
+        );
+
+        const statusLine = createElement(
+          "p",
+          "ki-product-status",
+          `Import status: ${status}`
+        );
+
+        information.append(title, subtitle, statusLine);
+        header.append(productImage, information);
+
+        const details = document.createElement("details");
+
+        const summary = createElement(
+          "summary",
+          "",
+          "View full product information"
+        );
+
+        const table = document.createElement("table");
+        const tbody = document.createElement("tbody");
+
+        Object.entries(product).forEach(([key, value]) => {
+          const tr = document.createElement("tr");
+
+          const heading = createElement(
+            "th",
+            "",
+            key.replaceAll("_", " ")
+          );
+
+          const cell = createElement("td");
+          cell.textContent = escapeValue(value);
+
+          tr.append(heading, cell);
+          tbody.appendChild(tr);
+        });
+
+        table.appendChild(tbody);
+        details.append(summary, table);
+
+        card.append(header, details);
+
+        card.dataset.search = Object.values(product)
+          .map(escapeValue)
+          .join(" ")
+          .toLowerCase();
+
+        categorySection.appendChild(card);
       });
 
-      table.appendChild(tbody);
-      details.append(summary, table);
-
-      card.append(title, subtitle, statusLine, details);
-      card.dataset.search = Object.values(product)
-        .map(escapeValue)
-        .join(" ")
-        .toLowerCase();
-
-      container.appendChild(card);
+      brandSection.appendChild(categorySection);
     });
-  }
+
+    container.appendChild(brandSection);
+  });
+}
+
 
    
   function renderSummary(container, rows) {
