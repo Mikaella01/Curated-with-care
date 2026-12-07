@@ -134,12 +134,24 @@
         -webkit-overflow-scrolling: touch;
       }
 
-      #korean-import-management table {
-        width: 100%;
-        min-width: 650px;
-        border-collapse: collapse;
-        font-size: 10px;
-      }
+     #korean-import-management table {
+  width: 100%;
+  min-width: 2800px;
+  border-collapse: collapse;
+  table-layout: auto;
+  font-size: 11px;
+}
+
+#korean-import-management th {
+  min-width: 115px;
+  white-space: normal;
+}
+
+#korean-import-management td {
+  min-width: 115px;
+  white-space: normal;
+  line-height: 1.7;
+}
 
       #korean-import-management th,
       #korean-import-management td {
