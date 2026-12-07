@@ -129,6 +129,91 @@
       }
 
 
+#korean-import-management .ki-brand-group {
+  margin-bottom: 32px;
+}
+
+#korean-import-management .ki-brand-heading {
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--admin-border, #ddd);
+  color: var(--admin-plum, #48243D);
+  font-family: var(--admin-heading-font, Georgia, serif);
+  font-size: 29px;
+  font-weight: 500;
+}
+
+#korean-import-management .ki-category-group {
+  margin: 0 0 24px 12px;
+}
+
+#korean-import-management .ki-category-heading {
+  margin: 0 0 14px;
+  color: var(--admin-muted, #81766F);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+#korean-import-management .ki-product-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+
+#korean-import-management .ki-product-image,
+#korean-import-management .ki-product-image-placeholder {
+  width: 112px;
+  height: 132px;
+  flex: 0 0 112px;
+}
+
+#korean-import-management .ki-product-image {
+  object-fit: contain;
+  padding: 7px;
+  background: #fff;
+  border: 1px solid var(--admin-soft-border, #eee);
+}
+
+#korean-import-management .ki-product-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  box-sizing: border-box;
+  background: var(--admin-ivory, #F7F4EE);
+  color: var(--admin-muted, #81766F);
+  font-size: 9px;
+  text-align: center;
+}
+
+#korean-import-management .ki-product-information {
+  min-width: 0;
+}
+
+#korean-import-management .ki-product-information h5 {
+  margin: 0;
+  color: var(--admin-plum, #48243D);
+  font-family: var(--admin-heading-font, Georgia, serif);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+@media (max-width: 480px) {
+  #korean-import-management .ki-product-card-header {
+    gap: 12px;
+  }
+
+  #korean-import-management .ki-product-image,
+  #korean-import-management .ki-product-image-placeholder {
+    width: 88px;
+    height: 108px;
+    flex-basis: 88px;
+  }
+}
 
 #korean-import-management .ki-product-image {
   width: 120px;
