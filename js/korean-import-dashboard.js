@@ -129,6 +129,49 @@
       }
 
 
+
+#korean-import-management .ki-product-image {
+  width: 120px;
+  height: 145px;
+  flex-shrink: 0;
+  object-fit: contain;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid var(--admin-soft-border, #eee);
+}
+
+#korean-import-management .ki-product-image-placeholder {
+  width: 120px;
+  height: 145px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--admin-ivory, #F7F4EE);
+  color: var(--admin-muted, #81766F);
+  font-size: 9px;
+  text-align: center;
+}
+
+.ki-product-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 480px) {
+  .ki-product-card-header {
+    gap: 12px;
+  }
+
+  #korean-import-management .ki-product-image,
+  #korean-import-management .ki-product-image-placeholder {
+    width: 90px;
+    height: 115px;
+  }
+}
+
 #korean-import-management .ki-product-card {
   padding: 22px;
   margin-bottom: 14px;
