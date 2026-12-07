@@ -565,11 +565,11 @@
 
     catalogueSearch.addEventListener("input", () => {
       const query = catalogueSearch.value.trim().toLowerCase();
-      const rows = cataloguePanel.querySelectorAll("tbody tr");
+     const cards = cataloguePanel.querySelectorAll(".ki-product-card");
 
-      rows.forEach((row) => {
-        row.hidden = !row.textContent.toLowerCase().includes(query);
-      });
+cards.forEach((card) => {
+  card.hidden = !card.dataset.search.includes(query);
+});
     });
 
     loadDashboard(root);
