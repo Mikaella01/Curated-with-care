@@ -628,3 +628,65 @@ main {
   }
 
 }
+
+/* Korean Import Brand Directory */
+
+.ki-brand-directory {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.ki-brand-directory-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 175px;
+    padding: 22px 15px;
+    background: #ffffff;
+    border: 1px solid #e6e9eb;
+    border-radius: 16px;
+    text-align: center;
+    text-decoration: none !important;
+    color: #183746 !important;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.ki-brand-directory-card::before {
+    content: attr(data-initial);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 15px;
+    border-radius: 50%;
+    background: #edf2f3;
+    color: #315565;
+    font-family: Georgia, serif;
+    font-size: 27px;
+}
+
+.ki-brand-directory-card h4 {
+    margin: 0 0 9px;
+    color: #183746;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.ki-brand-directory-card p {
+    margin: 0;
+    color: #71808a;
+    font-size: 12px;
+}
+
+.ki-brand-directory-card:hover {
+    transform: translateY(-4px);
+    border-color: #b9c9cf;
+    box-shadow: 0 10px 28px rgba(24, 55, 70, 0.09);
+}
