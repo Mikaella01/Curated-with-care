@@ -692,13 +692,27 @@ function renderCatalogueCards(container, rows) {
       cataloguePanel.querySelector(".ki-content")
     );
 
+    
     catalogueSearch.addEventListener("input", () => {
-  const query = catalogueSearch.value.trim().toLowerCase();
-  const cards = cataloguePanel.querySelectorAll(".ki-product-card");
+      const query = catalogueSearch.value.trim().toLowerCase();
 
-  cards.forEach((card) => {
-    card.hidden = !card.dataset.search.includes(query);
-  });
+      const cards = cataloguePanel.querySelectorAll(
+        ".ki-brand-directory-card"
+      );
+
+      cards.forEach((card) => {
+        card.hidden = !card.dataset.search.includes(query);
+      });
+
+      cataloguePanel.querySelectorAll(".ki-brand-sector").forEach((section) => {
+        const visibleCards = section.querySelectorAll(
+          ".ki-brand-directory-card:not([hidden])"
+        );
+
+        section.hidden = visibleCards.length === 0;
+      });
+    });
+
 
   cataloguePanel.querySelectorAll(".ki-category-group").forEach((section) => {
     section.hidden = !section.querySelector(".ki-product-card:not([hidden])");
