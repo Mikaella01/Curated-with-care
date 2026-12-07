@@ -401,10 +401,12 @@
         const rows = await loadView(view);
 
         if (view.name === "korean_import_dashboard_summary") {
-          renderSummary(content, rows);
-        } else {
-          renderTable(content, rows);
-        }
+  renderSummary(content, rows);
+} else if (view.name === "korean_import_catalogue_dashboard") {
+  renderCatalogueCards(content, rows);
+} else {
+  renderTable(content, rows);
+}
 
         panel.dataset.loaded = "true";
       } catch (error) {
