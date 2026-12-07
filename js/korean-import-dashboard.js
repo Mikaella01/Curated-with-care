@@ -447,55 +447,75 @@ function renderCatalogueCards(container, rows) {
   }
 
   const findField = (row, names) => {
-    const key = Object.keys(row).find((field) =>
+    const key = Object.keys(row).find(field =>
       names.includes(field.toLowerCase())
     );
     return key ? row[key] : null;
   };
 
-  const brands = new Map();
+  const sectors = [
+    "Skincare",
+    "Makeup",
+    "Haircare",
+    "Beauty Devices"
+  ];
 
-  rows.forEach((product) => {
+  const groups = new Map();
+
+  rows.forEach(product => {
+    const category = String(
+      findField(product, ["product_category", "category"]) || "Other"
+    ).trim();
+
     const brand = String(
       findField(product, ["brand_name", "brand"]) || "Unassigned Brand"
-    );
+    ).trim();
 
-    if (!brands.has(brand)) brands.set(brand, 0);
-    brands.set(brand, brands.get(brand) + 1);
+    if (!groups.has(category)) {
+      groups.set(category, new Map());
+    }
+
+    const brands = groups.get(category);
+    brands.set(brand, (brands.get(brand) || 0) + 1);
   });
 
-  const directory = createElement("div", "ki-brand-directory");
+  const orderedCategories = [
+    ...sectors.filter(category => groups.has(category)),
+    ...[...groups.keys()]
+      .filter(category => !sectors.includes(category))
+      .sort()
+  ];
 
-  [...brands.entries()]
-  .sort((a, b) => a[0].localeCompare(b[0], undefined, {
-    sensitivity: "base"
-  }))
-  .forEach(([brand, count]) => {
-    const card = createElement("a", "ki-brand-directory-card");
-     
-     card.dataset.initial = brand.trim().charAt(0).toUpperCase();
+  orderedCategories.forEach(category => {
+    const section = createElement("section", "ki-brand-sector");
 
-    card.href = "korean-brand-directory.html?brand=" +
-      encodeURIComponent(brand);
-
-    card.appendChild(
-      createElement("h4", "", brand)
+    section.appendChild(
+      createElement("h3", "ki-brand-sector-heading", category + " Brands")
     );
 
-    card.appendChild(
-      createElement(
-        "p",
-        "",
-        `${count} catalogue products`
-      )
-    );
+    const directory = createElement("div", "ki-brand-directory");
 
-    card.dataset.search = brand.toLowerCase();
+    [...groups.get(category).entries()]
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .forEach(([brand, count]) => {
+        const card = createElement("a", "ki-brand-directory-card");
 
-    directory.appendChild(card);
+        card.dataset.initial = brand.charAt(0).toUpperCase();
+        card.dataset.search = brand.toLowerCase();
+        card.href = "korean-brand-directory.html?brand=" +
+          encodeURIComponent(brand);
+
+        card.appendChild(createElement("h4", "", brand));
+        card.appendChild(
+          createElement("p", "", `${count} products`)
+        );
+
+        directory.appendChild(card);
+      });
+
+    section.appendChild(directory);
+    container.appendChild(section);
   });
-
-  container.appendChild(directory);
 }
    
   function renderSummary(container, rows) {
