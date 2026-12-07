@@ -631,6 +631,37 @@ main {
 
 /* Korean Import Brand Directory */
 
+/* Korean Brand Categories */
+
+.ki-brand-sector {
+    margin-bottom: 42px;
+    padding: 26px;
+    background: #ffffff;
+    border: 1px solid #e6e9eb;
+    border-radius: 16px;
+}
+
+.ki-brand-sector-heading {
+    margin: 0 0 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e6e9eb;
+    color: #183746;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+@media (max-width: 600px) {
+    .ki-brand-sector {
+        padding: 16px;
+        margin-bottom: 25px;
+    }
+
+    .ki-brand-sector-heading {
+        font-size: 22px;
+    }
+}
 .ki-brand-directory {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
