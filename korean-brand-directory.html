@@ -371,6 +371,66 @@ function createProductEditor(product, card) {
     label.appendChild(input);
     editor.appendChild(label);
     controls[field] = input;
+
+        if (field === "product_image_url") {
+      const uploadLabel = document.createElement("label");
+      uploadLabel.textContent = "Upload product photo";
+
+      const uploadInput = document.createElement("input");
+      uploadInput.type = "file";
+      uploadInput.accept = "image/jpeg,image/png,image/webp";
+
+      const uploadMessage = document.createElement("small");
+
+      uploadInput.addEventListener("change", async () => {
+        const file = uploadInput.files[0];
+        if (!file) return;
+
+        const allowedTypes = {
+          "image/jpeg": "jpg",
+          "image/png": "png",
+          "image/webp": "webp"
+        };
+
+        if (!allowedTypes[file.type]) {
+          uploadMessage.textContent = "Please select JPG, PNG or WebP.";
+          return;
+        }
+
+        uploadMessage.textContent = "Uploading photo…";
+        uploadInput.disabled = true;
+
+        const fileName =
+          (product.catalogue_code || product.product_id) +
+          "-" + Date.now() + "." + allowedTypes[file.type];
+
+        const filePath = "products/" + fileName;
+
+        const { error } = await supabaseClient.storage
+          .from("korean-import-product-images")
+          .upload(filePath, file, {
+            cacheControl: "3600",
+            upsert: false
+          });
+
+        if (error) {
+          uploadMessage.textContent = "Upload failed: " + error.message;
+        } else {
+          const { data } = supabaseClient.storage
+            .from("korean-import-product-images")
+            .getPublicUrl(filePath);
+
+          controls.product_image_url.value = data.publicUrl;
+          uploadMessage.textContent =
+            "Photo uploaded! Now click Save Changes.";
+        }
+
+        uploadInput.disabled = false;
+      });
+
+      uploadLabel.append(uploadInput, uploadMessage);
+      editor.appendChild(uploadLabel);
+    }
   });
 
   editableFlags.forEach(([field, labelText]) => {
