@@ -660,7 +660,7 @@ function renderCatalogueCards(container, rows) {
     catalogueSearch.placeholder = "Search product catalogue…";
     catalogueSearch.setAttribute(
       "aria-label",
-      "Search Korean product catalogue"
+      "Search brands..."
     );
 
     const cataloguePanel = root.querySelector(
