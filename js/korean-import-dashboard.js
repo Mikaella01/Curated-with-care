@@ -337,10 +337,10 @@
   }
 
   function createDashboard() {
-    if (!window.supabaseClient) {
-      console.error("Supabase client was not found.");
-      return;
-    }
+    if (typeof supabaseClient === "undefined") {
+  console.error("Supabase client was not found.");
+  return;
+}
 
     const main = document.querySelector("main");
 
