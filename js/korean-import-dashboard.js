@@ -119,195 +119,84 @@
       }
 
       #korean-import-management .ki-search {
+        display: block;
         width: 100%;
         max-width: 420px;
+        box-sizing: border-box;
         padding: 12px;
-        margin-bottom: 16px;
+        margin-bottom: 20px;
         border: 1px solid var(--admin-border, #ddd);
+        border-radius: 0;
         background: #fff;
         color: var(--admin-text, #382A32);
+        font: inherit;
       }
 
+      #korean-import-management .ki-search:focus {
+        outline: 2px solid var(--admin-plum, #48243D);
+        outline-offset: 2px;
+      }
 
-#korean-import-management .ki-brand-group {
-  margin-bottom: 32px;
-}
+      #korean-import-management .ki-brand-sector {
+        margin-bottom: 30px;
+      }
 
-#korean-import-management .ki-brand-heading {
-  margin: 0 0 18px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--admin-border, #ddd);
-  color: var(--admin-plum, #48243D);
-  font-family: var(--admin-heading-font, Georgia, serif);
-  font-size: 29px;
-  font-weight: 500;
-}
+      #korean-import-management .ki-brand-sector-heading {
+        margin: 0 0 16px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--admin-border, #ddd);
+        color: var(--admin-plum, #48243D);
+        font-family: var(--admin-heading-font, Georgia, serif);
+        font-size: 24px;
+        font-weight: 500;
+      }
 
-#korean-import-management .ki-category-group {
-  margin: 0 0 24px 12px;
-}
+      #korean-import-management .ki-brand-directory {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+        gap: 12px;
+      }
 
-#korean-import-management .ki-category-heading {
-  margin: 0 0 14px;
-  color: var(--admin-muted, #81766F);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
+      #korean-import-management .ki-brand-directory-card {
+        display: flex;
+        min-width: 0;
+        min-height: 100px;
+        box-sizing: border-box;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 15px 10px;
+        border: 1px solid var(--admin-border, #ddd);
+        background: #fff;
+        color: var(--admin-plum, #48243D);
+        text-align: center;
+        text-decoration: none;
+        transition: border-color .2s ease, background .2s ease;
+      }
 
-#korean-import-management .ki-product-card-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 18px;
-  margin-bottom: 12px;
-}
+      #korean-import-management .ki-brand-directory-card:hover {
+        border-color: var(--admin-plum, #48243D);
+        background: var(--admin-ivory, #F7F4EE);
+      }
 
-#korean-import-management .ki-product-image,
-#korean-import-management .ki-product-image-placeholder {
-  width: 112px;
-  height: 132px;
-  flex: 0 0 112px;
-}
+      #korean-import-management .ki-brand-directory-card h4 {
+        margin: 0;
+        font-family: var(--admin-heading-font, Georgia, serif);
+        font-size: 17px;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+      }
 
-#korean-import-management .ki-product-image {
-  object-fit: contain;
-  padding: 7px;
-  background: #fff;
-  border: 1px solid var(--admin-soft-border, #eee);
-}
+      #korean-import-management .ki-brand-directory-card p {
+        margin: 7px 0 0;
+        color: var(--admin-muted, #81766F);
+        font-size: 10px;
+      }
 
-#korean-import-management .ki-product-image-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px;
-  box-sizing: border-box;
-  background: var(--admin-ivory, #F7F4EE);
-  color: var(--admin-muted, #81766F);
-  font-size: 9px;
-  text-align: center;
-}
-
-#korean-import-management .ki-product-information {
-  min-width: 0;
-}
-
-#korean-import-management .ki-product-information h5 {
-  margin: 0;
-  color: var(--admin-plum, #48243D);
-  font-family: var(--admin-heading-font, Georgia, serif);
-  font-size: 21px;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-@media (max-width: 480px) {
-  #korean-import-management .ki-product-card-header {
-    gap: 12px;
-  }
-
-  #korean-import-management .ki-product-image,
-  #korean-import-management .ki-product-image-placeholder {
-    width: 88px;
-    height: 108px;
-    flex-basis: 88px;
-  }
-}
-
-#korean-import-management .ki-product-image {
-  width: 120px;
-  height: 145px;
-  flex-shrink: 0;
-  object-fit: contain;
-  padding: 8px;
-  background: #fff;
-  border: 1px solid var(--admin-soft-border, #eee);
-}
-
-#korean-import-management .ki-product-image-placeholder {
-  width: 120px;
-  height: 145px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--admin-ivory, #F7F4EE);
-  color: var(--admin-muted, #81766F);
-  font-size: 9px;
-  text-align: center;
-}
-
-.ki-product-card-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  margin-bottom: 12px;
-}
-
-@media (max-width: 480px) {
-  .ki-product-card-header {
-    gap: 12px;
-  }
-
-  #korean-import-management .ki-product-image,
-  #korean-import-management .ki-product-image-placeholder {
-    width: 90px;
-    height: 115px;
-  }
-}
-
-#korean-import-management .ki-product-card {
-  padding: 22px;
-  margin-bottom: 14px;
-  background: #fff;
-  border: 1px solid var(--admin-border, #ddd);
-  box-shadow: 0 5px 18px rgba(41, 21, 34, 0.025);
-}
-
-#korean-import-management .ki-product-card h4 {
-  margin: 0;
-  color: var(--admin-plum, #48243D);
-  font-family: var(--admin-heading-font, Georgia, serif);
-  font-size: 23px;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-#korean-import-management .ki-product-subtitle {
-  margin: 7px 0 12px;
-  color: var(--admin-muted, #81766F);
-  font-size: 10px;
-}
-
-#korean-import-management .ki-product-status {
-  margin: 0 0 14px;
-  font-size: 11px;
-  color: var(--admin-plum, #48243D);
-}
-
-#korean-import-management .ki-product-card details {
-  border-top: 1px solid var(--admin-soft-border, #eee);
-  padding-top: 12px;
-}
-
-#korean-import-management .ki-product-card summary {
-  color: var(--admin-plum, #48243D);
-  font-size: 10px;
-  font-weight: 600;
-  cursor: pointer;
-  letter-spacing: .5px;
-}
-
-#korean-import-management .ki-product-card details table {
-  min-width: 0;
-  margin-top: 12px;
-}
-
-#korean-import-management .ki-product-card details th {
-  width: 38%;
-  min-width: 120px;
-}
+      #korean-import-management .ki-brand-sector[hidden],
+      #korean-import-management .ki-brand-directory-card[hidden] {
+        display: none !important;
+      }
 
       #korean-import-management .ki-table-wrap {
         width: 100%;
@@ -315,33 +204,25 @@
         -webkit-overflow-scrolling: touch;
       }
 
-     #korean-import-management table {
-  width: 100%;
-  min-width: 2800px;
-  border-collapse: collapse;
-  table-layout: auto;
-  font-size: 11px;
-}
-
-#korean-import-management th {
-  min-width: 115px;
-  white-space: normal;
-}
-
-#korean-import-management td {
-  min-width: 115px;
-  white-space: normal;
-  line-height: 1.7;
-}
+      #korean-import-management table {
+        width: 100%;
+        min-width: 900px;
+        border-collapse: collapse;
+        table-layout: auto;
+        font-size: 11px;
+      }
 
       #korean-import-management th,
       #korean-import-management td {
+        min-width: 115px;
+        max-width: 260px;
         padding: 11px 12px;
         text-align: left;
         vertical-align: top;
         border-bottom: 1px solid var(--admin-soft-border, #eee);
         overflow-wrap: anywhere;
-        max-width: 260px;
+        white-space: normal;
+        line-height: 1.7;
       }
 
       #korean-import-management th {
@@ -364,6 +245,16 @@
 
       #korean-import-management .ki-refresh {
         margin: 0 0 18px;
+        padding: 10px 16px;
+        border: 1px solid var(--admin-border, #ddd);
+        background: #fff;
+        color: var(--admin-plum, #48243D);
+        cursor: pointer;
+      }
+
+      #korean-import-management .ki-refresh:disabled {
+        opacity: .6;
+        cursor: wait;
       }
 
       @media (max-width: 650px) {
@@ -374,6 +265,20 @@
         #korean-import-management .ki-heading h2 {
           font-size: 29px;
         }
+
+        #korean-import-management .ki-brand-directory {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 9px;
+        }
+
+        #korean-import-management .ki-brand-directory-card {
+          min-height: 90px;
+          padding: 12px 8px;
+        }
+
+        #korean-import-management .ki-brand-directory-card h4 {
+          font-size: 15px;
+        }
       }
     `;
 
@@ -383,8 +288,13 @@
   function createElement(tag, className, text) {
     const element = document.createElement(tag);
 
-    if (className) element.className = className;
-    if (text !== undefined) element.textContent = text;
+    if (className) {
+      element.className = className;
+    }
+
+    if (text !== undefined) {
+      element.textContent = text;
+    }
 
     return element;
   }
@@ -394,7 +304,11 @@
 
     if (!rows || rows.length === 0) {
       container.appendChild(
-        createElement("p", "ki-empty", "No records are currently available.")
+        createElement(
+          "p",
+          "ki-empty",
+          "No records are currently available."
+        )
       );
       return;
     }
@@ -433,97 +347,109 @@
     container.appendChild(wrapper);
   }
 
+  function renderCatalogueCards(container, rows) {
+    container.replaceChildren();
 
-  
-
-function renderCatalogueCards(container, rows) {
-  container.replaceChildren();
-
-  if (!rows || rows.length === 0) {
-    container.appendChild(
-      createElement("p", "ki-empty", "No brands or products are available.")
-    );
-    return;
-  }
-
-  const findField = (row, names) => {
-    const key = Object.keys(row).find(field =>
-      names.includes(field.toLowerCase())
-    );
-    return key ? row[key] : null;
-  };
-
-  const sectors = [
-    "Skincare",
-    "Makeup",
-    "Haircare",
-    "Beauty Devices"
-  ];
-
-  const groups = new Map();
-
-  rows.forEach(product => {
-    const category = String(
-      findField(product, ["product_category", "category"]) || "Other"
-    ).trim();
-
-    const brand = String(
-      findField(product, ["brand_name", "brand"]) || "Unassigned Brand"
-    ).trim();
-
-    if (!groups.has(category)) {
-      groups.set(category, new Map());
+    if (!rows || rows.length === 0) {
+      container.appendChild(
+        createElement(
+          "p",
+          "ki-empty",
+          "No brands or products are available."
+        )
+      );
+      return;
     }
 
-    const brands = groups.get(category);
-    brands.set(brand, (brands.get(brand) || 0) + 1);
-  });
+    const findField = (row, names) => {
+      const key = Object.keys(row).find((field) =>
+        names.includes(field.toLowerCase())
+      );
 
-  const orderedCategories = [
-    ...sectors.filter(category => groups.has(category)),
-    ...[...groups.keys()]
-      .filter(category => !sectors.includes(category))
-      .sort()
-  ];
+      return key ? row[key] : null;
+    };
 
-  orderedCategories.forEach(category => {
-    const section = createElement("section", "ki-brand-sector");
+    const sectors = [
+      "Skincare",
+      "Makeup",
+      "Haircare",
+      "Beauty Devices"
+    ];
 
-    section.appendChild(
-      createElement("h3", "ki-brand-sector-heading", category + " Brands")
-    );
+    const groups = new Map();
 
-    const directory = createElement("div", "ki-brand-directory");
+    rows.forEach((product) => {
+      const category = String(
+        findField(product, ["product_category", "category"]) || "Other"
+      ).trim();
 
-    [...groups.get(category).entries()]
-      .sort((a, b) => a[0].localeCompare(b[0]))
-      .forEach(([brand, count]) => {
-        const card = createElement("a", "ki-brand-directory-card");
+      const brand = String(
+        findField(product, ["brand_name", "brand"]) || "Unassigned Brand"
+      ).trim();
 
-        card.dataset.initial = brand.charAt(0).toUpperCase();
-        card.dataset.search = brand.toLowerCase();
-        card.href = "korean-brand-directory.html?brand=" +
-          encodeURIComponent(brand);
+      if (!groups.has(category)) {
+        groups.set(category, new Map());
+      }
 
-        card.appendChild(createElement("h4", "", brand));
-        card.appendChild(
-          createElement("p", "", `${count} products`)
-        );
+      const brands = groups.get(category);
+      brands.set(brand, (brands.get(brand) || 0) + 1);
+    });
 
-        directory.appendChild(card);
-      });
+    const orderedCategories = [
+      ...sectors.filter((category) => groups.has(category)),
+      ...[...groups.keys()]
+        .filter((category) => !sectors.includes(category))
+        .sort()
+    ];
 
-    section.appendChild(directory);
-    container.appendChild(section);
-  });
-}
-   
+    orderedCategories.forEach((category) => {
+      const section = createElement("section", "ki-brand-sector");
+
+      section.appendChild(
+        createElement(
+          "h3",
+          "ki-brand-sector-heading",
+          category + " Brands"
+        )
+      );
+
+      const directory = createElement("div", "ki-brand-directory");
+
+      [...groups.get(category).entries()]
+        .sort((a, b) => a[0].localeCompare(b[0]))
+        .forEach(([brand, count]) => {
+          const card = createElement("a", "ki-brand-directory-card");
+
+          card.dataset.initial = brand.charAt(0).toUpperCase();
+          card.dataset.search = brand.toLowerCase();
+
+          card.href =
+            "korean-brand-directory.html?brand=" +
+            encodeURIComponent(brand);
+
+          card.appendChild(createElement("h4", "", brand));
+          card.appendChild(
+            createElement("p", "", `${count} products`)
+          );
+
+          directory.appendChild(card);
+        });
+
+      section.appendChild(directory);
+      container.appendChild(section);
+    });
+  }
+
   function renderSummary(container, rows) {
     container.replaceChildren();
 
     if (!rows || !rows.length) {
       container.appendChild(
-        createElement("p", "ki-empty", "No overview data is available.")
+        createElement(
+          "p",
+          "ki-empty",
+          "No overview data is available."
+        )
       );
       return;
     }
@@ -535,9 +461,11 @@ function renderCatalogueCards(container, rows) {
       if (typeof value !== "number") return;
 
       const card = createElement("div", "ki-stat");
+
       card.appendChild(
         createElement("span", "", key.replaceAll("_", " "))
       );
+
       card.appendChild(
         createElement("strong", "", escapeValue(value))
       );
@@ -555,8 +483,8 @@ function renderCatalogueCards(container, rows) {
 
   async function loadView(view) {
     const { data, error } = await supabaseClient
-  .from(view.name)
-  .select("*");
+      .from(view.name)
+      .select("*");
 
     if (error) {
       throw new Error(error.message);
@@ -583,12 +511,14 @@ function renderCatalogueCards(container, rows) {
         const rows = await loadView(view);
 
         if (view.name === "korean_import_dashboard_summary") {
-  renderSummary(content, rows);
-} else if (view.name === "korean_import_catalogue_dashboard") {
-  renderCatalogueCards(content, rows);
-} else {
-  renderTable(content, rows);
-}
+          renderSummary(content, rows);
+        } else if (
+          view.name === "korean_import_catalogue_dashboard"
+        ) {
+          renderCatalogueCards(content, rows);
+        } else {
+          renderTable(content, rows);
+        }
 
         panel.dataset.loaded = "true";
       } catch (error) {
@@ -606,6 +536,7 @@ function renderCatalogueCards(container, rows) {
       const panel = root.querySelector(
         `[data-view="${view.name}"]`
       );
+
       return panel.dataset.loaded === "true";
     }).length;
 
@@ -617,9 +548,9 @@ function renderCatalogueCards(container, rows) {
 
   function createDashboard() {
     if (typeof supabaseClient === "undefined") {
-  console.error("Supabase client was not found.");
-  return;
-}
+      console.error("Supabase client was not found.");
+      return;
+    }
 
     const main = document.querySelector("main");
 
@@ -628,7 +559,9 @@ function renderCatalogueCards(container, rows) {
       return;
     }
 
-    if (document.getElementById("korean-import-management")) return;
+    if (document.getElementById("korean-import-management")) {
+      return;
+    }
 
     addStyles();
 
@@ -636,9 +569,11 @@ function renderCatalogueCards(container, rows) {
     root.id = "korean-import-management";
 
     const heading = createElement("div", "ki-heading");
+
     heading.appendChild(
       createElement("h2", "", "Korean Import Management")
     );
+
     heading.appendChild(
       createElement(
         "p",
@@ -650,10 +585,18 @@ function renderCatalogueCards(container, rows) {
     const status = createElement("p", "ki-status", "");
     status.id = "ki-status";
 
-    const refresh = createElement("button", "ki-refresh", "Refresh Data");
+    const refresh = createElement(
+      "button",
+      "ki-refresh",
+      "Refresh Data"
+    );
+
     refresh.id = "ki-refresh";
     refresh.type = "button";
-    refresh.addEventListener("click", () => loadDashboard(root));
+
+    refresh.addEventListener("click", () => {
+      loadDashboard(root);
+    });
 
     root.append(heading, status, refresh);
 
@@ -661,9 +604,12 @@ function renderCatalogueCards(container, rows) {
       const panel = createElement("section", "ki-panel");
       panel.dataset.view = view.name;
 
-      panel.appendChild(createElement("h3", "", view.title));
+      panel.appendChild(
+        createElement("h3", "", view.title)
+      );
 
       const content = createElement("div", "ki-content");
+
       content.appendChild(
         createElement("p", "ki-empty", "Waiting for data…")
       );
@@ -675,12 +621,14 @@ function renderCatalogueCards(container, rows) {
     main.appendChild(root);
 
     const catalogueSearch = document.createElement("input");
+
     catalogueSearch.type = "search";
     catalogueSearch.className = "ki-search";
     catalogueSearch.placeholder = "Search brands…";
+
     catalogueSearch.setAttribute(
       "aria-label",
-      "Search brands..."
+      "Search brands"
     );
 
     const cataloguePanel = root.querySelector(
@@ -692,7 +640,6 @@ function renderCatalogueCards(container, rows) {
       cataloguePanel.querySelector(".ki-content")
     );
 
-    
     catalogueSearch.addEventListener("input", () => {
       const query = catalogueSearch.value.trim().toLowerCase();
 
@@ -704,24 +651,16 @@ function renderCatalogueCards(container, rows) {
         card.hidden = !card.dataset.search.includes(query);
       });
 
-      cataloguePanel.querySelectorAll(".ki-brand-sector").forEach((section) => {
-        const visibleCards = section.querySelectorAll(
-          ".ki-brand-directory-card:not([hidden])"
-        );
+      cataloguePanel
+        .querySelectorAll(".ki-brand-sector")
+        .forEach((section) => {
+          const visibleCards = section.querySelectorAll(
+            ".ki-brand-directory-card:not([hidden])"
+          );
 
-        section.hidden = visibleCards.length === 0;
-      });
+          section.hidden = visibleCards.length === 0;
+        });
     });
-
-
-  cataloguePanel.querySelectorAll(".ki-category-group").forEach((section) => {
-  section.hidden = !section.querySelector(".ki-product-card:not([hidden])");
-});
-
-cataloguePanel.querySelectorAll(".ki-brand-group").forEach((section) => {
-  section.hidden = !section.querySelector(".ki-product-card:not([hidden])");
-});
-});
 
     loadDashboard(root);
   }
