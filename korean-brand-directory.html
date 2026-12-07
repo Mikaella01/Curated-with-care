@@ -446,7 +446,21 @@ function createProductEditor(product, card) {
             });
 
             details.append(summary, information);
-            card.append(image, heading, meta, details);
+            const editButton = document.createElement("button");
+editButton.type = "button";
+editButton.textContent = "Edit Product";
+
+const editor = createProductEditor(product, card);
+editor.hidden = true;
+
+editButton.addEventListener("click", () => {
+  editor.hidden = !editor.hidden;
+  editButton.textContent = editor.hidden
+    ? "Edit Product"
+    : "Close Editor";
+});
+
+card.append(image, heading, meta, details, editButton, editor);
 
             card.dataset.search = Object.values(product)
               .map(escapeValue)
