@@ -361,20 +361,35 @@ function createProductEditor(product, card) {
 
     const updates = {};
 
-    editableFields.forEach(([field]) => {
-      const value = controls[field].value.trim();
+editableFields.forEach(([field]) => {
+  if (!Object.prototype.hasOwnProperty.call(product, field)) return;
 
-      if (field === "wholesale_price" ||
-          field === "minimum_order_quantity") {
-        updates[field] = value === "" ? null : Number(value);
-      } else {
-        updates[field] = value === "" ? null : value;
-      }
-    });
+  const originalValue = product[field] ?? "";
+  const newValue = controls[field].value.trim();
 
-    editableFlags.forEach(([field]) => {
-      updates[field] = controls[field].checked;
-    });
+  if (String(originalValue) === newValue) return;
+
+  if (field === "wholesale_price" ||
+      field === "minimum_order_quantity") {
+    updates[field] = newValue === "" ? null : Number(newValue);
+  } else {
+    updates[field] = newValue === "" ? null : newValue;
+  }
+});
+
+editableFlags.forEach(([field]) => {
+  if (!Object.prototype.hasOwnProperty.call(product, field)) return;
+
+  if (product[field] !== controls[field].checked) {
+    updates[field] = controls[field].checked;
+  }
+});
+
+if (Object.keys(updates).length === 0) {
+  message.textContent = "No changes to save.";
+  saveButton.disabled = false;
+  return;
+}
 
     const { error } = await supabaseClient
       .from("import_products")
