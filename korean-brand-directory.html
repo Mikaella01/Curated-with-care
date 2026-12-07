@@ -208,6 +208,141 @@
 
       let productCards = [];
 
+      
+const editableFields = [
+  ["product_name", "Product name"],
+  ["product_category", "Category"],
+  ["product_subcategory", "Subcategory"],
+  ["product_size", "Product size"],
+  ["barcode", "Barcode"],
+  ["manufacturer_name", "Manufacturer"],
+  ["country_of_origin", "Country of origin"],
+  ["official_product_url", "Official product URL"],
+  ["product_image_url", "Product image URL"],
+  ["source_notes", "Research notes"],
+  ["wholesale_price", "Wholesale price"],
+  ["wholesale_currency", "Wholesale currency"],
+  ["minimum_order_quantity", "Minimum order quantity"],
+  ["notes", "Additional notes"]
+];
+
+const editableFlags = [
+  ["inci_received", "INCI received"],
+  ["manufacturer_confirmed", "Manufacturer confirmed"],
+  ["supplier_confirmed", "Supplier confirmed"]
+];
+
+function createProductEditor(product, card) {
+  const editor = document.createElement("div");
+  editor.className = "product-editor";
+
+  const heading = document.createElement("h4");
+  heading.textContent = "Edit product information";
+  editor.appendChild(heading);
+
+  const controls = {};
+
+  editableFields.forEach(([field, labelText]) => {
+    const label = document.createElement("label");
+    label.textContent = labelText;
+
+    const input = document.createElement(
+      field === "source_notes" || field === "notes"
+        ? "textarea"
+        : "input"
+    );
+
+    input.value = product[field] ?? "";
+    input.dataset.field = field;
+
+    if (field === "wholesale_price" ||
+        field === "minimum_order_quantity") {
+      input.type = "number";
+      input.step = "any";
+    }
+
+    label.appendChild(input);
+    editor.appendChild(label);
+    controls[field] = input;
+  });
+
+  editableFlags.forEach(([field, labelText]) => {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+
+    input.type = "checkbox";
+    input.checked = product[field] === true;
+    input.dataset.field = field;
+
+    label.append(input, document.createTextNode(" " + labelText));
+    editor.appendChild(label);
+    controls[field] = input;
+  });
+
+  const saveButton = document.createElement("button");
+  saveButton.type = "button";
+  saveButton.textContent = "Save Changes";
+
+  const message = document.createElement("p");
+  message.className = "product-editor-message";
+
+  saveButton.addEventListener("click", async () => {
+    const productId = product.product_id;
+
+    if (!productId) {
+      message.textContent = "Product ID is missing. Cannot save.";
+      return;
+    }
+
+    saveButton.disabled = true;
+    message.textContent = "Saving…";
+
+    const { data: userData, error: userError } =
+      await supabaseClient.auth.getUser();
+
+    if (userError || userData.user?.app_metadata?.role !== "admin") {
+      message.textContent = "Admin access is required to save changes.";
+      saveButton.disabled = false;
+      return;
+    }
+
+    const updates = {};
+
+    editableFields.forEach(([field]) => {
+      const value = controls[field].value.trim();
+
+      if (field === "wholesale_price" ||
+          field === "minimum_order_quantity") {
+        updates[field] = value === "" ? null : Number(value);
+      } else {
+        updates[field] = value === "" ? null : value;
+      }
+    });
+
+    editableFlags.forEach(([field]) => {
+      updates[field] = controls[field].checked;
+    });
+
+    const { error } = await supabaseClient
+      .from("import_products")
+      .update(updates)
+      .eq("id", productId);
+
+    if (error) {
+      message.textContent = "Save failed: " + error.message;
+    } else {
+      Object.assign(product, updates);
+      message.textContent = "Changes saved successfully.";
+    }
+
+    saveButton.disabled = false;
+  });
+
+  editor.append(saveButton, message);
+  return editor;
+}
+
+      
       function renderProducts(rows) {
         container.replaceChildren();
         productCards = [];
