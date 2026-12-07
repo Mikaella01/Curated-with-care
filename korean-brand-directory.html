@@ -1,1 +1,383 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <title>Korean Brand Catalogue | Curated with Care by M.</title>
+
+  <link rel="stylesheet" href="css/admin.css">
+
+  <style>
+    body {
+      background: #F7F9FA;
+    }
+
+    .brand-directory {
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 35px 22px 70px;
+    }
+
+    .brand-back {
+      display: inline-block;
+      margin-bottom: 30px;
+      color: #315565;
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    .brand-title {
+      margin-bottom: 8px;
+      color: #183746;
+      font-family: Georgia, serif;
+      font-size: 38px;
+      font-weight: 500;
+    }
+
+    .brand-intro {
+      margin-bottom: 30px;
+      color: #71808A;
+      font-size: 12px;
+    }
+
+    .brand-search {
+      width: 100%;
+      max-width: 450px;
+      padding: 13px;
+      margin-bottom: 30px;
+      border: 1px solid #D8E0E3;
+      background: #fff;
+    }
+
+    .category-section {
+      margin-bottom: 35px;
+    }
+
+    .category-title {
+      padding-bottom: 12px;
+      border-bottom: 1px solid #D8E0E3;
+      color: #183746;
+      font-family: Georgia, serif;
+      font-size: 25px;
+      font-weight: 500;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      padding: 18px;
+      background: #fff;
+      border: 1px solid #E1E7E9;
+    }
+
+    .product-image,
+    .product-image-placeholder {
+      width: 100%;
+      height: 190px;
+      object-fit: contain;
+      background: #fff;
+    }
+
+    .product-image-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F7F9FA;
+      color: #71808A;
+      font-size: 11px;
+    }
+
+    .product-card h4 {
+      color: #183746;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .product-meta {
+      color: #71808A;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .product-card details {
+      margin-top: 15px;
+      padding-top: 12px;
+      border-top: 1px solid #E1E7E9;
+    }
+
+    .product-card summary {
+      cursor: pointer;
+      color: #315565;
+      font-size: 11px;
+    }
+
+    .product-details {
+      margin-top: 12px;
+      font-size: 11px;
+      overflow-wrap: anywhere;
+    }
+
+    .product-details div {
+      padding: 7px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .product-details strong {
+      display: block;
+      color: #183746;
+      text-transform: capitalize;
+    }
+
+    .page-message {
+      color: #71808A;
+      font-size: 13px;
+    }
+
+    @media (max-width: 550px) {
+      .brand-title {
+        font-size: 31px;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="brand-directory">
+    <a class="brand-back" href="admin-dashboard.html">
+      ← Back to Admin Dashboard
+    </a>
+
+    <h1 class="brand-title" id="brand-title">Loading brand…</h1>
+
+    <p class="brand-intro" id="brand-intro">
+      Korean product research catalogue
+    </p>
+
+    <input
+      class="brand-search"
+      id="brand-search"
+      type="search"
+      placeholder="Search products in this brand…"
+    >
+
+    <div id="brand-products">
+      <p class="page-message">Loading products…</p>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const selectedBrand = params.get("brand");
+
+      const title = document.getElementById("brand-title");
+      const intro = document.getElementById("brand-intro");
+      const container = document.getElementById("brand-products");
+      const search = document.getElementById("brand-search");
+
+      const escapeValue = (value) => {
+        if (value === null || value === undefined || value === "") {
+          return "—";
+        }
+        return typeof value === "object"
+          ? JSON.stringify(value)
+          : String(value);
+      };
+
+      const findField = (row, names) => {
+        const key = Object.keys(row).find((field) =>
+          names.includes(field.toLowerCase())
+        );
+        return key ? row[key] : null;
+      };
+
+      let productCards = [];
+
+      function renderProducts(rows) {
+        container.replaceChildren();
+        productCards = [];
+
+        const categories = new Map();
+
+        rows.forEach((product) => {
+          const category = String(
+            findField(product, ["product_category", "category"]) ||
+            "Uncategorised"
+          );
+
+          if (!categories.has(category)) {
+            categories.set(category, []);
+          }
+
+          categories.get(category).push(product);
+        });
+
+        categories.forEach((products, category) => {
+          const section = document.createElement("section");
+          section.className = "category-section";
+
+          const heading = document.createElement("h2");
+          heading.className = "category-title";
+          heading.textContent = category;
+
+          const grid = document.createElement("div");
+          grid.className = "product-grid";
+
+          products.forEach((product) => {
+            const card = document.createElement("article");
+            card.className = "product-card";
+
+            const name = escapeValue(
+              findField(product, ["product_name", "name"])
+            );
+
+            const code = escapeValue(
+              findField(product, ["catalogue_code", "product_code"])
+            );
+
+            const imageUrl = findField(product, [
+              "product_image_url",
+              "image_url"
+            ]);
+
+            let image;
+
+            try {
+              const url = new URL(imageUrl);
+
+              if (url.protocol === "https:") {
+                image = document.createElement("img");
+                image.className = "product-image";
+                image.src = url.href;
+                image.alt = name;
+                image.loading = "lazy";
+
+                image.addEventListener("error", () => {
+                  const placeholder = document.createElement("div");
+                  placeholder.className = "product-image-placeholder";
+                  placeholder.textContent = "Product image pending";
+                  image.replaceWith(placeholder);
+                });
+              }
+            } catch (error) {
+              // No verified image URL is available.
+            }
+
+            if (!image) {
+              image = document.createElement("div");
+              image.className = "product-image-placeholder";
+              image.textContent = "Product image pending";
+            }
+
+            const heading = document.createElement("h4");
+            heading.textContent = name;
+
+            const meta = document.createElement("p");
+            meta.className = "product-meta";
+            meta.textContent = "Catalogue code: " + code;
+
+            const details = document.createElement("details");
+            const summary = document.createElement("summary");
+            summary.textContent = "View product information";
+
+            const information = document.createElement("div");
+            information.className = "product-details";
+
+            Object.entries(product).forEach(([key, value]) => {
+              const item = document.createElement("div");
+              const label = document.createElement("strong");
+              const content = document.createElement("span");
+
+              label.textContent = key.replaceAll("_", " ");
+              content.textContent = escapeValue(value);
+
+              item.append(label, content);
+              information.appendChild(item);
+            });
+
+            details.append(summary, information);
+            card.append(image, heading, meta, details);
+
+            card.dataset.search = Object.values(product)
+              .map(escapeValue)
+              .join(" ")
+              .toLowerCase();
+
+            grid.appendChild(card);
+            productCards.push(card);
+          });
+
+          section.append(heading, grid);
+          container.appendChild(section);
+        });
+
+        if (!rows.length) {
+          container.textContent = "No products found for this brand.";
+        }
+      }
+
+      async function loadProducts() {
+        if (!selectedBrand) {
+          title.textContent = "Brand not selected";
+          intro.textContent = "Return to the admin dashboard and choose a brand.";
+          container.replaceChildren();
+          return;
+        }
+
+        title.textContent = selectedBrand;
+
+        const { data, error } = await supabaseClient
+          .from("korean_import_catalogue_dashboard")
+          .select("*");
+
+        if (error) {
+          container.textContent = "Could not load products: " + error.message;
+          return;
+        }
+
+        const products = (data || []).filter((product) => {
+          const brand = findField(product, ["brand_name", "brand"]);
+          return String(brand || "").toLowerCase() ===
+            selectedBrand.toLowerCase();
+        });
+
+        intro.textContent = products.length + " catalogue products";
+        renderProducts(products);
+      }
+
+      search.addEventListener("input", () => {
+        const query = search.value.trim().toLowerCase();
+
+        productCards.forEach((card) => {
+          card.hidden = !card.dataset.search.includes(query);
+        });
+
+        container.querySelectorAll(".category-section").forEach((section) => {
+          section.hidden = !section.querySelector(".product-card:not([hidden])");
+        });
+      });
+
+      if (typeof supabaseClient === "undefined") {
+        container.textContent = "Supabase connection is unavailable.";
+      } else {
+        loadProducts();
+      }
+    })();
+  </script>
+</body>
+</html>
