@@ -411,6 +411,7 @@ if (Object.keys(updates).length === 0) {
 }
 
       
+      
       function renderProducts(rows) {
         container.replaceChildren();
         productCards = [];
@@ -429,6 +430,9 @@ if (Object.keys(updates).length === 0) {
 
           categories.get(category).push(product);
         });
+
+        let openEditor = null;
+        let openEditorButton = null;
 
         categories.forEach((products, category) => {
           const section = document.createElement("section");
@@ -453,6 +457,10 @@ if (Object.keys(updates).length === 0) {
               findField(product, ["catalogue_code", "product_code"])
             );
 
+            const subcategory = escapeValue(
+              findField(product, ["product_subcategory"])
+            );
+
             const imageUrl = findField(product, [
               "product_image_url",
               "image_url"
@@ -473,30 +481,36 @@ if (Object.keys(updates).length === 0) {
                 image.addEventListener("error", () => {
                   const placeholder = document.createElement("div");
                   placeholder.className = "product-image-placeholder";
-                  placeholder.textContent = "Product image pending";
+                  placeholder.textContent = "Image pending";
                   image.replaceWith(placeholder);
                 });
               }
             } catch (error) {
-              // No verified image URL is available.
+              // Show placeholder if no valid image URL exists.
             }
 
             if (!image) {
               image = document.createElement("div");
               image.className = "product-image-placeholder";
-              image.textContent = "Product image pending";
+              image.textContent = "Image pending";
             }
 
-            const heading = document.createElement("h4");
-            heading.textContent = name;
+            const summaryBox = document.createElement("div");
+            summaryBox.className = "product-summary";
+
+            const productHeading = document.createElement("h4");
+            productHeading.textContent = name;
 
             const meta = document.createElement("p");
             meta.className = "product-meta";
-            meta.textContent = "Catalogue code: " + code;
+            meta.textContent = subcategory + " · " + code;
+
+            summaryBox.append(productHeading, meta);
 
             const details = document.createElement("details");
-            const summary = document.createElement("summary");
-            summary.textContent = "View product information";
+
+            const detailsSummary = document.createElement("summary");
+            detailsSummary.textContent = "View product information";
 
             const information = document.createElement("div");
             information.className = "product-details";
@@ -513,22 +527,52 @@ if (Object.keys(updates).length === 0) {
               information.appendChild(item);
             });
 
-            details.append(summary, information);
+            details.append(detailsSummary, information);
+
             const editButton = document.createElement("button");
-editButton.type = "button";
-editButton.textContent = "Edit Product";
+            editButton.type = "button";
+            editButton.textContent = "Edit product";
 
-const editor = createProductEditor(product, card);
-editor.hidden = true;
+            const editor = createProductEditor(product, card);
+            editor.hidden = true;
+            editor.style.display = "none";
 
-editButton.addEventListener("click", () => {
-  editor.hidden = !editor.hidden;
-  editButton.textContent = editor.hidden
-    ? "Edit Product"
-    : "Close Editor";
-});
+            editButton.addEventListener("click", () => {
+              if (openEditor && openEditor !== editor) {
+                openEditor.hidden = true;
+                openEditor.style.display = "none";
 
-card.append(image, heading, meta, details, editButton, editor);
+                if (openEditorButton) {
+                  openEditorButton.textContent = "Edit product";
+                }
+              }
+
+              if (editor.hidden) {
+                editor.hidden = false;
+                editor.style.display = "grid";
+                editButton.textContent = "Close editor";
+
+                openEditor = editor;
+                openEditorButton = editButton;
+              } else {
+                editor.hidden = true;
+                editor.style.display = "none";
+                editButton.textContent = "Edit product";
+
+                openEditor = null;
+                openEditorButton = null;
+              }
+            });
+
+            const actions = document.createElement("div");
+            actions.className = "product-actions";
+            actions.appendChild(editButton);
+
+            const row = document.createElement("div");
+            row.className = "product-row-main";
+            row.append(image, summaryBox, actions);
+
+            card.append(row, details, editor);
 
             card.dataset.search = Object.values(product)
               .map(escapeValue)
@@ -547,6 +591,7 @@ card.append(image, heading, meta, details, editButton, editor);
           container.textContent = "No products found for this brand.";
         }
       }
+
 
       async function loadProducts() {
         if (!selectedBrand) {
