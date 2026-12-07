@@ -638,22 +638,19 @@ main {
     margin-top: 25px;
 }
 
-.ki-brand-directory-card {
+.ki-brand-directory-card::before {
+    content: attr(data-initial);
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 175px;
-    padding: 22px 15px;
-    background: #ffffff;
-    border: 1px solid #e6e9eb;
-    border-radius: 16px;
-    text-align: center;
-    text-decoration: none !important;
-    color: #183746 !important;
-    transition: transform 0.25s ease,
-                box-shadow 0.25s ease,
-                border-color 0.25s ease;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+    border-radius: 50%;
+    background: #edf2f3;
+    color: #315565;
+    font-family: Georgia, serif;
+    font-size: 21px;
 }
 
 .ki-brand-directory-card {
