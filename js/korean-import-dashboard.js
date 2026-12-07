@@ -677,7 +677,7 @@ function renderCatalogueCards(container, rows) {
     const catalogueSearch = document.createElement("input");
     catalogueSearch.type = "search";
     catalogueSearch.className = "ki-search";
-    catalogueSearch.placeholder = "Search product catalogue…";
+    catalogueSearch.placeholder = "Search brands…";
     catalogueSearch.setAttribute(
       "aria-label",
       "Search brands..."
