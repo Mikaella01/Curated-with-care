@@ -128,6 +128,59 @@
         color: var(--admin-text, #382A32);
       }
 
+
+#korean-import-management .ki-product-card {
+  padding: 22px;
+  margin-bottom: 14px;
+  background: #fff;
+  border: 1px solid var(--admin-border, #ddd);
+  box-shadow: 0 5px 18px rgba(41, 21, 34, 0.025);
+}
+
+#korean-import-management .ki-product-card h4 {
+  margin: 0;
+  color: var(--admin-plum, #48243D);
+  font-family: var(--admin-heading-font, Georgia, serif);
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+#korean-import-management .ki-product-subtitle {
+  margin: 7px 0 12px;
+  color: var(--admin-muted, #81766F);
+  font-size: 10px;
+}
+
+#korean-import-management .ki-product-status {
+  margin: 0 0 14px;
+  font-size: 11px;
+  color: var(--admin-plum, #48243D);
+}
+
+#korean-import-management .ki-product-card details {
+  border-top: 1px solid var(--admin-soft-border, #eee);
+  padding-top: 12px;
+}
+
+#korean-import-management .ki-product-card summary {
+  color: var(--admin-plum, #48243D);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: .5px;
+}
+
+#korean-import-management .ki-product-card details table {
+  min-width: 0;
+  margin-top: 12px;
+}
+
+#korean-import-management .ki-product-card details th {
+  width: 38%;
+  min-width: 120px;
+}
+
       #korean-import-management .ki-table-wrap {
         width: 100%;
         overflow-x: auto;
