@@ -649,9 +649,8 @@ function renderCatalogueCards(container, rows) {
 
   async function loadView(view) {
     const { data, error } = await supabaseClient
-      .from(view.name)
-      .select("*")
-      .limit(100);
+  .from(view.name)
+  .select("*");
 
     if (error) {
       throw new Error(error.message);
