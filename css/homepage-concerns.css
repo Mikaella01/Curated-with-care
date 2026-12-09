@@ -1,1 +1,199 @@
 
+/* =========================================================
+   CURATED WITH CARE BY M.
+   SKIN CONCERNS — WARM EDITORIAL REDESIGN
+   ========================================================= */
+
+.homepage .concern-edit {
+  position: relative;
+  padding: 110px clamp(22px, 7vw, 100px) 125px;
+  background: #F8F5F0;
+  color: #66574F;
+}
+
+.homepage .concern-edit::before {
+  background: linear-gradient(
+    to bottom,
+    #C9B6A8,
+    transparent
+  );
+}
+
+.homepage .concern-edit-heading {
+  max-width: 760px;
+  margin: 0 auto 65px;
+  text-align: center;
+}
+
+.homepage .concern-edit-heading .eyebrow {
+  color: #A18B7F;
+  letter-spacing: 0.22em;
+}
+
+.homepage .concern-edit-heading h2 {
+  color: #65544B;
+  font-weight: 400;
+  font-size: clamp(45px, 6vw, 76px);
+}
+
+.homepage .concern-edit-heading h2 em {
+  color: #AD8984;
+}
+
+.homepage .concern-edit-heading p {
+  color: #897A70;
+  max-width: 460px;
+  line-height: 1.9;
+}
+
+/* CARD LAYOUT */
+
+.homepage .concern-editorial-grid {
+  max-width: 1400px;
+  gap: 20px;
+}
+
+/* CARD APPEARANCE */
+
+.homepage .concern-editorial-card {
+  min-height: clamp(340px, 36vw, 465px);
+  border-radius: 3px;
+  background-color: #DED4CA;
+  box-shadow: 0 15px 40px rgba(90, 72, 60, 0.09);
+}
+
+/* IMAGE TREATMENT */
+
+.homepage .concern-editorial-image {
+  filter: saturate(0.78) brightness(1.04);
+  transition:
+    transform 1.3s cubic-bezier(0.2, 0.65, 0.25, 1),
+    filter 1s ease;
+}
+
+/* SOFTER WARM OVERLAY */
+
+.homepage .concern-editorial-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(54, 43, 37, 0.66) 0%,
+    rgba(75, 61, 52, 0.25) 42%,
+    rgba(75, 61, 52, 0.02) 100%
+  );
+
+  color: #FFFFFF;
+  padding: clamp(24px, 3vw, 40px);
+}
+
+.homepage .concern-editorial-overlay > span:first-child {
+  color: rgba(255,255,255,0.9);
+  letter-spacing: 0.19em;
+}
+
+.homepage .concern-editorial-overlay > span:first-child::after {
+  background: #DCC7B8;
+}
+
+.homepage .concern-editorial-overlay h3 {
+  color: #FFFFFF;
+  font-weight: 400;
+  font-size: clamp(30px, 3.2vw, 44px);
+  line-height: 1.05;
+}
+
+.homepage .concern-editorial-overlay .concern-discover {
+  color: rgba(255,255,255,0.92);
+  letter-spacing: 0.16em;
+}
+
+.homepage .concern-editorial-overlay .concern-discover::after {
+  color: #E5CDBB;
+}
+
+/* DELICATE INNER FRAME */
+
+.homepage .concern-editorial-card::before {
+  inset: 13px;
+  border-color: rgba(255,255,255,0.65);
+  transition: inset 0.8s ease;
+}
+
+/* DESKTOP INTERACTION */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .homepage .concern-editorial-card:hover
+  .concern-editorial-image {
+    transform: scale(1.055);
+    filter: saturate(0.95) brightness(1.06);
+  }
+
+  .homepage .concern-editorial-card:hover::before {
+    inset: 19px;
+  }
+
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+  .homepage .concern-edit {
+    padding: 90px 30px 100px;
+  }
+
+  .homepage .concern-editorial-grid {
+    gap: 15px;
+  }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+  .homepage .concern-edit {
+    padding: 78px 20px 85px;
+  }
+
+  .homepage .concern-edit-heading {
+    margin-bottom: 38px;
+    text-align: left;
+  }
+
+  .homepage .concern-edit-heading h2 {
+    font-size: clamp(42px, 10vw, 57px);
+  }
+
+  .homepage .concern-editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .homepage .concern-editorial-card,
+  .homepage .concern-editorial-card:nth-child(4),
+  .homepage .concern-editorial-card:nth-child(5) {
+    grid-column: 1;
+    min-height: 370px;
+  }
+
+  .homepage .concern-editorial-overlay {
+    padding: 27px;
+  }
+
+  .homepage .concern-editorial-overlay h3 {
+    font-size: 36px;
+  }
+
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .homepage .concern-editorial-image,
+  .homepage .concern-editorial-card::before {
+    transition: none !important;
+  }
+
+}
