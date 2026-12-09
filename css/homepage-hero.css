@@ -1,7 +1,7 @@
 
 /* =========================================================
    CURATED WITH CARE BY M.
-   HOMEPAGE HERO — WARM IVORY EDITORIAL
+   HOMEPAGE HERO — WHITE & MEDITERRANEAN BLUE
    ========================================================= */
 
 /* 01. HERO FOUNDATION */
@@ -11,27 +11,27 @@
   isolation: isolate;
   min-height: min(850px, max(680px, 88svh));
   padding: clamp(110px, 14vw, 170px) clamp(25px, 9vw, 140px);
-  background: #F8F5F0;
-  color: #594C44;
+  background: #FFFFFF;
+  color: #183746;
 }
 
 /* 02. CINEMATIC BACKGROUND */
 
 .homepage .hero-world__background {
   inset: -2%;
-  background-color: #F0EAE2;
+  background-color: #F7F9FA;
 
   background-image:
     linear-gradient(
       90deg,
-      rgba(248, 245, 240, 0.94) 0%,
-      rgba(248, 245, 240, 0.82) 38%,
-      rgba(248, 245, 240, 0.38) 70%,
-      rgba(248, 245, 240, 0.10) 100%
+      rgba(247, 249, 250, 0.94) 0%,
+      rgba(247, 249, 250, 0.82) 38%,
+      rgba(247, 249, 250, 0.38) 70%,
+      rgba(247, 249, 250, 0.10) 100%
     ),
     linear-gradient(
       0deg,
-      rgba(226, 216, 205, 0.20),
+      rgba(216, 224, 227, 0.20),
       transparent 65%
     ),
     url("../images/hero-world.jpg");
@@ -48,7 +48,7 @@
   background: radial-gradient(
     ellipse at center,
     rgba(255, 255, 255, 0.65),
-    rgba(226, 213, 203, 0.16) 42%,
+    rgba(216, 228, 233, 0.16) 42%,
     transparent 72%
   );
   opacity: 0.65;
@@ -57,18 +57,18 @@
 .homepage .hero-world__mist {
   background: radial-gradient(
     ellipse at 75% 65%,
-    rgba(214, 196, 190, 0.20),
+    rgba(190, 211, 220, 0.20),
     transparent 60%
   );
   opacity: 0.6;
 }
 
-/* 04. REMOVE DARK OVERLAY */
+/* 04. LIGHT OVERLAY */
 
 .homepage .hero-world::after {
   background: linear-gradient(
     90deg,
-    rgba(248, 245, 240, 0.12),
+    rgba(247, 249, 250, 0.12),
     transparent 75%
   );
 }
@@ -79,14 +79,14 @@
   width: min(650px, 72%);
   padding: clamp(30px, 4vw, 52px);
 
-  background: rgba(255, 253, 250, 0.68);
-  border: 1px solid rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.88);
 
   backdrop-filter: blur(13px);
   -webkit-backdrop-filter: blur(13px);
 
   box-shadow:
-    0 25px 65px rgba(104, 85, 72, 0.09);
+    0 25px 65px rgba(24, 55, 70, 0.09);
 
   animation:
     cwcHeroContentReveal
@@ -97,7 +97,7 @@
 /* 06. EYEBROW */
 
 .homepage .hero-world__eyebrow {
-  color: #927D72;
+  color: #71808A;
   font-size: 10px;
   letter-spacing: 0.22em;
   margin-bottom: 27px;
@@ -106,7 +106,7 @@
 /* 07. MAIN HEADLINE */
 
 .homepage .hero-world__content h1 {
-  color: #55483F;
+  color: #183746;
   font-family: var(--home-serif);
   font-size: clamp(65px, 8vw, 108px);
   font-weight: 400;
@@ -115,7 +115,7 @@
 }
 
 .homepage .hero-world__content h1 em {
-  color: #9B8179;
+  color: #718F9D;
   font-weight: 400;
 }
 
@@ -123,7 +123,7 @@
 
 .homepage .hero-world__content p {
   max-width: 430px;
-  color: #786B62;
+  color: #71808A;
   font-size: 13px;
   line-height: 2;
 }
@@ -131,12 +131,12 @@
 /* 09. SHOP BUTTON */
 
 .homepage .hero-world__button {
-  background: #77665C;
-  border-color: #77665C;
+  background: #183746;
+  border-color: #183746;
   color: #FFFFFF;
 
   box-shadow:
-    0 12px 30px rgba(94, 75, 63, 0.14);
+    0 12px 30px rgba(24, 55, 70, 0.12);
 }
 
 .homepage .hero-world__button span {
@@ -147,8 +147,8 @@
 
   .homepage .hero-world__button:hover {
     background: transparent;
-    border-color: #77665C;
-    color: #77665C;
+    border-color: #183746;
+    color: #183746;
   }
 
 }
@@ -156,14 +156,14 @@
 /* 10. SCROLL INDICATOR */
 
 .homepage .hero-world__scroll {
-  color: #786B62;
+  color: #71808A;
 }
 
 .homepage .hero-world__scroll > span {
   background: linear-gradient(
     90deg,
-    rgba(120, 107, 98, 0.18),
-    rgba(120, 107, 98, 0.85)
+    rgba(113, 128, 138, 0.18),
+    rgba(49, 85, 101, 0.85)
   );
 }
 
@@ -196,12 +196,12 @@
     background-image:
       linear-gradient(
         90deg,
-        rgba(248, 245, 240, 0.90),
-        rgba(248, 245, 240, 0.48)
+        rgba(247, 249, 250, 0.90),
+        rgba(247, 249, 250, 0.48)
       ),
       linear-gradient(
         0deg,
-        rgba(226, 216, 205, 0.18),
+        rgba(216, 224, 227, 0.18),
         transparent 70%
       ),
       url("../images/hero-world.jpg");
@@ -215,7 +215,7 @@
     max-width: 520px;
     padding: 28px 22px;
 
-    background: rgba(255, 253, 250, 0.76);
+    background: rgba(255, 255, 255, 0.82);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
   }
