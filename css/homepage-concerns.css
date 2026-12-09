@@ -1,20 +1,20 @@
 
 /* =========================================================
    CURATED WITH CARE BY M.
-   SKIN CONCERNS — WARM EDITORIAL REDESIGN
+   SKIN CONCERNS — WHITE & MEDITERRANEAN BLUE
    ========================================================= */
 
 .homepage .concern-edit {
   position: relative;
   padding: 110px clamp(22px, 7vw, 100px) 125px;
-  background: #F8F5F0;
-  color: #66574F;
+  background: #FFFFFF;
+  color: #183746;
 }
 
 .homepage .concern-edit::before {
   background: linear-gradient(
     to bottom,
-    #C9B6A8,
+    #C7D8DE,
     transparent
   );
 }
@@ -26,22 +26,22 @@
 }
 
 .homepage .concern-edit-heading .eyebrow {
-  color: #A18B7F;
+  color: #71808A;
   letter-spacing: 0.22em;
 }
 
 .homepage .concern-edit-heading h2 {
-  color: #65544B;
+  color: #183746;
   font-weight: 400;
   font-size: clamp(45px, 6vw, 76px);
 }
 
 .homepage .concern-edit-heading h2 em {
-  color: #AD8984;
+  color: #718F9D;
 }
 
 .homepage .concern-edit-heading p {
-  color: #897A70;
+  color: #71808A;
   max-width: 460px;
   line-height: 1.9;
 }
@@ -58,8 +58,8 @@
 .homepage .concern-editorial-card {
   min-height: clamp(340px, 36vw, 465px);
   border-radius: 3px;
-  background-color: #DED4CA;
-  box-shadow: 0 15px 40px rgba(90, 72, 60, 0.09);
+  background-color: #DCE7EA;
+  box-shadow: 0 15px 40px rgba(24, 55, 70, 0.08);
 }
 
 /* IMAGE TREATMENT */
@@ -71,14 +71,14 @@
     filter 1s ease;
 }
 
-/* SOFTER WARM OVERLAY */
+/* SOFT BLUE OVERLAY */
 
 .homepage .concern-editorial-overlay {
   background: linear-gradient(
     to top,
-    rgba(54, 43, 37, 0.66) 0%,
-    rgba(75, 61, 52, 0.25) 42%,
-    rgba(75, 61, 52, 0.02) 100%
+    rgba(16, 42, 54, 0.68) 0%,
+    rgba(24, 55, 70, 0.25) 42%,
+    rgba(24, 55, 70, 0.02) 100%
   );
 
   color: #FFFFFF;
@@ -91,7 +91,7 @@
 }
 
 .homepage .concern-editorial-overlay > span:first-child::after {
-  background: #DCC7B8;
+  background: #C7D8DE;
 }
 
 .homepage .concern-editorial-overlay h3 {
@@ -107,7 +107,7 @@
 }
 
 .homepage .concern-editorial-overlay .concern-discover::after {
-  color: #E5CDBB;
+  color: #D8E5E9;
 }
 
 /* DELICATE INNER FRAME */
