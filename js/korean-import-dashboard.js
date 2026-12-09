@@ -600,6 +600,55 @@
 
     root.append(heading, status, refresh);
 
+   
+    const discoverTest = createElement(
+      "button",
+      "ki-refresh",
+      "Test Image Discovery — IMP-0012"
+    );
+
+    discoverTest.type = "button";
+
+    discoverTest.addEventListener("click", async () => {
+      discoverTest.disabled = true;
+      status.textContent = "Searching for the Anua product image…";
+
+      try {
+        const { data, error } = await supabaseClient.functions.invoke(
+          "discover-product-images",
+          {
+            body: {
+              catalogue_code: "IMP-0012"
+            }
+          }
+        );
+
+        if (error) {
+          let message = error.message;
+
+          if (error.context?.json) {
+            try {
+              const details = await error.context.json();
+              message = details.error || JSON.stringify(details);
+            } catch (_) {}
+          }
+
+          throw new Error(message);
+        }
+
+        status.textContent = data.success
+          ? "Image candidate saved for IMP-0012. Check the candidate table."
+          : "Response: " + JSON.stringify(data);
+
+      } catch (error) {
+        status.textContent = "Image discovery failed: " + error.message;
+      } finally {
+        discoverTest.disabled = false;
+      }
+    });
+
+    root.appendChild(discoverTest);
+
     VIEWS.forEach((view) => {
       const panel = createElement("section", "ki-panel");
       panel.dataset.view = view.name;
