@@ -1,0 +1,155 @@
+/* =========================================================
+   CURATED WITH CARE BY M.
+   GIFT COLLECTION — EDITORIAL REDESIGN
+   ========================================================= */
+
+.homepage .gift-section {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  min-height: 640px;
+  overflow: hidden;
+  background: #F8F6F2;
+}
+
+.homepage .gift-image {
+  min-height: 640px;
+  background-position: center;
+  background-size: cover;
+  transition: transform 1.2s ease;
+}
+
+.homepage .gift-section:hover .gift-image {
+  transform: scale(1.025);
+}
+
+.homepage .gift-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(45px, 7vw, 110px);
+  background: #F8F6F2;
+  color: #263D46;
+}
+
+.homepage .gift-content::before {
+  top: 34px;
+  right: 34px;
+  bottom: 34px;
+  left: 34px;
+  border: 1px solid rgba(38, 61, 70, 0.14);
+}
+
+.homepage .gift-content .eyebrow {
+  margin-bottom: 25px;
+  color: #8A8178;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+}
+
+.homepage .gift-content h2 {
+  max-width: 470px;
+  margin-bottom: 25px;
+  color: #183746;
+  font-size: clamp(48px, 5.2vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.homepage .gift-content h2 em {
+  color: #9B817B;
+  font-weight: 400;
+}
+
+.homepage .gift-content p {
+  max-width: 390px;
+  margin-bottom: 35px;
+  color: #77736E;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.homepage .gift-content a,
+.homepage .gift-content .primary-button {
+  min-height: 48px;
+  padding: 0 25px;
+  border: 1px solid #183746;
+  background: #183746;
+  color: #FFFFFF;
+  font-size: 9px;
+  letter-spacing: 0.17em;
+  transition: all 0.35s ease;
+}
+
+.homepage .gift-content a:hover,
+.homepage .gift-content .primary-button:hover {
+  background: transparent;
+  color: #183746;
+  transform: translateY(-2px);
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .homepage .gift-section {
+    grid-template-columns: 1fr 1fr;
+    min-height: 540px;
+  }
+
+  .homepage .gift-image {
+    min-height: 540px;
+  }
+
+  .homepage .gift-content {
+    padding: 55px 38px;
+  }
+
+  .homepage .gift-content::before {
+    top: 20px;
+    right: 20px;
+    bottom: 20px;
+    left: 20px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .homepage .gift-section {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .homepage .gift-image {
+    min-height: 360px;
+  }
+
+  .homepage .gift-content {
+    min-height: 420px;
+    padding: 65px 38px;
+  }
+
+  .homepage .gift-content h2 {
+    font-size: clamp(48px, 12vw, 64px);
+  }
+
+  .homepage .gift-content::before {
+    top: 18px;
+    right: 18px;
+    bottom: 18px;
+    left: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage .gift-image,
+  .homepage .gift-content a {
+    transition: none;
+  }
+
+  .homepage .gift-section:hover .gift-image {
+    transform: none;
+  }
+}
