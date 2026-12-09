@@ -1,0 +1,134 @@
+
+/* =========================================================
+   CURATED WITH CARE BY M.
+   FOOTER — EDITORIAL LUXURY REDESIGN
+   ========================================================= */
+
+footer#about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px 60px;
+  padding: 75px clamp(28px, 8vw, 120px) 28px;
+  border-top: 1px solid #E8E3DE;
+  background: #FFFFFF;
+  color: #183746;
+  text-align: left;
+}
+
+footer#about .footer-brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: fit-content;
+  text-decoration: none;
+}
+
+footer#about .footer-brand .brand-script {
+  color: #183746;
+  font-family: var(--home-serif);
+  font-size: clamp(29px, 3vw, 40px);
+  line-height: 1.1;
+}
+
+footer#about .footer-brand .brand-by {
+  margin-top: 5px;
+  color: #A58B83;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+}
+
+footer#about > p {
+  align-self: center;
+  justify-self: end;
+  margin: 0;
+  color: #77736E;
+  font-family: var(--home-sans);
+  font-size: 12px;
+  line-height: 2;
+  text-align: right;
+}
+
+footer#about .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px 34px;
+  padding: 28px 0;
+  border-top: 1px solid #EEEAE5;
+  border-bottom: 1px solid #EEEAE5;
+  grid-column: 1 / -1;
+}
+
+footer#about .footer-links a {
+  color: #52666C;
+  font-family: var(--home-sans);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+footer#about .footer-links a:hover {
+  color: #A58B83;
+}
+
+footer#about .footer-links .instagram-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+footer#about .footer-links .instagram-link svg {
+  width: 19px;
+  height: 19px;
+}
+
+footer#about .copyright {
+  grid-column: 1 / -1;
+  color: #9A938C;
+  font-family: var(--home-sans);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  footer#about {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 55px 25px 25px;
+    text-align: center;
+  }
+
+  footer#about .footer-brand {
+    align-items: center;
+    justify-self: center;
+  }
+
+  footer#about > p {
+    justify-self: center;
+    text-align: center;
+  }
+
+  footer#about .footer-links {
+    justify-content: center;
+    gap: 18px 22px;
+    padding: 25px 0;
+  }
+
+  footer#about .copyright {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  footer#about .footer-links a {
+    transition: none;
+  }
+}
