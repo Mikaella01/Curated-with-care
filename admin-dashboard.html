@@ -221,6 +221,34 @@
       .product-row {
         align-items: flex-start;
       }
+      .admin-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.orders-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid #48243D;
+  color: #48243D;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.orders-link:hover {
+  background: #48243D;
+  color: #FFFFFF;
+}
+
+@media (max-width: 600px) {
+  .admin-header-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
     }
   </style>
 
