@@ -667,3 +667,11 @@ body {
   color: #183746;
   background: #fff;
 }
+
+#otherCityArea[hidden] {
+  display: none !important;
+}
+
+#otherCityArea {
+  margin-top: 15px;
+}
