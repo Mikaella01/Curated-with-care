@@ -1,22 +1,18 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Checkout | Curated with Care by M.</title>
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/basket.css">
   <link rel="stylesheet" href="css/checkout.css">
   <link rel="stylesheet" href="css/integration-polish.css">
-  
 </head>
 
 <body>
-
   <main class="checkout-page">
 
     <div class="checkout-heading">
@@ -29,193 +25,110 @@
 
       <form class="checkout-form" id="checkoutForm">
 
-        <!-- CONTACT INFORMATION -->
-
         <section class="checkout-section">
-
           <h2>Contact Information</h2>
-
           <p class="checkout-section-intro">
             Where we can reach you about your order.
           </p>
 
           <label for="email">Email Address</label>
-          <input
-            type="email"
-            id="email"
-            autocomplete="email"
-            required
-            placeholder="Your email address"
-          >
-
+          <input type="email" id="email" autocomplete="email"
+            required placeholder="Your email address">
         </section>
 
-        <!-- DELIVERY INFORMATION -->
-
         <section class="checkout-section">
-
           <h2>Delivery Information</h2>
 
           <div class="checkout-row">
-
             <div>
               <label for="firstName">First Name</label>
-              <input
-                type="text"
-                id="firstName"
-                autocomplete="given-name"
-                required
-              >
+              <input type="text" id="firstName"
+                autocomplete="given-name" required>
             </div>
 
             <div>
               <label for="lastName">Last Name</label>
-              <input
-                type="text"
-                id="lastName"
-                autocomplete="family-name"
-                required
-              >
+              <input type="text" id="lastName"
+                autocomplete="family-name" required>
             </div>
-
           </div>
 
           <label for="address">Street Address</label>
-          <input
-            type="text"
-            id="address"
-            autocomplete="street-address"
-            required
-          >
+          <input type="text" id="address"
+            autocomplete="street-address" required>
 
           <label for="apartment">Apartment / Suite (Optional)</label>
-          <input
-            type="text"
-            id="apartment"
-            autocomplete="address-line2"
-          >
+          <input type="text" id="apartment"
+            autocomplete="address-line2">
 
           <div class="checkout-row">
-
             <div>
               <label for="city">City</label>
-              <input
-                type="text"
-                id="city"
-                autocomplete="address-level2"
-                required
-              >
+              <input type="text" id="city"
+                autocomplete="address-level2" required>
             </div>
 
             <div>
               <label for="postcode">Postcode</label>
-              <input
-                type="text"
-                id="postcode"
-                autocomplete="postal-code"
-                required
-              >
+              <input type="text" id="postcode"
+                autocomplete="postal-code" required>
             </div>
-
           </div>
 
           <label for="country">Country</label>
-          <input
-            type="text"
-            id="country"
-            autocomplete="country-name"
-            required
-          >
-
+          <input type="text" id="country"
+            autocomplete="country-name" value="Cyprus" required>
         </section>
 
-        <!-- GIFT OPTION -->
-
         <section class="checkout-section">
-
           <h2>A Thoughtful Gift</h2>
 
           <div class="gift-option">
-
             <div class="gift-checkbox-row">
-
-              <input
-                type="checkbox"
-                id="isGift"
-              >
-
-              <label for="isGift">
-                This order is a gift
-              </label>
-
+              <input type="checkbox" id="isGift">
+              <label for="isGift">This order is a gift</label>
             </div>
 
             <p class="gift-description">
-              Make someone's day a little more special with
-              a personal message.
+              Make someone's day a little more special with a personal message.
             </p>
 
             <div class="gift-message-area" id="giftMessageArea">
-
-              <label for="giftMessage">
-                Your Personal Message
-              </label>
-
-              <textarea
-                id="giftMessage"
-                maxlength="250"
-                placeholder="Write a little note for someone special..."
-              ></textarea>
-
+              <label for="giftMessage">Your Personal Message</label>
+              <textarea id="giftMessage" maxlength="250"
+                placeholder="Write a little note for someone special..."></textarea>
               <p class="gift-message-hint">
                 Your message can contain up to 250 characters.
               </p>
-
             </div>
-
           </div>
-
         </section>
 
-        <!-- DELIVERY METHOD -->
-
         <section class="checkout-section">
-
           <h2>Delivery Method</h2>
-
-          <div class="checkout-note">
-            Delivery options and costs will be confirmed
-            when the ordering system is connected.
+          <div class="checkout-note" id="deliveryNote">
+            Delivery is €4.50 for orders below €50.
+            Orders of €50 or more qualify for free delivery.
           </div>
-
         </section>
 
-        <!-- PAYMENT -->
-
         <section class="checkout-section">
-
           <h2>Payment</h2>
-
           <div class="checkout-note">
-            Secure payment options will become available
-            once a payment provider is connected.
-            No payment is collected on this demonstration checkout.
+            Secure payment setup is currently in progress.
+            No payment or order will be submitted from this preview.
           </div>
-
         </section>
 
         <button type="submit" class="checkout-button">
-          CONTINUE TO ORDER CONFIRMATION
+          PAYMENT SETUP IN PROGRESS
         </button>
 
-        <p class="checkout-message" id="checkoutMessage"></p>
+        <p class="checkout-message" id="checkoutMessage" role="status"></p>
 
       </form>
 
-      <!-- ORDER SUMMARY -->
-
       <aside class="order-summary">
-
         <h2>Your Order</h2>
 
         <div id="checkoutItems"></div>
@@ -229,11 +142,11 @@
 
           <div class="checkout-total-line">
             <span>Delivery</span>
-            <span>Calculated later</span>
+            <span id="checkoutDelivery">€0.00</span>
           </div>
 
           <div class="checkout-total-line checkout-grand-total">
-            <span>Order Subtotal</span>
+            <span>Total</span>
             <span id="checkoutTotal">€0.00</span>
           </div>
 
@@ -246,101 +159,102 @@
         <p class="checkout-footer-note">
           Thoughtfully chosen. Beautifully given.
         </p>
-
       </aside>
 
     </div>
-
   </main>
 
   <script>
+    "use strict";
 
     const checkoutItems = document.getElementById("checkoutItems");
     const checkoutSubtotal = document.getElementById("checkoutSubtotal");
+    const checkoutDelivery = document.getElementById("checkoutDelivery");
     const checkoutTotal = document.getElementById("checkoutTotal");
     const checkoutForm = document.getElementById("checkoutForm");
+    const checkoutButton = checkoutForm.querySelector('button[type="submit"]');
+    const checkoutMessage = document.getElementById("checkoutMessage");
 
     const isGift = document.getElementById("isGift");
     const giftMessageArea = document.getElementById("giftMessageArea");
     const giftMessage = document.getElementById("giftMessage");
 
+    const FREE_DELIVERY_THRESHOLD = 50;
+    const DELIVERY_FEE = 4.50;
+
     let cart = [];
 
     try {
-
-      cart = JSON.parse(
-        localStorage.getItem("curatedCart") || "[]"
-      );
+      cart = JSON.parse(localStorage.getItem("curatedCart") || "[]");
 
       if (!Array.isArray(cart)) {
         cart = [];
       }
-
     } catch (error) {
       cart = [];
     }
 
-    // GIFT MESSAGE DISPLAY
+    function money(value) {
+      return "€" + Number(value).toFixed(2);
+    }
 
-    isGift.addEventListener("change", function() {
+    function getSubtotal() {
+      return cart.reduce((sum, product) => {
+        const price = Math.max(0, Number(product.price) || 0);
+        const quantity = Math.max(0, Number(product.quantity) || 0);
+        return sum + price * quantity;
+      }, 0);
+    }
 
-      if (isGift.checked) {
-        giftMessageArea.classList.add("visible");
-      } else {
-        giftMessageArea.classList.remove("visible");
+    function getDelivery(subtotal) {
+      return subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+    }
+
+    isGift.addEventListener("change", function () {
+      giftMessageArea.classList.toggle("visible", isGift.checked);
+
+      if (!isGift.checked) {
         giftMessage.value = "";
       }
-
     });
 
-    // DISPLAY ORDER
-
     function displayCheckout() {
-
-      checkoutItems.innerHTML = "";
-
-      let subtotal = 0;
+      checkoutItems.replaceChildren();
 
       if (cart.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "checkout-empty";
+        empty.textContent = "Your shopping bag is currently empty.";
 
-        checkoutItems.innerHTML = `
-          <p class="checkout-empty">
-            Your shopping bag is currently empty.
-            <a href="shop.html">Explore the collection</a>.
-          </p>
-        `;
+        const link = document.createElement("a");
+        link.href = "shop.html";
+        link.textContent = " Explore the collection";
+
+        empty.appendChild(link);
+        checkoutItems.appendChild(empty);
 
         checkoutForm.style.display = "none";
-
-        checkoutSubtotal.textContent = "€0.00";
-        checkoutTotal.textContent = "€0.00";
-
+        checkoutSubtotal.textContent = money(0);
+        checkoutDelivery.textContent = money(0);
+        checkoutTotal.textContent = money(0);
         return;
       }
 
+      checkoutForm.style.display = "";
+
       cart.forEach(product => {
-
-        const quantity = Math.max(
-          0,
-          Number(product.quantity) || 0
-        );
-
-        const price = Math.max(
-          0,
-          Number(product.price) || 0
-        );
-
-        const itemTotal = price * quantity;
-
-        subtotal += itemTotal;
+        const quantity = Math.max(0, Number(product.quantity) || 0);
+        const price = Math.max(0, Number(product.price) || 0);
 
         const item = document.createElement("div");
         item.className = "checkout-product";
 
-        const image = document.createElement("img");
-
-        image.src = product.image || "";
-        image.alt = product.name || "Beauty product";
+        if (product.image) {
+          const image = document.createElement("img");
+          image.src = product.image;
+          image.alt = product.name || "Beauty product";
+          item.appendChild(image);
+        }
 
         const info = document.createElement("div");
         info.className = "checkout-product-info";
@@ -353,30 +267,47 @@
         name.className = "product-name";
         name.textContent = product.name || "Beauty product";
 
+        const variant = document.createElement("p");
+        variant.textContent =
+          product.variantName || product.size || "";
+
         const quantityText = document.createElement("p");
         quantityText.textContent = "Quantity: " + quantity;
 
         const priceText = document.createElement("p");
-        priceText.textContent = "€" + itemTotal.toFixed(2);
+        priceText.textContent = money(price * quantity);
 
-        info.append(brand, name, quantityText, priceText);
-        item.append(image, info);
+        info.append(brand, name);
 
+        if (variant.textContent) {
+          info.appendChild(variant);
+        }
+
+        info.append(quantityText, priceText);
+        item.appendChild(info);
         checkoutItems.appendChild(item);
-
       });
 
-      checkoutSubtotal.textContent = "€" + subtotal.toFixed(2);
-      checkoutTotal.textContent = "€" + subtotal.toFixed(2);
+      const subtotal = getSubtotal();
+      const delivery = getDelivery(subtotal);
+      const total = subtotal + delivery;
 
+      checkoutSubtotal.textContent = money(subtotal);
+      checkoutDelivery.textContent =
+        delivery === 0 ? "FREE" : money(delivery);
+      checkoutTotal.textContent = money(total);
+
+      document.getElementById("deliveryNote").textContent =
+        delivery === 0
+          ? "Your order qualifies for free delivery."
+          : "Delivery is €4.50. Add " +
+            money(FREE_DELIVERY_THRESHOLD - subtotal) +
+            " more to qualify for free delivery.";
     }
 
     displayCheckout();
 
-    // SUBMIT ORDER
-
-    checkoutForm.addEventListener("submit", function(event) {
-
+    checkoutForm.addEventListener("submit", function (event) {
       event.preventDefault();
 
       if (!checkoutForm.reportValidity()) {
@@ -384,102 +315,19 @@
       }
 
       if (cart.length === 0) {
+        checkoutMessage.textContent =
+          "Your shopping bag is empty.";
         return;
       }
 
-      // Generate demonstration order reference
+      checkoutMessage.textContent =
+        "Checkout is currently in preview mode. Payment setup must be completed before orders can be placed.";
 
-      const year = new Date().getFullYear();
-
-      const sequenceKey = "curatedOrderSequence-" + year;
-
-      const previousNumber = Number(
-        localStorage.getItem(sequenceKey) || 0
-      );
-
-      const nextNumber = previousNumber + 1;
-
-      localStorage.setItem(
-        sequenceKey,
-        String(nextNumber)
-      );
-
-      const orderNumber =
-        "CCM-" + year + "-" +
-        String(nextNumber).padStart(5, "0");
-
-      // Prepare customer details
-
-      const customer = {
-
-        email: document.getElementById("email").value.trim(),
-
-        firstName: document.getElementById("firstName").value.trim(),
-
-        lastName: document.getElementById("lastName").value.trim(),
-
-        address: document.getElementById("address").value.trim(),
-
-        apartment: document.getElementById("apartment").value.trim(),
-
-        city: document.getElementById("city").value.trim(),
-
-        postcode: document.getElementById("postcode").value.trim(),
-
-        country: document.getElementById("country").value.trim()
-
-      };
-
-      // Prepare demonstration order
-
-      const order = {
-
-        orderNumber: orderNumber,
-
-        customerName: customer.firstName,
-
-        customer: customer,
-
-        items: cart.map(product => ({
-
-          id: product.id,
-          name: product.name,
-          brandName: product.brandName || product.brand || "",
-          image: product.image,
-          price: Number(product.price),
-          quantity: Number(product.quantity)
-
-        })),
-
-        subtotal: cart.reduce((sum, product) => {
-
-          return sum + (
-            Number(product.price) *
-            Number(product.quantity)
-          );
-
-        }, 0),
-
-        isGift: isGift.checked,
-
-        giftMessage: isGift.checked
-          ? giftMessage.value.trim()
-          : "",
-
-        date: new Date().toLocaleDateString()
-
-      };
-
-      localStorage.setItem(
-        "curatedDemoOrder",
-        JSON.stringify(order)
-      );
-
-      window.location.href = "order-confirmation.html";
-
+      checkoutMessage.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
     });
-
   </script>
-
 </body>
 </html>
