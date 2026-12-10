@@ -1,87 +1,136 @@
-/* HOMEPAGE HERO — WHITE, BLUSH & ROYAL PLUM */
+
+/* =========================================================
+   HERO — LUXURY BLUSH, CHAMPAGNE & ROYAL PLUM
+========================================================= */
+
 .homepage .hero-world {
   position: relative;
   isolation: isolate;
-  min-height: min(850px,max(680px,88svh));
-  padding: clamp(100px,13vw,165px) clamp(22px,8vw,125px);
-  background: #FFFFFF;
-  color: var(--home-plum);
+  display: flex;
+  align-items: center;
+  min-height: min(850px, max(680px, 88svh));
+  padding: clamp(100px, 12vw, 150px) clamp(22px, 8vw, 125px);
+  overflow: hidden;
+  background: #FBF6F7;
+  color: #48243D;
 }
+
 .homepage .hero-world__background {
   position: absolute;
   z-index: 0;
   inset: -2%;
   pointer-events: none;
-  background-color: #FBF8F9;
+  background-color: #FBF6F7;
   background-image:
-    linear-gradient(90deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.88) 35%,rgba(255,255,255,.36) 70%,rgba(255,255,255,.08) 100%),
-    linear-gradient(0deg,rgba(232,201,185,.16),transparent 65%),
+    linear-gradient(
+      90deg,
+      rgba(251,246,247,.98) 0%,
+      rgba(251,246,247,.94) 30%,
+      rgba(251,246,247,.62) 49%,
+      rgba(251,246,247,.08) 75%,
+      transparent 100%
+    ),
+    linear-gradient(0deg, rgba(72,36,61,.08), transparent 45%),
     url("../images/hero-world.png");
   background-size: cover;
-  background-position: 70% center;
+  background-position: center right;
   background-repeat: no-repeat;
   animation: cwcHeroBackground 32s ease-in-out infinite alternate;
 }
+
 .homepage .hero-world__light {
   position: absolute;
   z-index: 1;
-  top: 5%;
-  right: -12%;
-  width: 65%;
+  top: 4%;
+  right: -10%;
+  width: 60%;
   height: 90%;
   pointer-events: none;
-  background: radial-gradient(ellipse at center,rgba(255,255,255,.62),rgba(232,201,185,.12) 42%,transparent 72%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255,255,255,.55),
+    rgba(232,201,185,.15) 45%,
+    transparent 72%
+  );
   filter: blur(35px);
   opacity: .7;
 }
+
 .homepage .hero-world__mist {
   position: absolute;
   z-index: 1;
   inset: 20% -10% 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at 75% 65%,rgba(232,201,185,.16),transparent 60%);
+  background: radial-gradient(
+    ellipse at 75% 65%,
+    rgba(232,201,185,.18),
+    transparent 60%
+  );
   filter: blur(45px);
   opacity: .55;
 }
-.homepage .hero-world__liquid,.homepage .hero-world__objects { display: none; }
+
+.homepage .hero-world__liquid,
+.homepage .hero-world__objects {
+  display: none;
+}
+
 .homepage .hero-world::after {
   position: absolute;
   z-index: 1;
   inset: 0;
-  background: linear-gradient(90deg,rgba(255,255,255,.16),transparent 75%);
+  background: linear-gradient(
+    90deg,
+    rgba(251,246,247,.12),
+    transparent 65%
+  );
   content: "";
   pointer-events: none;
 }
+
+/* TEXT — NO GLASS PANEL */
+
 .homepage .hero-world__content {
   position: relative;
   z-index: 5;
-  width: min(690px,72%);
+  width: min(660px, 53%);
   margin: 0;
-  padding: clamp(28px,4vw,52px);
-  background: rgba(255,255,255,.78);
-  border: 1px solid rgba(255,255,255,.92);
-  backdrop-filter: blur(13px);
-  -webkit-backdrop-filter: blur(13px);
-  box-shadow: 0 25px 65px rgba(72,36,61,.08);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   text-align: left;
   animation: cwcHeroContentReveal 1.2s cubic-bezier(.2,.7,.2,1) .15s both;
 }
+
 .homepage .hero-world__eyebrow {
+  display: block;
   margin-bottom: 27px;
-  color: #8B6B7E;
+  color: #987384;
   font-size: 9px;
+  font-weight: 500;
   letter-spacing: .23em;
 }
+
 .homepage .hero-world__content h1 {
   max-width: 650px;
   margin: 0 0 26px;
-  color: var(--home-plum);
-  font-size: clamp(60px,7.8vw,105px);
+  color: #48243D;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(60px, 7.4vw, 100px);
+  font-weight: 400;
   line-height: .96;
-  letter-spacing: -.05em;
+  letter-spacing: -.045em;
   text-wrap: balance;
 }
-.homepage .hero-world__content h1 em { color: #A56F88; font-weight: 400; }
+
+.homepage .hero-world__content h1 em {
+  color: #A56F88;
+  font-weight: 400;
+}
+
 .homepage .hero-world__content p {
   max-width: 420px;
   margin: 0 0 34px;
@@ -90,6 +139,7 @@
   font-size: 13px;
   line-height: 2;
 }
+
 .homepage .hero-world__button {
   display: inline-flex;
   min-height: 55px;
@@ -97,8 +147,8 @@
   justify-content: center;
   gap: 15px;
   padding: 0 29px;
-  border: 1px solid var(--home-plum);
-  background: var(--home-plum);
+  border: 1px solid #48243D;
+  background: #48243D;
   color: #FFFFFF;
   font-family: var(--home-sans);
   font-size: 9px;
@@ -106,12 +156,17 @@
   letter-spacing: .17em;
   text-align: center;
   text-transform: uppercase;
-  transition: background var(--home-transition),color var(--home-transition),transform var(--home-transition);
+  transition: background .35s ease, color .35s ease, transform .35s ease;
 }
-.homepage .hero-world__button span { font-size: 17px; transition: transform .35s ease; }
+
+.homepage .hero-world__button span {
+  font-size: 17px;
+  transition: transform .35s ease;
+}
+
 .homepage .hero-world__scroll {
   position: absolute;
-  left: clamp(22px,8vw,125px);
+  left: clamp(22px, 8vw, 125px);
   bottom: 32px;
   z-index: 5;
   display: flex;
@@ -119,14 +174,20 @@
   gap: 13px;
   color: #806F79;
 }
+
 .homepage .hero-world__scroll > span {
   display: block;
   width: 42px;
   height: 1px;
-  background: linear-gradient(90deg,rgba(72,36,61,.18),rgba(72,36,61,.8));
+  background: linear-gradient(
+    90deg,
+    rgba(72,36,61,.18),
+    rgba(72,36,61,.8)
+  );
   transform-origin: left;
   animation: cwcScrollLine 2.2s ease-in-out infinite;
 }
+
 .homepage .hero-world__scroll small {
   font-family: var(--home-sans);
   font-size: 8px;
@@ -134,30 +195,120 @@
   letter-spacing: .2em;
   text-transform: uppercase;
 }
+
 @media (hover:hover) and (pointer:fine) {
-  .homepage .hero-world__button:hover { transform: translateY(-3px); background: transparent; color: var(--home-plum); }
-  .homepage .hero-world__button:hover span { transform: translate(3px,-2px); }
+  .homepage .hero-world__button:hover {
+    transform: translateY(-3px);
+    background: transparent;
+    color: #48243D;
+  }
+
+  .homepage .hero-world__button:hover span {
+    transform: translate(3px,-2px);
+  }
 }
+
+/* TABLET */
+
 @media (max-width:900px) {
-  .homepage .hero-world { padding-right: 35px; padding-left: 35px; }
-  .homepage .hero-world__content { width: min(650px,86%); }
+  .homepage .hero-world {
+    padding-right: 35px;
+    padding-left: 35px;
+  }
+
+  .homepage .hero-world__content {
+    width: 58%;
+  }
+
+  .homepage .hero-world__background {
+    background-position: 62% center;
+  }
 }
+
+/* MOBILE */
+
 @media (max-width:650px) {
-  .homepage .hero-world { min-height: 690px; min-height: 88svh; padding: 85px 20px 100px; }
-  .homepage .hero-world__background { inset: 0; background-position: 62% center; }
-  .homepage .hero-world__content { width: 100%; max-width: 520px; padding: 27px 22px; background: rgba(255,255,255,.84); }
-  .homepage .hero-world__eyebrow { font-size: 8px; letter-spacing: .14em; margin-bottom: 19px; }
-  .homepage .hero-world__content h1 { font-size: clamp(47px,10.8vw,70px); line-height: .99; }
-  .homepage .hero-world__content p { font-size: 12px; line-height: 1.85; }
-  .homepage .hero-world__button { min-height: 49px; padding: 0 18px; font-size: 8px; }
-  .homepage .hero-world__scroll { left: 20px; bottom: 24px; }
+  .homepage .hero-world {
+    min-height: 690px;
+    min-height: 88svh;
+    padding: 85px 22px 100px;
+    align-items: center;
+  }
+
+  .homepage .hero-world__background {
+    inset: 0;
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(251,246,247,.94) 0%,
+        rgba(251,246,247,.82) 48%,
+        rgba(251,246,247,.30) 100%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(72,36,61,.08),
+        transparent 55%
+      ),
+      url("../images/hero-world.png");
+    background-position: 62% center;
+  }
+
+  .homepage .hero-world__content {
+    width: 100%;
+    max-width: 500px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .homepage .hero-world__eyebrow {
+    max-width: 310px;
+    margin-bottom: 19px;
+    font-size: 8px;
+    letter-spacing: .14em;
+  }
+
+  .homepage .hero-world__content h1 {
+    font-size: clamp(47px, 10.8vw, 70px);
+    line-height: .99;
+  }
+
+  .homepage .hero-world__content p {
+    max-width: 350px;
+    font-size: 12px;
+    line-height: 1.85;
+  }
+
+  .homepage .hero-world__button {
+    min-height: 49px;
+    padding: 0 18px;
+    font-size: 8px;
+  }
+
+  .homepage .hero-world__scroll {
+    left: 22px;
+    bottom: 24px;
+  }
 }
+
 @media (max-width:380px) {
-  .homepage .hero-world { padding-right: 17px; padding-left: 17px; }
-  .homepage .hero-world__content { padding: 22px 17px; }
-  .homepage .hero-world__content h1 { font-size: 44px; }
+  .homepage .hero-world {
+    padding-right: 17px;
+    padding-left: 17px;
+  }
+
+  .homepage .hero-world__content h1 {
+    font-size: 44px;
+  }
 }
+
 @media (prefers-reduced-motion:reduce) {
-  .homepage .hero-world__background,.homepage .hero-world__content,.homepage .hero-world__light,
-  .homepage .hero-world__mist,.homepage .hero-world__scroll > span { animation: none !important; }
+  .homepage .hero-world__background,
+  .homepage .hero-world__content,
+  .homepage .hero-world__light,
+  .homepage .hero-world__mist,
+  .homepage .hero-world__scroll > span {
+    animation: none !important;
+  }
 }
