@@ -166,3 +166,57 @@
     font-size: 13px;
   }
 }
+
+/* ANNOUNCEMENT BAR — PLUM & CHAMPAGNE */
+.announcement {
+  background: #291522;
+  color: #E8D5B6;
+  padding: 10px 12px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* LUXURY HEADER FINISH */
+.header {
+  background: rgba(255,255,255,.98);
+  border-bottom: 1px solid rgba(198,163,107,.35);
+  box-shadow: 0 4px 20px rgba(41,21,34,.045);
+}
+
+/* NAVIGATION */
+.header nav a {
+  color: #48243D;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.header nav a:not(.instagram-link)::after {
+  background: #C6A36B;
+}
+
+/* LANGUAGE SELECTOR */
+.language-switcher button {
+  color: #48243D;
+  transition: color .2s ease;
+}
+
+.language-switcher button:hover {
+  color: #C6A36B;
+}
+
+/* SHOPPING BAG */
+.bag-button {
+  border-color: #C6A36B;
+  color: #48243D;
+  letter-spacing: 1.3px;
+}
+
+.bag-button:hover {
+  background: #48243D;
+  border-color: #48243D;
+  color: #FFFFFF;
+}
