@@ -631,3 +631,39 @@ body {
   }
 
 }
+
+
+/* CHECKOUT — REFINED CITY DROPDOWN */
+
+.checkout-form select {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 12px 42px 12px 15px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #183746;
+  background-color: #fff;
+  border: 1px solid #d8dfe2;
+  border-radius: 2px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23183746' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 14px;
+}
+
+.checkout-form select:focus {
+  outline: none;
+  border-color: #71808a;
+  box-shadow: 0 0 0 2px rgba(24, 55, 70, 0.08);
+}
+
+.checkout-form select option {
+  color: #183746;
+  background: #fff;
+}
