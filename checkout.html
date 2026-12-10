@@ -32,8 +32,13 @@
           </p>
 
           <label for="email">Email Address</label>
-          <input type="email" id="email" autocomplete="email"
-            required placeholder="Your email address">
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            required
+            placeholder="Your email address">
         </section>
 
         <section class="checkout-section">
@@ -42,42 +47,92 @@
           <div class="checkout-row">
             <div>
               <label for="firstName">First Name</label>
-              <input type="text" id="firstName"
-                autocomplete="given-name" required>
+              <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                autocomplete="given-name"
+                required>
             </div>
 
             <div>
               <label for="lastName">Last Name</label>
-              <input type="text" id="lastName"
-                autocomplete="family-name" required>
+              <input
+                type="text"
+                id="lastName"
+                name="lastName"
+                autocomplete="family-name"
+                required>
             </div>
           </div>
 
-          <label for="address">Street Address</label>
-          <input type="text" id="address"
-            autocomplete="street-address" required>
+          <label for="address">Street Address and House Number</label>
+          <input
+            type="text"
+            id="address"
+            name="address"
+            autocomplete="street-address"
+            placeholder="Street name and house number"
+            required>
 
-          <label for="apartment">Apartment / Suite (Optional)</label>
-          <input type="text" id="apartment"
-            autocomplete="address-line2">
+          <p class="checkout-section-intro">
+            Type your address freely. Address suggestions can be added later.
+          </p>
+
+          <label for="apartment">Apartment / Building (Optional)</label>
+          <input
+            type="text"
+            id="apartment"
+            name="apartment"
+            autocomplete="address-line2"
+            placeholder="Apartment, floor or building">
 
           <div class="checkout-row">
             <div>
-              <label for="city">City</label>
-              <input type="text" id="city"
-                autocomplete="address-level2" required>
+              <label for="city">City / Town</label>
+              <select
+                id="city"
+                name="city"
+                autocomplete="address-level2"
+                required>
+
+                <option value="">Select your city or town</option>
+                <option value="Nicosia">Nicosia</option>
+                <option value="Limassol">Limassol</option>
+                <option value="Larnaca">Larnaca</option>
+                <option value="Paphos">Paphos</option>
+                <option value="Famagusta">Famagusta</option>
+                <option value="Paralimni">Paralimni</option>
+                <option value="Ayia Napa">Ayia Napa</option>
+                <option value="Protaras">Protaras</option>
+                <option value="Polis">Polis</option>
+                <option value="Other">Other</option>
+
+              </select>
             </div>
 
             <div>
               <label for="postcode">Postcode</label>
-              <input type="text" id="postcode"
-                autocomplete="postal-code" required>
+              <input
+                type="text"
+                id="postcode"
+                name="postcode"
+                autocomplete="postal-code"
+                placeholder="Enter postcode"
+                required>
             </div>
           </div>
 
           <label for="country">Country</label>
-          <input type="text" id="country"
-            autocomplete="country-name" value="Cyprus" required>
+          <select
+            id="country"
+            name="country"
+            autocomplete="country-name"
+            required>
+
+            <option value="Cyprus" selected>Cyprus</option>
+
+          </select>
         </section>
 
         <section class="checkout-section">
@@ -95,8 +150,11 @@
 
             <div class="gift-message-area" id="giftMessageArea">
               <label for="giftMessage">Your Personal Message</label>
-              <textarea id="giftMessage" maxlength="250"
+              <textarea
+                id="giftMessage"
+                maxlength="250"
                 placeholder="Write a little note for someone special..."></textarea>
+
               <p class="gift-message-hint">
                 Your message can contain up to 250 characters.
               </p>
@@ -106,6 +164,7 @@
 
         <section class="checkout-section">
           <h2>Delivery Method</h2>
+
           <div class="checkout-note" id="deliveryNote">
             Delivery is €4.50 for orders below €50.
             Orders of €50 or more qualify for free delivery.
@@ -114,6 +173,7 @@
 
         <section class="checkout-section">
           <h2>Payment</h2>
+
           <div class="checkout-note">
             Secure payment setup is currently in progress.
             No payment or order will be submitted from this preview.
@@ -172,7 +232,6 @@
     const checkoutDelivery = document.getElementById("checkoutDelivery");
     const checkoutTotal = document.getElementById("checkoutTotal");
     const checkoutForm = document.getElementById("checkoutForm");
-    const checkoutButton = checkoutForm.querySelector('button[type="submit"]');
     const checkoutMessage = document.getElementById("checkoutMessage");
 
     const isGift = document.getElementById("isGift");
@@ -202,6 +261,7 @@
       return cart.reduce((sum, product) => {
         const price = Math.max(0, Number(product.price) || 0);
         const quantity = Math.max(0, Number(product.quantity) || 0);
+
         return sum + price * quantity;
       }, 0);
     }
@@ -234,9 +294,11 @@
         checkoutItems.appendChild(empty);
 
         checkoutForm.style.display = "none";
+
         checkoutSubtotal.textContent = money(0);
         checkoutDelivery.textContent = money(0);
         checkoutTotal.textContent = money(0);
+
         return;
       }
 
@@ -268,8 +330,7 @@
         name.textContent = product.name || "Beauty product";
 
         const variant = document.createElement("p");
-        variant.textContent =
-          product.variantName || product.size || "";
+        variant.textContent = product.variantName || product.size || "";
 
         const quantityText = document.createElement("p");
         quantityText.textContent = "Quantity: " + quantity;
@@ -293,8 +354,10 @@
       const total = subtotal + delivery;
 
       checkoutSubtotal.textContent = money(subtotal);
+
       checkoutDelivery.textContent =
         delivery === 0 ? "FREE" : money(delivery);
+
       checkoutTotal.textContent = money(total);
 
       document.getElementById("deliveryNote").textContent =
@@ -315,8 +378,7 @@
       }
 
       if (cart.length === 0) {
-        checkoutMessage.textContent =
-          "Your shopping bag is empty.";
+        checkoutMessage.textContent = "Your shopping bag is empty.";
         return;
       }
 
