@@ -25,7 +25,7 @@ const translations = {
     total: "Total"
   },
 
-  ΕΛ: {
+  el: {
     home: "Αρχική",
     shop: "Κατάστημα",
     collections: "Συλλογές",
