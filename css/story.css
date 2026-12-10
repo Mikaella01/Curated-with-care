@@ -1,0 +1,388 @@
+/* =========================================================
+   CURATED WITH CARE BY M.
+   STAGE 5 — OUR STORY
+   Pure white / royal plum / dusty rose
+   ========================================================= */
+
+.story-page {
+  background: #FFFFFF;
+  color: #352832;
+}
+
+.story-main {
+  width: 100%;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.story-page .header nav a[aria-current="page"] {
+  color: #48243D;
+  position: relative;
+}
+
+.story-page .header nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 1px;
+  background: #A56F88;
+}
+
+.story-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  min-height: 610px;
+  background: #FFFFFF;
+}
+
+.story-hero-copy {
+  align-self: center;
+  padding: clamp(55px, 7vw, 105px) clamp(30px, 7vw, 105px);
+}
+
+.story-eyebrow {
+  display: block;
+  margin-bottom: 20px;
+  color: #A56F88;
+  font-family: var(--body-font);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2.8px;
+  line-height: 1.8;
+}
+
+.story-hero h1 {
+  margin: 0 0 27px;
+  color: #48243D;
+  font-family: var(--heading-font);
+  font-size: clamp(54px, 6vw, 82px);
+  font-weight: 400;
+  letter-spacing: -1.7px;
+  line-height: .98;
+}
+
+.story-hero h1 em,
+.story-philosophy h2 em,
+.story-closing h2 em {
+  color: #A56F88;
+  font-style: italic;
+}
+
+.story-hero-copy p,
+.story-philosophy-copy p {
+  max-width: 470px;
+  margin: 0 0 17px;
+  color: #817780;
+  font-size: 11px;
+  line-height: 2.05;
+}
+
+.story-button,
+.story-outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 49px;
+  padding: 0 24px;
+  border: 1px solid #48243D;
+  font-family: var(--body-font);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-decoration: none;
+  transition: background .3s ease, color .3s ease, transform .3s ease;
+}
+
+.story-button {
+  margin-top: 18px;
+  background: #48243D;
+  color: #FFFFFF;
+}
+
+.story-button:hover {
+  background: #291522;
+  border-color: #291522;
+  transform: translateY(-2px);
+}
+
+.story-outline-button {
+  margin-top: 18px;
+  background: #FFFFFF;
+  color: #48243D;
+}
+
+.story-outline-button:hover {
+  background: #F8F1F5;
+  transform: translateY(-2px);
+}
+
+.story-hero-image {
+  min-height: 610px;
+  background-color: #F8F3F5;
+  background-image: url("../images/Website/our-story-editorial.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.story-values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 34px clamp(25px, 7vw, 100px);
+  background: #FBF8F9;
+  border-top: 1px solid rgba(72,36,61,.06);
+  border-bottom: 1px solid rgba(72,36,61,.06);
+}
+
+.story-value {
+  padding: 10px 28px;
+  text-align: center;
+}
+
+.story-value + .story-value {
+  border-left: 1px solid rgba(72,36,61,.18);
+}
+
+.story-value-mark {
+  display: block;
+  margin-bottom: 8px;
+  color: #A56F88;
+  font-family: var(--heading-font);
+  font-size: 31px;
+  line-height: 1;
+}
+
+.story-value h2 {
+  margin-bottom: 5px;
+  color: #48243D;
+  font-family: var(--heading-font);
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.story-value p {
+  max-width: 260px;
+  margin: 0 auto;
+  color: #817780;
+  font-size: 9px;
+  line-height: 1.8;
+}
+
+.story-philosophy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(45px, 8vw, 120px);
+  padding: clamp(75px, 9vw, 130px) clamp(30px, 8vw, 120px);
+  background: #FFFFFF;
+}
+
+.story-philosophy-image {
+  min-height: 530px;
+  background-color: #F7F1F4;
+  background-image: url("../images/Website/our-story-editorial.png");
+  background-position: 76% center;
+  background-size: auto 100%;
+  background-repeat: no-repeat;
+}
+
+.story-philosophy-copy h2,
+.story-closing h2 {
+  margin: 0 0 23px;
+  color: #48243D;
+  font-family: var(--heading-font);
+  font-size: clamp(43px, 4.8vw, 65px);
+  font-weight: 400;
+  letter-spacing: -1px;
+  line-height: 1.02;
+}
+
+.story-text-link {
+  display: inline-block;
+  margin-top: 18px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #C6A36B;
+  color: #48243D;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.7px;
+  text-decoration: none;
+}
+
+.story-text-link:hover {
+  border-color: #48243D;
+}
+
+.story-quote {
+  padding: clamp(75px, 9vw, 120px) 25px;
+  background: #FBF8F9;
+  text-align: center;
+}
+
+.story-quote .story-eyebrow {
+  margin-bottom: 22px;
+}
+
+.story-quote blockquote {
+  color: #48243D;
+  font-family: var(--heading-font);
+  font-size: clamp(37px, 5vw, 62px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.story-quote-rule {
+  display: block;
+  width: 48px;
+  height: 1px;
+  margin: 27px auto 16px;
+  background: #C6A36B;
+}
+
+.story-quote > p {
+  color: #817780;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 2.3px;
+}
+
+.story-closing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  padding: clamp(65px, 8vw, 105px) clamp(30px, 9vw, 130px);
+  background: #FFFFFF;
+}
+
+.story-closing .story-eyebrow {
+  margin-bottom: 14px;
+}
+
+.story-closing h2 {
+  margin-bottom: 13px;
+  font-size: clamp(42px, 4.6vw, 59px);
+}
+
+.story-closing p {
+  max-width: 450px;
+  color: #817780;
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+.story-closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.story-footer {
+  padding: 43px 20px 30px;
+  background: #291522;
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.story-footer-brand {
+  display: inline-flex;
+  flex-direction: column;
+  color: #FFFFFF;
+  font-family: var(--heading-font);
+  font-size: 30px;
+  line-height: 1.05;
+  text-decoration: none;
+}
+
+.story-footer-brand span {
+  margin-top: 6px;
+  color: #D8B9C8;
+  font-family: var(--body-font);
+  font-size: 8px;
+  letter-spacing: 4px;
+}
+
+.story-footer > p {
+  margin-top: 19px;
+  color: #D8B9C8;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.story-footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin: 25px 0;
+}
+
+.story-footer-links a {
+  color: #FFFFFF;
+  font-size: 9px;
+  text-decoration: none;
+}
+
+.story-footer-links a:hover { color: #D8B9C8; }
+
+.story-footer small {
+  color: rgba(255,255,255,.62);
+  font-size: 8px;
+  letter-spacing: .5px;
+}
+
+@media (max-width: 900px) {
+  .story-hero { min-height: 520px; }
+  .story-hero-image { min-height: 520px; }
+  .story-hero-copy { padding: 55px 38px; }
+  .story-values { padding-right: 25px; padding-left: 25px; }
+  .story-value { padding-right: 17px; padding-left: 17px; }
+  .story-philosophy { gap: 42px; padding-right: 6%; padding-left: 6%; }
+  .story-philosophy-image { min-height: 440px; }
+  .story-closing { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 650px) {
+  .story-hero { grid-template-columns: 1fr; }
+  .story-hero-copy { padding: 57px 7% 42px; }
+  .story-hero h1 { font-size: clamp(54px, 13vw, 70px); }
+  .story-hero-image {
+    min-height: 390px;
+    background-position: center 54%;
+  }
+  .story-values {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 18px 22px;
+  }
+  .story-value { padding: 23px 10px; }
+  .story-value + .story-value {
+    border-left: 0;
+    border-top: 1px solid rgba(72,36,61,.15);
+  }
+  .story-philosophy {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding: 65px 7%;
+  }
+  .story-philosophy-image {
+    min-height: 390px;
+    background-size: cover;
+    background-position: center;
+  }
+  .story-philosophy-copy h2 { font-size: 49px; }
+  .story-quote { padding: 72px 20px; }
+  .story-quote blockquote { font-size: clamp(36px, 10vw, 48px); }
+  .story-closing { padding: 65px 7%; }
+  .story-closing-actions { flex-direction: column; align-items: stretch; width: 100%; }
+  .story-closing-actions a { width: 100%; }
+  .story-footer-links { gap: 15px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-button, .story-outline-button { transition: none; }
+}
