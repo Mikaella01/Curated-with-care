@@ -88,3 +88,81 @@
     transition: none;
   }
 }
+
+/* Luxury brand emblem and name */
+.header .brand {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 13px;
+  min-width: max-content;
+  text-decoration: none;
+}
+
+.brand-emblem {
+  width: 70px;
+  height: 70px;
+  flex: 0 0 70px;
+  overflow: visible;
+}
+
+.brand-emblem circle:first-child {
+  fill: none;
+  stroke: #C6A36B;
+  stroke-width: 1.4;
+}
+
+.brand-emblem text {
+  fill: #48243D;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 55px;
+}
+
+.brand-emblem .emblem-flower {
+  fill: #C6A36B;
+  stroke: #C6A36B;
+  stroke-width: .7;
+}
+
+.brand-name {
+  color: #48243D;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 25px;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.brand-name span {
+  display: block;
+  font-size: 17px;
+  margin-top: 3px;
+  letter-spacing: 1px;
+}
+
+.footer-brand {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 650px) {
+  .header .brand {
+    gap: 8px;
+  }
+
+  .brand-emblem {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+  }
+
+  .brand-name {
+    font-size: 18px;
+  }
+
+  .brand-name span {
+    font-size: 13px;
+  }
+}
