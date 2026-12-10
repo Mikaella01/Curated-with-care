@@ -1,52 +1,160 @@
-/* GIFT COLLECTION — WHITE + PLUM EDITORIAL */
+/* =========================================================
+   CURATED WITH CARE BY M.
+   STAGE 3 — GIFTING COLLECTION
+   Replace: css/homepage-gifting.css
+   ========================================================= */
+
 .homepage .gift-section {
-  position: relative; display: grid; grid-template-columns: 1.08fr .92fr;
-  min-height: 640px; overflow: hidden; background: #FFFFFF;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  min-height: clamp(540px, 52vw, 720px);
+  overflow: hidden;
+  background: #FFFFFF;
+  isolation: isolate;
 }
+
 .homepage .gift-image {
-  min-height: 640px; background-position: center; background-size: cover;
-  background-image: url("https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1600&q=88");
-  transition: transform 1.2s ease;
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+  background-color: #F7F4F5;
+  background-image: url("../images/Website/gifting-editorial.png");
+  background-position: 35% center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  transition: transform 1.1s cubic-bezier(.2,.7,.2,1);
 }
-.homepage .gift-section:hover .gift-image { transform: scale(1.025); }
+
+.homepage .gift-image::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(41,21,34,.02), rgba(41,21,34,0));
+  content: "";
+  pointer-events: none;
+}
+
 .homepage .gift-content {
-  position: relative; display: flex; flex-direction: column; align-items: flex-start;
-  justify-content: center; padding: clamp(45px,7vw,110px); background: #FFFFFF; color: var(--home-text);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(45px, 7vw, 112px);
+  background: #FFFFFF;
+  color: var(--home-text);
 }
+
 .homepage .gift-content::before {
-  position: absolute; top: 34px; right: 34px; bottom: 34px; left: 34px;
-  border: 1px solid rgba(72,36,61,.14); content: ""; pointer-events: none;
+  position: absolute;
+  top: clamp(18px, 3vw, 36px);
+  right: clamp(18px, 3vw, 36px);
+  bottom: clamp(18px, 3vw, 36px);
+  left: clamp(18px, 3vw, 36px);
+  border: 1px solid rgba(72,36,61,.13);
+  content: "";
+  pointer-events: none;
 }
-.homepage .gift-content > * { position: relative; z-index: 1; }
-.homepage .gift-content .eyebrow { margin-bottom: 25px; color: var(--home-mocha); }
+
+.homepage .gift-content > * {
+  position: relative;
+  z-index: 1;
+}
+
+.homepage .gift-content .eyebrow {
+  margin-bottom: 23px;
+  color: #A56F88;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .24em;
+}
+
 .homepage .gift-content h2 {
-  max-width: 470px; margin-bottom: 25px; color: var(--home-plum);
-  font-size: clamp(48px,5.2vw,76px); line-height: .98; letter-spacing: -.045em;
+  max-width: 490px;
+  margin: 0 0 24px;
+  color: var(--home-plum);
+  font-size: clamp(48px, 5.2vw, 78px);
+  line-height: .98;
+  letter-spacing: -.045em;
 }
-.homepage .gift-content h2 em { color: #A56F88; }
-.homepage .gift-content p { max-width: 390px; margin-bottom: 35px; color: var(--home-muted); font-size: 13px; line-height: 2; }
-.homepage .gift-content a,.homepage .gift-content .primary-button {
-  min-height: 48px; padding: 0 25px; border: 1px solid var(--home-plum);
-  background: var(--home-plum); color: #FFFFFF; font-size: 9px; letter-spacing: .17em;
-  transition: all .35s ease;
+
+.homepage .gift-content h2 em {
+  color: #A56F88;
+  font-weight: 400;
 }
-.homepage .gift-content a:hover,.homepage .gift-content .primary-button:hover {
-  background: transparent; color: var(--home-plum); transform: translateY(-2px);
+
+.homepage .gift-content p {
+  max-width: 395px;
+  margin: 0 0 33px;
+  color: var(--home-muted);
+  font-size: 12px;
+  line-height: 2.05;
 }
-@media (max-width:900px) {
-  .homepage .gift-section { grid-template-columns: 1fr 1fr; min-height: 540px; }
-  .homepage .gift-image { min-height: 540px; }
-  .homepage .gift-content { padding: 55px 38px; }
-  .homepage .gift-content::before { top: 20px; right: 20px; bottom: 20px; left: 20px; }
+
+.homepage .gift-content a,
+.homepage .gift-content .primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 49px;
+  padding: 0 25px;
+  border: 1px solid var(--home-plum);
+  background: var(--home-plum);
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-decoration: none;
+  transition: background .3s ease, color .3s ease, transform .3s ease;
 }
-@media (max-width:650px) {
-  .homepage .gift-section { grid-template-columns: 1fr; min-height: auto; }
-  .homepage .gift-image { min-height: 360px; }
-  .homepage .gift-content { min-height: 420px; padding: 65px 38px; }
-  .homepage .gift-content h2 { font-size: clamp(48px,12vw,64px); }
-  .homepage .gift-content::before { top: 18px; right: 18px; bottom: 18px; left: 18px; }
+
+.homepage .gift-content a:hover,
+.homepage .gift-content .primary-button:hover {
+  background: transparent;
+  color: var(--home-plum);
+  transform: translateY(-2px);
 }
-@media (prefers-reduced-motion:reduce) {
-  .homepage .gift-image,.homepage .gift-content a { transition: none; }
+
+@media (hover:hover) and (pointer:fine) {
+  .homepage .gift-section:hover .gift-image {
+    transform: scale(1.025);
+  }
+}
+
+@media (max-width: 900px) {
+  .homepage .gift-section {
+    grid-template-columns: 1fr 1fr;
+    min-height: 530px;
+  }
+  .homepage .gift-content { padding: 52px 36px; }
+  .homepage .gift-content h2 { font-size: clamp(43px, 5.5vw, 61px); }
+}
+
+@media (max-width: 650px) {
+  .homepage .gift-section {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .homepage .gift-image {
+    min-height: 390px;
+    background-position: 34% center;
+  }
+  .homepage .gift-content {
+    min-height: 390px;
+    padding: 62px 38px;
+  }
+  .homepage .gift-content h2 {
+    font-size: clamp(48px, 12vw, 65px);
+  }
+}
+
+@media (max-width: 380px) {
+  .homepage .gift-image { min-height: 320px; }
+  .homepage .gift-content { padding: 55px 29px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage .gift-image,
+  .homepage .gift-content a { transition: none; }
   .homepage .gift-section:hover .gift-image { transform: none; }
 }
