@@ -1,163 +1,48 @@
-
-/* =========================================================
-   CURATED WITH CARE BY M.
-   GIFT FINDER — EDITORIAL REDESIGN
-   ========================================================= */
-
+/* GIFT FINDER — SOFT WHITE */
 .homepage .gift-finder {
-  position: relative;
-  padding: clamp(85px, 10vw, 135px) 7%;
-  overflow: hidden;
-  background: #FFFFFF;
-  text-align: center;
+  position: relative; padding: clamp(85px,10vw,135px) 7%;
+  overflow: hidden; background: var(--home-cream); text-align: center;
 }
-
-.homepage .gift-finder > .eyebrow {
-  display: block;
-  margin-bottom: 20px;
-  color: #98877E;
-  font-size: 9px;
-  letter-spacing: 0.24em;
-}
-
+.homepage .gift-finder > .eyebrow { display: block; margin-bottom: 20px; color: var(--home-mocha); font-size: 9px; letter-spacing: .24em; }
 .homepage .gift-finder > h2 {
-  margin: 0 0 18px;
-  color: #183746;
-  font-family: var(--home-serif);
-  font-size: clamp(44px, 5.5vw, 72px);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  margin: 0 0 18px; color: var(--home-plum); font-family: var(--home-serif);
+  font-size: clamp(44px,5.5vw,72px); font-weight: 500; line-height: 1; letter-spacing: -.035em;
 }
-
-.homepage .gift-finder > h2 em {
-  color: #A58B83;
-  font-weight: 400;
-}
-
-.homepage .gift-finder > p {
-  max-width: 430px;
-  margin: 0 auto 48px;
-  color: #77736E;
-  font-size: 13px;
-  line-height: 1.9;
-}
-
+.homepage .gift-finder > h2 em { color: #A56F88; }
+.homepage .gift-finder > p { max-width: 430px; margin: 0 auto 48px; color: var(--home-muted); font-size: 13px; line-height: 1.9; }
 .homepage .gift-finder .finder-box {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 28px;
-  row-gap: 12px;
-  width: min(850px, 100%);
-  margin: 0 auto;
-  padding: clamp(30px, 5vw, 58px);
-  border: 1px solid #E8E3DE;
-  background: #FAF9F7;
-  box-shadow: 0 18px 55px rgba(30, 48, 55, 0.045);
-  text-align: left;
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; row-gap: 12px;
+  width: min(850px,100%); margin: 0 auto; padding: clamp(30px,5vw,58px);
+  border: 1px solid var(--home-border); background: #FFFFFF;
+  box-shadow: 0 18px 55px rgba(72,36,61,.045); text-align: left;
 }
-
-.homepage .gift-finder .finder-box::before {
-  display: none;
-}
-
-.homepage .gift-finder .finder-box > * {
-  position: relative;
-  z-index: 1;
-}
-
+.homepage .gift-finder .finder-box > * { position: relative; z-index: 1; }
 .homepage .gift-finder .finder-box label {
-  display: block;
-  margin: 8px 0 7px;
-  color: #465A60;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  display: block; margin: 8px 0 7px; color: var(--home-plum);
+  font-size: 9px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase;
 }
-
 .homepage .gift-finder .finder-box select {
-  width: 100%;
-  min-height: 56px;
-  padding: 0 17px;
-  border: 1px solid #E2DDD7;
-  border-radius: 0;
-  background-color: #FFFFFF;
-  color: #344A52;
-  font-family: var(--home-sans);
-  font-size: 12px;
-  cursor: pointer;
+  width: 100%; min-height: 56px; padding: 0 17px; border: 1px solid var(--home-border);
+  border-radius: 0; background: #FFFFFF; color: var(--home-text);
+  font-family: var(--home-sans); font-size: 12px; cursor: pointer;
 }
-
 .homepage .gift-finder .finder-box select:focus {
-  border-color: #718A91;
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(113, 138, 145, 0.10);
+  border-color: var(--home-plum); outline: none; box-shadow: 0 0 0 3px rgba(72,36,61,.08);
 }
-
 .homepage .gift-finder #findGift {
-  grid-column: 1 / -1;
-  width: 100%;
-  min-height: 54px;
-  margin-top: 20px;
-  border: 1px solid #183746;
-  border-radius: 0;
-  background: #183746;
-  color: #FFFFFF;
-  font-family: var(--home-sans);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.19em;
-  cursor: pointer;
-  transition: background 0.3s ease, color 0.3s ease;
+  grid-column: 1 / -1; width: 100%; min-height: 54px; margin-top: 20px;
+  border: 1px solid var(--home-plum); border-radius: 0; background: var(--home-plum);
+  color: #FFFFFF; font-family: var(--home-sans); font-size: 9px; font-weight: 600;
+  letter-spacing: .19em; cursor: pointer; transition: background .3s ease,color .3s ease;
 }
-
-.homepage .gift-finder #findGift:hover {
-  background: transparent;
-  color: #183746;
+.homepage .gift-finder #findGift:hover { background: transparent; color: var(--home-plum); }
+.homepage .gift-finder #giftResult { grid-column: 1 / -1; margin-top: 18px; color: var(--home-plum); font-size: 13px; line-height: 1.9; }
+.homepage .gift-finder #giftResult:empty { display: none; }
+@media (max-width:650px) {
+  .homepage .gift-finder { padding: 80px 22px; }
+  .homepage .gift-finder > p { margin-bottom: 35px; }
+  .homepage .gift-finder .finder-box { grid-template-columns: 1fr; gap: 8px; padding: 28px 22px; }
+  .homepage .gift-finder .finder-box label { margin-top: 15px; }
+  .homepage .gift-finder #findGift,.homepage .gift-finder #giftResult { grid-column: 1; }
 }
-
-.homepage .gift-finder #giftResult {
-  grid-column: 1 / -1;
-  margin-top: 18px;
-  color: #465A60;
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-.homepage .gift-finder #giftResult:empty {
-  display: none;
-}
-
-/* MOBILE */
-
-@media (max-width: 650px) {
-  .homepage .gift-finder {
-    padding: 80px 22px;
-  }
-
-  .homepage .gift-finder > p {
-    margin-bottom: 35px;
-  }
-
-  .homepage .gift-finder .finder-box {
-    grid-template-columns: 1fr;
-    gap: 8px;
-    padding: 28px 22px;
-  }
-
-  .homepage .gift-finder .finder-box label {
-    margin-top: 15px;
-  }
-
-  .homepage .gift-finder #findGift,
-  .homepage .gift-finder #giftResult {
-    grid-column: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .homepage .gift-finder #findGift {
-    transition: none;
-  }
-}
+@media (prefers-reduced-motion:reduce) { .homepage .gift-finder #findGift { transition: none; } }
