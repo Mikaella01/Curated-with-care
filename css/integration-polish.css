@@ -1,0 +1,229 @@
+/* =========================================================
+   CURATED WITH CARE BY M.
+   STAGE 7 — FINAL CROSS-PAGE INTEGRATION
+   White / royal plum / dusty rose
+   Add AFTER each page's existing stylesheets where noted.
+   ========================================================= */
+
+:root {
+  --site-white: #FFFFFF;
+  --site-soft-white: #FBF8F9;
+  --site-plum: #48243D;
+  --site-deep-plum: #291522;
+  --site-rose: #A56F88;
+  --site-gold: #C6A36B;
+  --site-text: #352832;
+  --site-muted: #817780;
+  --site-border: rgba(72, 36, 61, .13);
+}
+
+/* BASKET — remove the older champagne/ivory page treatment */
+body:has(.basket-page) {
+  background: var(--site-white);
+  color: var(--site-text);
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+body:has(.basket-page) .site-header {
+  background: rgba(255,255,255,.97);
+  border-bottom-color: var(--site-border);
+}
+
+body:has(.basket-page) .logo,
+body:has(.basket-page) .main-nav a,
+body:has(.basket-page) .bag-button {
+  color: var(--site-plum);
+}
+
+body:has(.basket-page) .logo small {
+  color: var(--site-rose);
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+body:has(.basket-page) .bag-button {
+  border-color: var(--site-border);
+}
+
+body:has(.basket-page) .basket-heading .eyebrow,
+body:has(.basket-page) .basket-item-brand {
+  color: var(--site-rose);
+}
+
+body:has(.basket-page) .basket-summary,
+body:has(.basket-page) .basket-item-image-link,
+body:has(.basket-page) .basket-empty {
+  background: var(--site-white);
+}
+
+body:has(.basket-page) .basket-summary,
+body:has(.basket-page) .basket-item-image-link {
+  border-color: var(--site-border);
+}
+
+body:has(.basket-page) .basket-heading h1,
+body:has(.basket-page) .basket-section-heading h2,
+body:has(.basket-page) .basket-summary h2,
+body:has(.basket-page) .basket-summary-total strong {
+  color: var(--site-plum);
+}
+
+body:has(.basket-page) .basket-summary-note,
+body:has(.basket-page) .basket-heading > p:last-child {
+  color: var(--site-muted);
+}
+
+body:has(.basket-page) .basket-summary .primary-button,
+body:has(.basket-page) .basket-checkout-button {
+  background: var(--site-plum);
+  border-color: var(--site-plum);
+  color: var(--site-white);
+}
+
+/* CHECKOUT — align surfaces and fields with the white/plum identity */
+body:has(.checkout-page) {
+  background: var(--site-white);
+  color: var(--site-text);
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+body:has(.checkout-page) .checkout-heading .eyebrow {
+  color: var(--site-rose);
+}
+
+body:has(.checkout-page) .checkout-heading h1,
+body:has(.checkout-page) .checkout-section h2 {
+  color: var(--site-plum);
+}
+
+body:has(.checkout-page) .checkout-heading .subtitle,
+body:has(.checkout-page) .checkout-section-intro,
+body:has(.checkout-page) .gift-description {
+  color: var(--site-muted);
+}
+
+body:has(.checkout-page) .checkout-section {
+  background: var(--site-white);
+  border-color: var(--site-border);
+}
+
+body:has(.checkout-page) .checkout-section input:not([type="checkbox"]),
+body:has(.checkout-page) .checkout-section textarea {
+  border-color: var(--site-border);
+}
+
+body:has(.checkout-page) .checkout-section input:focus,
+body:has(.checkout-page) .checkout-section textarea:focus {
+  border-color: var(--site-rose);
+  box-shadow: 0 0 0 3px rgba(165,111,136,.09);
+}
+
+body:has(.checkout-page) .gift-option,
+body:has(.checkout-page) .checkout-note {
+  background: var(--site-soft-white);
+  border-color: var(--site-border);
+}
+
+body:has(.checkout-page) .checkout-note {
+  border-left-color: var(--site-gold);
+}
+
+body:has(.checkout-page) .checkout-button {
+  background: var(--site-plum);
+}
+
+body:has(.checkout-page) .checkout-button:hover {
+  background: var(--site-deep-plum);
+}
+
+/* ORDER CONFIRMATION — consistent background, plum, rose and white cards */
+body:has(.confirmation-page) {
+  background: var(--site-white);
+  color: var(--site-text);
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+body:has(.confirmation-page) .confirmation-icon {
+  border-color: var(--site-rose);
+  color: var(--site-plum);
+}
+
+body:has(.confirmation-page) .confirmation-brand {
+  color: var(--site-rose);
+}
+
+body:has(.confirmation-page) .confirmation-page > h1,
+body:has(.confirmation-page) .confirmation-card h2,
+body:has(.confirmation-page) .confirmation-gift h2 {
+  color: var(--site-plum);
+}
+
+body:has(.confirmation-page) .confirmation-card {
+  background: var(--site-white);
+  border-color: var(--site-border);
+}
+
+body:has(.confirmation-page) .confirmation-email-note,
+body:has(.confirmation-page) .confirmation-gift {
+  background: var(--site-soft-white);
+  border-color: var(--site-border);
+}
+
+body:has(.confirmation-page) .confirmation-email-note {
+  border-left: 2px solid var(--site-gold);
+}
+
+body:has(.confirmation-page) .confirmation-button {
+  background: var(--site-plum);
+}
+
+body:has(.confirmation-page) .confirmation-button:hover {
+  background: var(--site-deep-plum);
+}
+
+/* Shared visible keyboard focus */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--site-rose);
+  outline-offset: 3px;
+}
+
+/* Mobile spacing and overflow safeguards */
+@media (max-width: 700px) {
+  body:has(.basket-page) .basket-page,
+  body:has(.checkout-page) .checkout-page,
+  body:has(.confirmation-page) .confirmation-page {
+    width: min(100% - 32px, 100%);
+    padding-top: 52px;
+    padding-bottom: 65px;
+  }
+
+  body:has(.basket-page) .basket-layout,
+  body:has(.checkout-page) .checkout-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  body:has(.basket-page) .basket-summary {
+    width: 100%;
+  }
+
+  body:has(.checkout-page) .checkout-section {
+    padding: 23px 18px;
+  }
+
+  body:has(.confirmation-page) .confirmation-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
