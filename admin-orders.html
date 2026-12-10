@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Order Management | Curated with Care by M.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin-orders.css">
+</head>
+<body>
+  <header class="orders-header">
+    <a class="orders-brand" href="admin-dashboard.html">
+      <span>Curated with Care</span>
+      <small>BY M.</small>
+    </a>
+    <div class="orders-header-actions">
+      <a href="admin-dashboard.html">Dashboard</a>
+      <button id="ordersLogout" type="button">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="orders-main">
+    <div class="orders-heading">
+      <p class="orders-eyebrow">BACK OFFICE</p>
+      <h1>Order Management</h1>
+      <p>Review customer orders and keep fulfilment progress up to date.</p>
+    </div>
+
+    <section class="orders-toolbar" aria-label="Order filters">
+      <label>
+        <span>Search orders</span>
+        <input id="orderSearch" type="search" placeholder="Order number, customer or email">
+      </label>
+      <label>
+        <span>Fulfilment status</span>
+        <select id="orderStatusFilter">
+          <option value="">All statuses</option>
+          <option value="new">New</option>
+          <option value="processing">Processing</option>
+          <option value="packed">Packed</option>
+          <option value="shipped">Shipped</option>
+          <option value="delivered">Delivered</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </label>
+      <button id="refreshOrders" type="button">REFRESH ORDERS</button>
+    </section>
+
+    <p id="ordersMessage" class="orders-message" role="status" aria-live="polite">Checking admin access…</p>
+    <section id="ordersList" class="orders-list" aria-label="Customer orders"></section>
+
+    <p class="orders-security-note">
+      Customer order details are visible only to authorised administrators.
+      Payment status is displayed for reference; this page does not process payments.
+    </p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/admin-orders.js"></script>
+</body>
+</html>
