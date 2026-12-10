@@ -1,16 +1,13 @@
-/* =========================================================
-   CURATED WITH CARE BY M.
-   STAGE 6 — NEWSLETTER EXPERIENCE
-   Replace: css/homepage-newsletter.css
-   ========================================================= */
+
+/* NEWSLETTER — PEARL & ROYAL PLUM EDITORIAL */
 
 .homepage .newsletter {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(82px, 9vw, 122px) 24px;
+  padding: clamp(90px,10vw,135px) 24px;
   background: #FBF8F9;
-  color: #352832;
+  color: #48243D;
   text-align: center;
 }
 
@@ -20,7 +17,7 @@
   z-index: -1;
   width: 330px;
   height: 330px;
-  border: 1px solid rgba(165,111,136,.13);
+  border: 1px solid rgba(198,163,107,.2);
   border-radius: 50%;
   content: "";
   pointer-events: none;
@@ -41,17 +38,27 @@
 .homepage .newsletter > .eyebrow {
   display: block;
   margin-bottom: 19px;
-  color: #A56F88;
+  color: #A58B83;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: .25em;
 }
 
+.homepage .newsletter > .eyebrow::before,
+.homepage .newsletter > .eyebrow::after {
+  display: inline-block;
+  width: 25px;
+  height: 1px;
+  margin: 0 12px 3px;
+  background: #C6A36B;
+  content: "";
+}
+
 .homepage .newsletter h2 {
   margin: 0 0 17px;
   color: #48243D;
-  font-family: var(--home-serif, "Cormorant Garamond", Georgia, serif);
-  font-size: clamp(44px, 5.5vw, 70px);
+  font-family: var(--home-serif,"Cormorant Garamond",Georgia,serif);
+  font-size: clamp(44px,5.5vw,70px);
   font-weight: 500;
   line-height: 1.03;
   letter-spacing: -.035em;
@@ -60,7 +67,7 @@
 .homepage .newsletter > p:not(#newsletterMessage) {
   max-width: 440px;
   margin: 0 auto 32px;
-  color: #817780;
+  color: #75666D;
   font-size: 11px;
   line-height: 2;
 }
@@ -70,7 +77,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 11px;
-  width: min(650px, 100%);
+  width: min(650px,100%);
   margin: 0 auto;
 }
 
@@ -82,18 +89,20 @@
   border: 1px solid rgba(72,36,61,.19);
   border-radius: 0;
   background: #FFFFFF;
-  color: #352832;
-  font-family: var(--home-sans, "Montserrat", Arial, sans-serif);
+  color: #48243D;
+  font-family: var(--home-sans,"Montserrat",Arial,sans-serif);
   font-size: 11px;
-  transition: border-color .25s ease, box-shadow .25s ease;
+  transition: border-color .25s ease,box-shadow .25s ease;
 }
 
-.homepage #newsletterEmail::placeholder { color: #A49AA0; }
+.homepage #newsletterEmail::placeholder {
+  color: #A49AA0;
+}
 
 .homepage #newsletterEmail:focus {
-  border-color: #48243D;
+  border-color: #C6A36B;
   outline: none;
-  box-shadow: 0 0 0 3px rgba(72,36,61,.07);
+  box-shadow: 0 0 0 3px rgba(198,163,107,.12);
 }
 
 .homepage .newsletter-consent {
@@ -102,7 +111,7 @@
   align-items: flex-start;
   justify-content: center;
   gap: 9px;
-  margin: 8px 0 8px;
+  margin: 8px 0;
 }
 
 .homepage .newsletter-consent input {
@@ -116,7 +125,7 @@
 
 .homepage .newsletter-consent label {
   max-width: 475px;
-  color: #817780;
+  color: #75666D;
   font-size: 9px;
   line-height: 1.8;
   text-align: left;
@@ -130,17 +139,18 @@
   border-radius: 0;
   background: #48243D;
   color: #FFFFFF;
-  font-family: var(--home-sans, "Montserrat", Arial, sans-serif);
+  font-family: var(--home-sans,"Montserrat",Arial,sans-serif);
   font-size: 8px;
   font-weight: 600;
   letter-spacing: .17em;
   cursor: pointer;
-  transition: background .3s ease, color .3s ease, border-color .3s ease;
+  transition: background .3s ease,color .3s ease,border-color .3s ease;
 }
 
 .homepage #newsletterForm button:hover:not(:disabled) {
-  background: transparent;
+  background: #FFFFFF;
   color: #48243D;
+  border-color: #C6A36B;
 }
 
 .homepage #newsletterForm button:disabled {
@@ -157,19 +167,35 @@
   line-height: 1.8;
 }
 
-@media (max-width: 600px) {
-  .homepage .newsletter { padding: 73px 21px; }
-  .homepage .newsletter h2 { font-size: clamp(42px, 11vw, 54px); }
-  .homepage #newsletterForm { flex-direction: column; gap: 10px; }
+@media (max-width:600px) {
+  .homepage .newsletter {
+    padding: 73px 21px;
+  }
+
+  .homepage .newsletter h2 {
+    font-size: clamp(42px,11vw,54px);
+  }
+
+  .homepage #newsletterForm {
+    flex-direction: column;
+    gap: 10px;
+  }
+
   .homepage #newsletterEmail,
   .homepage #newsletterForm button {
     width: 100%;
     flex-basis: auto;
   }
-  .homepage .newsletter-consent { justify-content: flex-start; margin: 7px 0; }
+
+  .homepage .newsletter-consent {
+    justify-content: flex-start;
+    margin: 7px 0;
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion:reduce) {
   .homepage #newsletterEmail,
-  .homepage #newsletterForm button { transition: none; }
+  .homepage #newsletterForm button {
+    transition: none;
+  }
 }
