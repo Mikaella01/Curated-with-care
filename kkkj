@@ -23,6 +23,7 @@ Deno.serve(async (req) => {
   try {
     const stripe = new Stripe(stripeKey, {
       apiVersion: "2023-10-16",
+      httpClient: Stripe.createFetchHttpClient(),
     });
 
     const supabase = createClient(supabaseUrl, serviceKey);
@@ -49,7 +50,8 @@ Deno.serve(async (req) => {
       session.mode !== "payment" ||
       session.status !== "complete" ||
       session.payment_status !== "paid" ||
-      !session.amount_total ||
+      session.amount_total === null ||
+      session.amount_total === undefined ||
       !session.currency ||
       !orderId
     ) {
@@ -71,7 +73,6 @@ Deno.serve(async (req) => {
       return new Response("Order not found", { status: 404 });
     }
 
-    // Only accept the Stripe session assigned to this order.
     if (order.payment_reference !== session.id) {
       return new Response("Payment reference mismatch", { status: 400 });
     }
@@ -80,7 +81,7 @@ Deno.serve(async (req) => {
     const expectedCurrency = String(order.currency || "").toLowerCase();
 
     if (
-      !Number.isFinite(expectedAmount) ||
+      !Number.isSafeInteger(expectedAmount) ||
       session.amount_total !== expectedAmount ||
       session.currency.toLowerCase() !== expectedCurrency
     ) {
@@ -89,10 +90,11 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Repeated delivery of an already processed event is harmless.
+    // Already paid: acknowledge duplicate webhook delivery.
     if (order.payment_status === "paid") {
       return new Response(JSON.stringify({ received: true }), {
         status: 200,
+        headers: { "Content-Type": "application/json" },
       });
     }
 
@@ -119,7 +121,29 @@ Deno.serve(async (req) => {
       return new Response("Payment update failed", { status: 500 });
     }
 
+    // Another delivery may have updated the order first.
     if (!updatedOrder) {
+      const { data: latestOrder, error: latestError } = await supabase
+        .from("orders")
+        .select("payment_status, payment_reference")
+        .eq("id", orderId)
+        .maybeSingle();
+
+      if (latestError) {
+        console.error("Final order check failed:", latestError);
+        return new Response("Final order check failed", { status: 500 });
+      }
+
+      if (
+        latestOrder?.payment_status === "paid" &&
+        latestOrder.payment_reference === session.id
+      ) {
+        return new Response(JSON.stringify({ received: true }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+
       return new Response("Order payment was not updated", { status: 409 });
     }
 
