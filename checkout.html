@@ -10,6 +10,23 @@
   <link rel="stylesheet" href="css/basket.css">
   <link rel="stylesheet" href="css/checkout.css">
   <link rel="stylesheet" href="css/integration-polish.css">
+
+  <style>
+    .checkout-country-display {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 48px;
+      box-sizing: border-box;
+      padding: 12px 15px;
+      background: #fff;
+      border: 1px solid #d8dfe2;
+      border-radius: 2px;
+      color: #183746;
+      font-family: inherit;
+      font-size: 14px;
+    }
+  </style>
 </head>
 
 <body>
@@ -123,20 +140,20 @@
             </div>
           </div>
 
-          
-<label for="country">Country</label>
-<input
-  type="text"
-  id="country"
-  name="country"
-  value="Cyprus"
-  autocomplete="off"
-  readonly
-  required>
+          <label for="countryDisplay">Country</label>
 
-            <option value="Cyprus" selected>Cyprus</option>
+          <div
+            id="countryDisplay"
+            class="checkout-country-display">
+            Cyprus
+          </div>
 
-          </select>
+          <input
+            type="hidden"
+            id="country"
+            name="country"
+            value="Cyprus">
+
         </section>
 
         <section class="checkout-section">
