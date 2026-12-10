@@ -1,0 +1,304 @@
+
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import Stripe from "https://esm.sh/stripe@14.21.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const SITE_URL = "https://mikaella01.github.io";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": SITE_URL,
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+
+function response(data: unknown, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      ...corsHeaders,
+      "Content-Type": "application/json",
+    },
+  });
+}
+
+serve(async (req) => {
+  if (req.method === "OPTIONS") {
+    return new Response("ok", { headers: corsHeaders });
+  }
+
+  if (req.method !== "POST") {
+    return response({ error: "Method not allowed." }, 405);
+  }
+
+  if (req.headers.get("origin") !== SITE_URL) {
+    return response({ error: "Origin not allowed." }, 403);
+  }
+
+  let orderId: string | null = null;
+
+  try {
+    const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
+    const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+
+    if (!stripeKey || !supabaseUrl || !serviceRoleKey) {
+      return response({ error: "Server configuration is incomplete." }, 500);
+    }
+
+    const supabase = createClient(supabaseUrl, serviceRoleKey);
+
+    const stripe = new Stripe(stripeKey, {
+      apiVersion: "2023-10-16",
+      httpClient: Stripe.createFetchHttpClient(),
+    });
+
+    const body = await req.json();
+    const { items, customer } = body;
+
+    if (!Array.isArray(items) || items.length === 0) {
+      return response({ error: "Your basket is empty." }, 400);
+    }
+
+    if (!customer || typeof customer !== "object") {
+      return response({ error: "Customer details are required." }, 400);
+    }
+
+    const email = String(customer.email || "").trim();
+    const firstName = String(customer.firstName || "").trim();
+    const lastName = String(customer.lastName || "").trim();
+
+    if (!email || !email.includes("@") || !firstName || !lastName) {
+      return response({ error: "Valid customer details are required." }, 400);
+    }
+
+    const address = customer.address;
+
+    if (
+      !address ||
+      !address.street ||
+      !address.city ||
+      !address.postcode ||
+      !address.country
+    ) {
+      return response({ error: "Complete delivery details are required." }, 400);
+    }
+
+    // Validate and combine repeated product IDs.
+
+    const quantities = new Map<number, number>();
+
+    for (const item of items) {
+      const productId = Number(item.id);
+      const quantity = Number(item.quantity);
+
+      if (
+        !Number.isSafeInteger(productId) ||
+        productId <= 0 ||
+        !Number.isInteger(quantity) ||
+        quantity < 1 ||
+        quantity > 20
+      ) {
+        return response({ error: "Invalid basket item." }, 400);
+      }
+
+      quantities.set(
+        productId,
+        (quantities.get(productId) || 0) + quantity
+      );
+    }
+
+    for (const quantity of quantities.values()) {
+      if (quantity > 20) {
+        return response({ error: "Maximum quantity exceeded." }, 400);
+      }
+    }
+
+    const productIds = [...quantities.keys()];
+
+    // Retrieve trusted product details and prices from Supabase.
+
+    const { data: products, error: productsError } = await supabase
+      .from("products")
+      .select("id, name, brand, price, is_active")
+      .in("id", productIds);
+
+    if (productsError) throw productsError;
+
+    if (!products || products.length !== productIds.length) {
+      return response({ error: "A product could not be found." }, 400);
+    }
+
+    const verifiedItems = products.map((product) => {
+      if (!product.is_active) {
+        throw new Error("A product is unavailable.");
+      }
+
+      const quantity = quantities.get(Number(product.id)) || 0;
+      const unitPrice = Math.round(Number(product.price) * 100);
+
+      if (
+        !Number.isSafeInteger(unitPrice) ||
+        unitPrice <= 0 ||
+        quantity <= 0
+      ) {
+        throw new Error("Invalid product price or quantity.");
+      }
+
+      return {
+        product_id: product.id,
+        name: product.name,
+        brand: product.brand,
+        unit_price: unitPrice / 100,
+        quantity,
+        line_total: (unitPrice * quantity) / 100,
+      };
+    });
+
+    const subtotalCents = verifiedItems.reduce(
+      (sum, item) =>
+        sum + Math.round(item.unit_price * 100) * item.quantity,
+      0
+    );
+
+    const deliveryCents = subtotalCents >= 5000 ? 0 : 450;
+    const totalCents = subtotalCents + deliveryCents;
+
+    const fullName = `${firstName} ${lastName}`.trim();
+
+    const isGift = customer.isGift === true;
+    const giftMessage = isGift
+      ? String(customer.giftMessage || "").trim().slice(0, 250)
+      : null;
+
+    const deliveryAddress = {
+      street: String(address.street).trim(),
+      apartment: String(address.apartment || "").trim(),
+      city: String(address.city).trim(),
+      postcode: String(address.postcode).trim(),
+      country: String(address.country).trim(),
+    };
+
+    const orderNumber =
+      "CCM-" +
+      new Date().getFullYear() +
+      "-" +
+      crypto.randomUUID().slice(0, 8).toUpperCase();
+
+    // Create the pending order.
+
+    const { data: order, error: orderError } = await supabase
+      .from("orders")
+      .insert({
+        order_number: orderNumber,
+        customer_name: fullName,
+        customer_email: email,
+        customer_phone: customer.phone
+          ? String(customer.phone).trim()
+          : null,
+        delivery_address: deliveryAddress,
+        is_gift: isGift,
+        gift_message: giftMessage,
+        items: verifiedItems,
+        subtotal: subtotalCents / 100,
+        delivery_fee: deliveryCents / 100,
+        total: totalCents / 100,
+        currency: "EUR",
+        payment_method: "stripe",
+        payment_status: "pending",
+        fulfillment_status: "new",
+      })
+      .select("id")
+      .single();
+
+    if (orderError) throw orderError;
+
+    orderId = order.id;
+
+    // Create the Stripe-hosted checkout session.
+
+    const lineItems = verifiedItems.map((item) => ({
+      price_data: {
+        currency: "eur",
+        product_data: {
+          name: item.name,
+        },
+        unit_amount: Math.round(item.unit_price * 100),
+      },
+      quantity: item.quantity,
+    }));
+
+    if (deliveryCents > 0) {
+      lineItems.push({
+        price_data: {
+          currency: "eur",
+          product_data: {
+            name: "Delivery",
+          },
+          unit_amount: deliveryCents,
+        },
+        quantity: 1,
+      });
+    }
+
+    const session = await stripe.checkout.sessions.create({
+      mode: "payment",
+      customer_email: email,
+      line_items: lineItems,
+      success_url:
+        `${SITE_URL}/Curated-with-care/order-confirmation.html` +
+        "?session_id={CHECKOUT_SESSION_ID}",
+      cancel_url:
+        `${SITE_URL}/Curated-with-care/checkout.html`,
+      metadata: {
+        order_id: order.id,
+        order_number: orderNumber,
+      },
+    });
+
+    if (!session.url) {
+      throw new Error("Stripe did not return a checkout URL.");
+    }
+
+    // Save the session ID for webhook verification.
+
+    const { error: updateError } = await supabase
+      .from("orders")
+      .update({
+        payment_reference: session.id,
+      })
+      .eq("id", order.id);
+
+    if (updateError) {
+      await stripe.checkout.sessions.expire(session.id);
+      throw updateError;
+    }
+
+    return response({
+      url: session.url,
+      order_number: orderNumber,
+    });
+
+  } catch (error) {
+    console.error("Checkout error:", error);
+
+    if (orderId) {
+      const supabaseUrl = Deno.env.get("SUPABASE_URL");
+      const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+
+      if (supabaseUrl && serviceRoleKey) {
+        const supabase = createClient(supabaseUrl, serviceRoleKey);
+
+        await supabase
+          .from("orders")
+          .update({ payment_status: "failed" })
+          .eq("id", orderId)
+          .eq("payment_status", "pending");
+      }
+    }
+
+    return response({
+      error: "Unable to start checkout. Please try again later.",
+    }, 500);
+  }
+});
