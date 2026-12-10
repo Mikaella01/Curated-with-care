@@ -1,101 +1,105 @@
-
-/* =====================================================
+/* =========================================================
    CURATED WITH CARE BY M.
-   SHOP.CSS — THE BEAUTY EDIT
-   Warm porcelain • Royal plum • Champagne details
-   ===================================================== */
-
-
-/* =====================================================
-   01. SHOP PAGE FOUNDATION
-   ===================================================== */
+   STAGE 2 — SHOP PAGE
+   White editorial luxury / royal plum / soft rose accents
+   Replaces: css/shop.css
+   ========================================================= */
 
 :root {
-  --shop-ivory: #F7F4EE;
-  --shop-cream: #EEE8DF;
   --shop-white: #FFFFFF;
+  --shop-soft: #FBF8F9;
+  --shop-soft-blue: #F5F8FA;
   --shop-plum: #48243D;
-  --shop-velvet: #291522;
-  --shop-champagne: #B9A38E;
-  --shop-text: #382A32;
-  --shop-muted: #81766F;
-  --shop-border: rgba(72, 36, 61, 0.14);
-  --shop-transition: 0.35s cubic-bezier(.22, 1, .36, 1);
+  --shop-deep: #291522;
+  --shop-rose: #A56F88;
+  --shop-gold: #C6A36B;
+  --shop-text: #352832;
+  --shop-muted: #897A80;
+  --shop-border: rgba(72, 36, 61, .13);
+  --shop-shadow: 0 18px 48px rgba(41, 21, 34, .07);
+  --shop-ease: .35s cubic-bezier(.2, .7, .2, 1);
 }
 
 body {
-  background: var(--shop-ivory);
+  margin: 0;
+  background: var(--shop-white);
   color: var(--shop-text);
 }
 
-main {
-  overflow: hidden;
-}
+main { overflow: hidden; }
+[hidden] { display: none !important; }
 
-[hidden] {
-  display: none !important;
-}
+body, body * { box-sizing: border-box; }
 
-
-/* =====================================================
-   02. EDITORIAL INTRODUCTIONS
-   ===================================================== */
-
+/* INTRODUCTION */
 main > .intro {
   position: relative;
-  padding: clamp(90px, 12vw, 155px) 24px;
-  background: var(--shop-ivory);
+  isolation: isolate;
+  padding: clamp(88px, 11vw, 150px) 24px;
+  overflow: hidden;
+  background: var(--shop-white);
   text-align: center;
 }
 
 main > .intro:first-child {
-  padding-top: clamp(100px, 13vw, 165px);
-  padding-bottom: clamp(90px, 11vw, 135px);
+  padding-top: clamp(100px, 13vw, 170px);
+  padding-bottom: clamp(92px, 11vw, 140px);
 }
 
 main > .intro:last-child {
-  padding-top: clamp(85px, 10vw, 125px);
-  padding-bottom: clamp(95px, 12vw, 145px);
-  background: var(--shop-cream);
+  background: var(--shop-soft);
+}
+
+main > .intro::before {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 50%;
+  width: min(460px, 70vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(165,111,136,.45), transparent);
+  content: "";
+  transform: translateX(-50%);
 }
 
 main > .intro .eyebrow {
   display: block;
-  margin-bottom: 24px;
-  color: var(--shop-champagne);
-  font-family: var(--body-font, 'Montserrat', sans-serif);
-  font-size: 10px;
+  margin: 0 0 22px;
+  color: var(--shop-rose);
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 9px;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: .23em;
   line-height: 1.8;
+  text-transform: uppercase;
 }
 
 main > .intro h1,
 main > .intro h2 {
-  max-width: 850px;
+  max-width: 900px;
   margin: 0 auto;
   color: var(--shop-plum);
-  font-family: var(--heading-font, 'Cormorant Garamond', serif);
-  font-size: clamp(43px, 7vw, 78px);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(46px, 7vw, 82px);
   font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  line-height: .99;
+  letter-spacing: -.035em;
+  text-wrap: balance;
 }
 
 main > .intro h1 em,
 main > .intro h2 em {
-  color: var(--shop-champagne);
+  color: var(--shop-rose);
   font-weight: 400;
 }
 
 main > .intro p {
   max-width: 470px;
-  margin: 25px auto 32px;
+  margin: 24px auto 30px;
   color: var(--shop-muted);
-  font-family: var(--body-font, 'Montserrat', sans-serif);
+  font-family: "Montserrat", Arial, sans-serif;
   font-size: 12px;
-  font-weight: 400;
-  line-height: 2.1;
+  line-height: 2.05;
 }
 
 main > .intro .primary-button {
@@ -107,154 +111,129 @@ main > .intro .primary-button {
   border: 1px solid var(--shop-plum);
   background: var(--shop-plum);
   color: var(--shop-white);
-  font-family: var(--body-font, 'Montserrat', sans-serif);
+  font-family: "Montserrat", Arial, sans-serif;
   font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.15em;
+  font-weight: 600;
+  letter-spacing: .15em;
   text-decoration: none;
-  transition:
-    background var(--shop-transition),
-    color var(--shop-transition),
-    border-color var(--shop-transition),
-    transform var(--shop-transition);
+  transition: background var(--shop-ease), border-color var(--shop-ease), transform var(--shop-ease);
 }
 
 main > .intro .primary-button:hover {
-  border-color: var(--shop-velvet);
-  background: var(--shop-velvet);
+  border-color: var(--shop-deep);
+  background: var(--shop-deep);
   transform: translateY(-2px);
 }
 
-
-/* =====================================================
-   03. MAIN SHOP SECTION
-   ===================================================== */
-
+/* MAIN SHOP SECTION */
 #shop {
   position: relative;
-  padding: 45px clamp(20px, 6vw, 90px) 110px;
-  background: var(--shop-ivory);
   scroll-margin-top: 100px;
+  padding: 42px clamp(20px, 6vw, 90px) clamp(85px, 10vw, 125px);
+  background: var(--shop-soft);
 }
 
 #shop .section-heading {
   display: flex;
   justify-content: center;
-  margin: 0 auto 55px;
+  margin: 0 auto 48px;
   text-align: center;
 }
 
-#shop .section-heading > div {
-  max-width: 650px;
-}
+#shop .section-heading > div { max-width: 680px; }
 
 #shop .section-heading .eyebrow {
   display: block;
-  margin-bottom: 18px;
-  color: var(--shop-champagne);
-  font-family: var(--body-font, 'Montserrat', sans-serif);
+  margin-bottom: 17px;
+  color: var(--shop-rose);
+  font-family: "Montserrat", Arial, sans-serif;
   font-size: 9px;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: .22em;
 }
 
 #shop .section-heading h2 {
   margin: 0;
   color: var(--shop-plum);
-  font-family: var(--heading-font, 'Cormorant Garamond', serif);
-  font-size: clamp(42px, 6vw, 64px);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(44px, 6vw, 68px);
   font-weight: 400;
   line-height: 1;
 }
 
-#shop .section-heading h2 em {
-  color: var(--shop-champagne);
-  font-weight: 400;
-}
-
+#shop .section-heading h2 em { color: var(--shop-rose); }
 #shop .section-heading p {
-  margin-top: 17px;
+  margin: 17px 0 0;
   color: var(--shop-muted);
-  font-family: var(--body-font, 'Montserrat', sans-serif);
+  font-family: "Montserrat", Arial, sans-serif;
   font-size: 11px;
   line-height: 1.9;
 }
 
-
-/* =====================================================
-   04. DISCOVERY NAVIGATION
-   ===================================================== */
-
+/* DISCOVERY NAVIGATION */
 .shop-navigation {
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px 34px;
-  margin: 0 auto 36px;
-  padding: 0 0 19px;
+  gap: 10px 32px;
+  max-width: 1120px;
+  margin: 0 auto 28px;
+  padding: 0 0 18px;
   border-bottom: 1px solid var(--shop-border);
 }
 
 .shop-tab {
   position: relative;
+  flex: 0 0 auto;
   padding: 10px 2px;
   border: 0;
   background: transparent;
   color: var(--shop-muted);
-  font-family: var(--body-font, 'Montserrat', sans-serif);
+  font-family: "Montserrat", Arial, sans-serif;
   font-size: 9px;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: .12em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: color var(--shop-transition);
+  transition: color var(--shop-ease);
 }
 
 .shop-tab::after {
   position: absolute;
   right: 0;
-  bottom: -20px;
+  bottom: -19px;
   left: 0;
   height: 2px;
   background: var(--shop-plum);
   content: "";
   transform: scaleX(0);
-  transform-origin: center;
-  transition: transform var(--shop-transition);
+  transition: transform var(--shop-ease);
 }
 
 .shop-tab:hover,
-.shop-tab.active {
-  color: var(--shop-plum);
-}
+.shop-tab.active { color: var(--shop-plum); }
+.shop-tab.active::after { transform: scaleX(1); }
 
-.shop-tab.active::after {
-  transform: scaleX(1);
-}
-
-
-/* =====================================================
-   05. FILTER SECTIONS
-   ===================================================== */
-
+/* FILTERS */
 .shop-filter-section {
-  max-width: 1050px;
-  margin: 0 auto 28px;
-  padding: 25px 28px;
+  max-width: 1080px;
+  margin: 0 auto 22px;
+  padding: 23px 25px;
   border: 1px solid var(--shop-border);
-  background: rgba(255, 255, 255, 0.48);
-  animation: shopFilterIn 0.35s ease both;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 8px 26px rgba(41,21,34,.025);
+  animation: shopFilterIn .3s ease both;
 }
 
 .filter-heading {
   display: block;
-  margin-bottom: 18px;
-  color: var(--shop-champagne);
-  font-family: var(--body-font, 'Montserrat', sans-serif);
+  margin-bottom: 16px;
+  color: var(--shop-rose);
+  font-family: "Montserrat", Arial, sans-serif;
   font-size: 9px;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: .18em;
   text-align: center;
 }
 
@@ -263,29 +242,25 @@ main > .intro .primary-button:hover {
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  gap: 9px;
+  gap: 8px;
 }
 
 .filter {
-  min-height: 34px;
-  padding: 9px 15px;
+  min-height: 35px;
+  padding: 9px 14px;
   border: 1px solid var(--shop-border);
   border-radius: 0;
-  background: transparent;
+  background: var(--shop-white);
   color: var(--shop-muted);
-  font-family: var(--body-font, 'Montserrat', sans-serif);
+  font-family: "Montserrat", Arial, sans-serif;
   font-size: 9px;
   font-weight: 400;
-  letter-spacing: 0.04em;
   cursor: pointer;
-  transition:
-    background var(--shop-transition),
-    color var(--shop-transition),
-    border-color var(--shop-transition);
+  transition: background var(--shop-ease), color var(--shop-ease), border-color var(--shop-ease);
 }
 
 .filter:hover {
-  border-color: var(--shop-plum);
+  border-color: var(--shop-rose);
   color: var(--shop-plum);
 }
 
@@ -295,118 +270,89 @@ main > .intro .primary-button:hover {
   color: var(--shop-white);
 }
 
-
-/* =====================================================
-   06. SEARCH AND SORT
-   ===================================================== */
-
+/* SEARCH AND SORT */
 .shop-tools {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  max-width: 1050px;
-  margin: 38px auto 25px;
+  gap: 14px;
+  max-width: 1080px;
+  margin: 35px auto 23px;
 }
 
 .shop-tools input,
 .shop-tools select {
-  min-height: 45px;
+  min-height: 46px;
   border: 1px solid var(--shop-border);
   border-radius: 0;
   outline: none;
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--shop-white);
   color: var(--shop-text);
-  font-family: var(--body-font, 'Montserrat', sans-serif);
+  font-family: "Montserrat", Arial, sans-serif;
   font-size: 10px;
-  transition:
-    border-color var(--shop-transition),
-    background var(--shop-transition);
+  transition: border-color var(--shop-ease), box-shadow var(--shop-ease);
 }
 
 .shop-tools input {
   flex: 1;
-  max-width: 430px;
+  max-width: 440px;
   padding: 0 16px;
 }
 
-.shop-tools input::placeholder {
-  color: #A49A92;
-}
+.shop-tools input::placeholder { color: #A99DA3; }
 
 .shop-tools select {
-  min-width: 175px;
+  min-width: 180px;
   padding: 0 13px;
   cursor: pointer;
 }
 
 .shop-tools input:focus,
 .shop-tools select:focus {
-  border-color: var(--shop-champagne);
-  background: var(--shop-white);
+  border-color: var(--shop-rose);
+  box-shadow: 0 0 0 3px rgba(165,111,136,.09);
 }
 
-.shop-tools input:focus-visible,
-.shop-tools select:focus-visible,
-.shop-tab:focus-visible,
-.filter:focus-visible {
-  outline: 2px solid var(--shop-champagne);
-  outline-offset: 3px;
-}
-
-
-/* =====================================================
-   07. RESULTS HEADING
-   ===================================================== */
-
+/* RESULTS */
 .shop-results-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 1050px;
-  margin: 0 auto 22px;
-  padding-bottom: 13px;
+  max-width: 1080px;
+  margin: 0 auto 21px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--shop-border);
 }
 
 .shop-results-heading p {
   margin: 0;
   color: var(--shop-plum);
-  font-family: var(--heading-font, 'Cormorant Garamond', serif);
-  font-size: 22px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 23px;
   font-weight: 500;
 }
 
 .shop-results-heading span {
   color: var(--shop-muted);
-  font-family: var(--body-font, 'Montserrat', sans-serif);
+  font-family: "Montserrat", Arial, sans-serif;
   font-size: 9px;
-  letter-spacing: 0.08em;
+  letter-spacing: .08em;
 }
 
-
-/* =====================================================
-   08. PRODUCT GRID
-   ===================================================== */
-
+/* PRODUCT GRID AND CARDS */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 38px 23px;
-  max-width: 1200px;
-  margin: 0 auto;
   align-items: start;
+  gap: 36px 22px;
+  max-width: 1250px;
+  margin: 0 auto;
 }
-
-
-/* =====================================================
-   09. PRODUCT CARDS
-   ===================================================== */
 
 .product-card {
   min-width: 0;
   background: transparent;
-  animation: shopProductIn 0.5s ease both;
+  animation: shopProductIn .45s ease both;
 }
 
 .product-image {
@@ -415,14 +361,12 @@ main > .intro .primary-button:hover {
   justify-content: center;
   align-items: center;
   width: 100%;
-  aspect-ratio: 0.88 / 1;
+  aspect-ratio: .88 / 1;
   overflow: hidden;
   padding: 22px;
   background: var(--shop-white);
   cursor: pointer;
-  transition:
-    background var(--shop-transition),
-    transform var(--shop-transition);
+  transition: box-shadow var(--shop-ease), transform var(--shop-ease);
 }
 
 .product-image img {
@@ -431,46 +375,37 @@ main > .intro .primary-button:hover {
   height: 100%;
   object-fit: contain;
   object-position: center;
-  transition: transform 0.65s cubic-bezier(.22, 1, .36, 1);
+  transition: transform .65s cubic-bezier(.2,.7,.2,1);
 }
 
 .product-card:hover .product-image {
-  background: #FCFAF7;
+  box-shadow: var(--shop-shadow);
+  transform: translateY(-4px);
 }
 
-.product-card:hover .product-image img {
-  transform: scale(1.045);
-}
+.product-card:hover .product-image img { transform: scale(1.045); }
 
 .product-info {
-  padding: 16px 3px 0;
+  padding: 15px 3px 0;
   text-align: center;
 }
 
 .product-info h3 {
   margin: 0;
   color: var(--shop-text);
-  font-family: var(--heading-font, 'Cormorant Garamond', serif);
-  font-size: clamp(17px, 1.7vw, 21px);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(17px, 1.65vw, 21px);
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.32;
   cursor: pointer;
-  transition: color var(--shop-transition);
+  transition: color var(--shop-ease);
 }
 
-.product-info h3:hover {
-  color: var(--shop-plum);
-}
-
+.product-info h3:hover { color: var(--shop-rose); }
 .product-info h3:focus-visible,
-.product-image:focus-visible {
-  outline: 2px solid var(--shop-champagne);
-  outline-offset: 4px;
-}
+.product-image:focus-visible { outline: 2px solid var(--shop-rose); outline-offset: 4px; }
 
-/* Keep the price available to assistive technology,
-   while maintaining the image-and-name editorial card. */
-
+/* Price remains available to assistive technology while cards show image + name. */
 .product-price {
   position: absolute;
   width: 1px;
@@ -478,25 +413,21 @@ main > .intro .primary-button:hover {
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip: rect(0,0,0,0);
   white-space: nowrap;
   border: 0;
 }
 
-
-/* =====================================================
-   10. EMPTY AND LOADING STATES
-   ===================================================== */
-
+/* EMPTY STATE */
 .catalogue-empty {
   grid-column: 1 / -1;
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 220px;
+  min-height: 230px;
   padding: 45px 20px;
   border: 1px solid var(--shop-border);
-  background: rgba(255, 255, 255, 0.45);
+  background: var(--shop-white);
   text-align: center;
 }
 
@@ -504,80 +435,36 @@ main > .intro .primary-button:hover {
   max-width: 440px;
   margin: 0;
   color: var(--shop-muted);
-  font-family: var(--heading-font, 'Cormorant Garamond', serif);
-  font-size: 23px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 24px;
   line-height: 1.5;
 }
 
-
-/* =====================================================
-   11. ANIMATIONS
-   ===================================================== */
-
+/* ANIMATION */
 @keyframes shopFilterIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes shopProductIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-
-/* =====================================================
-   12. TABLET
-   ===================================================== */
-
+/* TABLET */
 @media (max-width: 1050px) {
-  .product-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px 20px;
-  }
-
-  #shop {
-    padding-right: 35px;
-    padding-left: 35px;
-  }
+  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 18px; }
+  #shop { padding-right: 32px; padding-left: 32px; }
 }
 
-
-/* =====================================================
-   13. MOBILE
-   ===================================================== */
-
+/* MOBILE */
 @media (max-width: 700px) {
-  main > .intro {
-    padding-right: 22px;
-    padding-left: 22px;
-  }
-
+  main > .intro { padding-right: 22px; padding-left: 22px; }
   main > .intro h1,
-  main > .intro h2 {
-    font-size: clamp(42px, 11vw, 58px);
-  }
+  main > .intro h2 { font-size: clamp(42px, 11vw, 59px); }
 
-  #shop {
-    padding: 35px 18px 75px;
-  }
-
-  #shop .section-heading {
-    margin-bottom: 38px;
-  }
+  #shop { padding: 35px 18px 78px; }
+  #shop .section-heading { margin-bottom: 36px; }
 
   .shop-navigation {
     justify-content: flex-start;
@@ -589,117 +476,47 @@ main > .intro .primary-button:hover {
     overflow-x: auto;
     scrollbar-width: none;
   }
+  .shop-navigation::-webkit-scrollbar { display: none; }
+  .shop-tab { font-size: 8px; }
+  .shop-tab::after { bottom: -18px; }
 
-  .shop-navigation::-webkit-scrollbar {
-    display: none;
-  }
-
-  .shop-tab {
-    flex: 0 0 auto;
-    font-size: 8px;
-  }
-
-  .shop-tab::after {
-    bottom: -18px;
-  }
-
-  .shop-filter-section {
-    padding: 22px 15px;
-  }
-
-  .filters {
-    gap: 8px;
-  }
-
-  .filter {
-    padding: 9px 11px;
-    font-size: 8px;
-  }
+  .shop-filter-section { padding: 20px 14px; }
+  .filters { gap: 7px; }
+  .filter { padding: 9px 10px; font-size: 8px; }
 
   .shop-tools {
     align-items: stretch;
     flex-direction: column;
     gap: 10px;
-    margin-top: 28px;
+    margin-top: 26px;
   }
-
   .shop-tools input,
-  .shop-tools select {
-    width: 100%;
-    max-width: none;
-    min-height: 44px;
-  }
+  .shop-tools select { width: 100%; max-width: none; min-height: 45px; }
 
-  .shop-results-heading {
-    margin-bottom: 17px;
-  }
+  .shop-results-heading { margin-bottom: 16px; }
+  .shop-results-heading p { font-size: 21px; }
 
-  .shop-results-heading p {
-    font-size: 20px;
-  }
-
-  .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 27px 12px;
-  }
-
-  .product-image {
-    padding: 12px;
-    aspect-ratio: 0.82 / 1;
-  }
-
-  .product-info {
-    padding-top: 11px;
-  }
-
-  .product-info h3 {
-    font-size: 17px;
-    line-height: 1.3;
-  }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; }
+  .product-image { aspect-ratio: .82 / 1; padding: 12px; }
+  .product-info { padding-top: 11px; }
+  .product-info h3 { font-size: 17px; line-height: 1.3; }
 }
-
-
-/* =====================================================
-   14. SMALL MOBILE
-   ===================================================== */
 
 @media (max-width: 380px) {
-  #shop {
-    padding-right: 13px;
-    padding-left: 13px;
-  }
-
-  .product-grid {
-    gap: 24px 9px;
-  }
-
-  .product-image {
-    padding: 9px;
-  }
-
-  .product-info h3 {
-    font-size: 16px;
-  }
+  #shop { padding-right: 13px; padding-left: 13px; }
+  .product-grid { gap: 23px 9px; }
+  .product-image { padding: 9px; }
+  .product-info h3 { font-size: 16px; }
 }
-
-
-/* =====================================================
-   15. ACCESSIBILITY
-   ===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .product-card,
-  .shop-filter-section {
-    animation: none;
-  }
-
+  .shop-filter-section { animation: none; }
   .product-image,
   .product-image img,
   .product-info h3,
   .shop-tab,
   .filter,
   .shop-tools input,
-  .shop-tools select {
-    transition: none;
-  }
+  .shop-tools select { transition: none; }
 }
