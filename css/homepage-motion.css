@@ -1,16 +1,24 @@
-/* CURATED WITH CARE BY M.
-   HOMEPAGE MOTION
-*/
 
+/* =========================================================
+   CURATED WITH CARE BY M.
+   HOMEPAGE — CINEMATIC MOTION
+   ========================================================= */
+
+/* SLOW EDITORIAL HERO ZOOM */
 @keyframes cwcHeroBackground {
-  from { transform: scale(1.02); }
-  to { transform: scale(1.085); }
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.075);
+  }
 }
 
+/* SOFT TEXT REVEAL */
 @keyframes cwcHeroContentReveal {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(28px);
   }
   to {
     opacity: 1;
@@ -18,10 +26,11 @@
   }
 }
 
+/* DELICATE SCROLL INDICATOR */
 @keyframes cwcScrollLine {
   0%, 100% {
-    opacity: 0.45;
-    transform: scaleX(0.75);
+    opacity: .4;
+    transform: scaleX(.75);
   }
   50% {
     opacity: 1;
@@ -29,50 +38,84 @@
   }
 }
 
+/* FLOATING LIGHT */
 @keyframes heroLightDrift {
   from {
-    transform: translate3d(-15px, -10px, 0) scale(0.95);
-    opacity: 0.65;
+    transform: translate3d(-12px, -8px, 0) scale(.96);
+    opacity: .55;
   }
   to {
-    transform: translate3d(20px, 15px, 0) scale(1.12);
-    opacity: 1;
+    transform: translate3d(16px, 12px, 0) scale(1.08);
+    opacity: .85;
   }
 }
 
+/* SOFT ATMOSPHERIC MIST */
 @keyframes heroMistDrift {
   from {
-    transform: translateX(-20px);
-    opacity: 0.45;
+    transform: translateX(-14px);
+    opacity: .35;
   }
   to {
-    transform: translateX(25px);
-    opacity: 0.8;
+    transform: translateX(18px);
+    opacity: .65;
   }
 }
 
+/* LIQUID RIBBONS */
 @keyframes heroRibbonOne {
-  from { transform: translate3d(0, 0, 0) rotate(-28deg); }
-  to { transform: translate3d(-30px, 20px, 0) rotate(-20deg); }
+  from {
+    transform: translate3d(0, 0, 0) rotate(-28deg);
+  }
+  to {
+    transform: translate3d(-24px, 15px, 0) rotate(-20deg);
+  }
 }
 
 @keyframes heroRibbonTwo {
-  from { transform: translate3d(0, 0, 0) rotate(-28deg); }
-  to { transform: translate3d(20px, -15px, 0) rotate(-35deg); }
+  from {
+    transform: translate3d(0, 0, 0) rotate(-28deg);
+  }
+  to {
+    transform: translate3d(16px, -12px, 0) rotate(-35deg);
+  }
 }
 
+/* FLOATING GLASS OBJECTS */
 @keyframes heroOrbFloatOne {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-22px) scale(1.04); }
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-16px) scale(1.03);
+  }
 }
 
 @keyframes heroOrbFloatTwo {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(-12px, -18px); }
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-9px, -13px);
+  }
 }
 
 @keyframes heroOrbFloatThree {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-15px); }
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
 }
 
+/* ACCESSIBILITY — REDUCE MOTION */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
