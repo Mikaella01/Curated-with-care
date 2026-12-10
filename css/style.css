@@ -1,52 +1,40 @@
-
-/* =====================================================
+/* =========================================================
    CURATED WITH CARE BY M.
-   GLOBAL DESIGN SYSTEM
-   DRAMATIC VELVET LUXURY
-   ===================================================== */
-
-/* 01. BRAND COLOURS */
+   GLOBAL DESIGN SYSTEM — WHITE / PLUM / BLUSH
+   ========================================================= */
 
 :root {
   --ivory: #FFFFFF;
-  --cream: #F7F9FA;
-  --champagne: #B9C9D0;
-  --dusty-rose: #DCE6EA;
-  --soft-rose: #EDF2F4;
-  --taupe: #718A96;
-  --deep-rose: #718A96;
-  --dark: #263640;
-  --muted: #73818A;
+  --cream: #FBF8F9;
+  --champagne: #C6A36B;
+  --dusty-rose: #E8C9B9;
+  --soft-rose: #FBF6F7;
+  --taupe: #A58B83;
+  --deep-rose: #8B536B;
+  --dark: #352832;
+  --muted: #897A80;
   --white: #FFFFFF;
-  --border: rgba(24, 55, 70, 0.12);
-  --sage: #B8C8C9;
-  --espresso: #183746;
+  --border: rgba(72, 36, 61, 0.12);
+  --sage: #D8C6B9;
+  --espresso: #291522;
 
-  --brand-plum: #183746;
-  --brand-deep-plum: #102A36;
-  --brand-champagne: var(--champagne);
-  --brand-ivory: var(--ivory);
-  --brand-cream: var(--cream);
-  --brand-rose-taupe: var(--dusty-rose);
-  --brand-mocha: var(--taupe);
+  --brand-plum: #48243D;
+  --brand-deep-plum: #291522;
+  --brand-champagne: #C6A36B;
+  --brand-ivory: #FFFFFF;
+  --brand-cream: #FBF8F9;
+  --brand-rose-taupe: #E8C9B9;
+  --brand-mocha: #A58B83;
 
-  --page-background: var(--ivory);
-  --surface-background: var(--white);
+  --page-background: #FFFFFF;
+  --surface-background: #FFFFFF;
 
-  --heading-font: 'Cormorant Garamond', serif;
-  --body-font: 'Montserrat', sans-serif;
-
-  --transition-smooth:
-    0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  --heading-font: "Cormorant Garamond", Georgia, serif;
+  --body-font: "Montserrat", Arial, sans-serif;
+  --transition-smooth: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 02. GLOBAL FOUNDATION */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
@@ -63,10 +51,7 @@ body {
   overflow-x: hidden;
 }
 
-::selection {
-  background: var(--champagne);
-  color: var(--espresso);
-}
+::selection { background: var(--dusty-rose); color: var(--espresso); }
 
 a {
   color: inherit;
@@ -74,28 +59,11 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+img { display: block; max-width: 100%; object-fit: cover; }
 
-button {
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-  object-fit: cover;
-}
-
-h1,
-h2,
-h3,
-.product-brand-name {
+h1, h2, h3, .product-brand-name {
   font-family: var(--heading-font);
   font-weight: 400;
 }
@@ -103,29 +71,18 @@ h3,
 em {
   font-family: var(--heading-font);
   font-weight: 400;
-  color: var(--taupe);
+  color: var(--brand-plum);
 }
 
-[hidden] {
-  display: none !important;
-}
+[hidden] { display: none !important; }
 
-/* 03. ACCESSIBILITY */
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
+button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
   outline: 2px solid var(--brand-champagne);
   outline-offset: 3px;
 }
 
-/* 04. SHARED SECTIONS */
-
-.section-padding {
-  padding: 100px 8%;
-}
+.section-padding { padding: 100px 8%; }
 
 .eyebrow {
   display: block;
@@ -137,11 +94,9 @@ textarea:focus-visible {
   line-height: 1.8;
 }
 
-/* 05. ANNOUNCEMENT BAR */
-
 .announcement {
-  background: #EAF1F4;
-  color: #315565;
+  background: var(--brand-deep-plum);
+  color: #FFFFFF;
   text-align: center;
   padding: 9px 12px;
   font-size: 9px;
@@ -149,8 +104,6 @@ textarea:focus-visible {
   letter-spacing: 2.5px;
   line-height: 1.7;
 }
-
-/* 06. HEADER AND NAVIGATION */
 
 .header {
   position: sticky;
@@ -162,9 +115,9 @@ textarea:focus-visible {
   justify-content: space-between;
   align-items: center;
   gap: 25px;
-  background: rgba(255, 255, 255, 0.97);
+  background: rgba(255,255,255,.97);
   border-bottom: 1px solid var(--border);
-  box-shadow: 0 3px 18px rgba(24, 55, 70, 0.035);
+  box-shadow: 0 3px 18px rgba(72,36,61,.035);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -177,7 +130,7 @@ textarea:focus-visible {
 }
 
 .brand-script {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 36px;
   font-weight: 500;
   color: var(--brand-plum);
@@ -205,9 +158,7 @@ textarea:focus-visible {
   transition: color var(--transition-smooth);
 }
 
-.header nav a:hover {
-  color: var(--brand-plum);
-}
+.header nav a:hover { color: var(--brand-plum); }
 
 .menu-toggle {
   display: none;
@@ -222,8 +173,8 @@ textarea:focus-visible {
   z-index: 101;
   padding: 10px 18px;
   background: transparent;
-  border: 1px solid #DCE6EA;
-  color: #315565;
+  border: 1px solid var(--dusty-rose);
+  color: var(--brand-plum);
   font-size: 10px;
   letter-spacing: 1px;
   white-space: nowrap;
@@ -233,19 +184,17 @@ textarea:focus-visible {
 .bag-button:hover {
   background: var(--brand-plum);
   border-color: var(--brand-plum);
-  color: var(--ivory);
+  color: #FFFFFF;
 }
-
-/* 07. SHARED BUTTONS AND LINKS */
 
 .primary-button {
   display: inline-block;
   padding: 15px 28px;
-  background: #315565;
+  background: var(--brand-plum);
   color: #FFFFFF;
-  border: 1px solid #315565;
+  border: 1px solid var(--brand-plum);
   font-size: 9px;
- font-weight: 500;
+  font-weight: 500;
   letter-spacing: 1.6px;
   text-align: center;
   transition: all var(--transition-smooth);
@@ -253,25 +202,21 @@ textarea:focus-visible {
 
 .primary-button:hover {
   background: #FFFFFF;
-  color: #315565;
-   border-color: #315565;
+  color: var(--brand-plum);
+  border-color: var(--brand-plum);
 }
 
 .text-link {
   display: inline-block;
   padding-bottom: 5px;
-  border-bottom: 1px solid var(--champagne);
+  border-bottom: 1px solid var(--brand-champagne);
   color: var(--brand-plum);
   font-size: 9px;
   letter-spacing: 2px;
   transition: border-color var(--transition-smooth);
 }
 
-.text-link:hover {
-  border-color: var(--brand-plum);
-}
-
-/* 08. HOMEPAGE INTRODUCTION BASE */
+.text-link:hover { border-color: var(--brand-plum); }
 
 .intro {
   position: relative;
@@ -280,11 +225,9 @@ textarea:focus-visible {
   max-width: none;
   margin: 0;
   padding: 100px 8%;
-  background: var(--ivory);
+  background: #FFFFFF;
   text-align: left;
 }
-
-/* 09. SHARED SECTION HEADINGS */
 
 .section-heading {
   display: flex;
@@ -294,25 +237,16 @@ textarea:focus-visible {
   margin-bottom: 40px;
 }
 
-.section-heading h2,
-.gift-content h2,
-.gift-finder h2 {
+.section-heading h2, .gift-content h2, .gift-finder h2 {
   color: var(--brand-plum);
   font-size: clamp(38px, 4vw, 53px);
   font-weight: 400;
   line-height: 1.15;
 }
 
-.section-heading p {
-  margin-top: 12px;
-  color: var(--muted);
-}
+.section-heading p { margin-top: 12px; color: var(--muted); }
 
-/* 10. HOMEPAGE COLLECTIONS */
-
-.collections {
-  background: var(--ivory);
-}
+.collections { background: #FFFFFF; }
 
 .collection-grid {
   display: grid;
@@ -320,50 +254,39 @@ textarea:focus-visible {
   gap: 25px;
 }
 
-.collection-card {
-  display: block;
-}
+.collection-card { display: block; }
 
 .collection-photo {
   height: 390px;
   background-size: cover;
   background-position: center;
-  transition: transform 0.7s ease;
+  transition: transform .7s ease;
 }
 
-.collection-card:hover .collection-photo {
-  transform: scale(1.015);
-}
+.collection-card:hover .collection-photo { transform: scale(1.015); }
 
 .photo-skincare {
-  background-image: url("https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=85");
+  background-image: url("../images/Website/collection-skincare.jpg");
 }
-
 .photo-gifts {
-  background-image: url("https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=800&q=85");
+  background-image: url("https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1600&q=88");
 }
-
 .photo-glow {
-  background-image: url("https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=800&q=85");
+  background-image: url("../images/Website/collection-glow.jpg");
 }
 
-.collection-caption {
-  padding: 20px 5px;
-}
-
+.collection-caption { padding: 20px 5px; }
 .collection-caption > span:first-child {
   color: var(--muted);
   font-size: 8px;
   letter-spacing: 2px;
 }
-
 .collection-caption h3 {
   margin: 5px 0;
   color: var(--brand-plum);
   font-size: 29px;
   font-weight: 400;
 }
-
 .discover {
   display: inline-block;
   margin-top: 8px;
@@ -372,18 +295,12 @@ textarea:focus-visible {
   letter-spacing: 2px;
 }
 
-/* 11. SHARED BRAND CARDS */
-
-.brands-section {
-  background: var(--cream);
-}
-
+.brands-section { background: var(--cream); }
 .brand-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 15px;
 }
-
 .brand-card {
   min-height: 155px;
   display: flex;
@@ -391,84 +308,45 @@ textarea:focus-visible {
   justify-content: center;
   align-items: center;
   padding: 20px 10px;
-  background: rgba(255, 255, 255, 0.65);
+  background: #FFFFFF;
   border: 1px solid var(--border);
   color: var(--brand-plum);
   transition: all var(--transition-smooth);
 }
-
 .brand-card:hover {
-  background: var(--ivory);
-  border-color: var(--champagne);
+  background: #FFFFFF;
+  border-color: var(--brand-champagne);
   transform: translateY(-4px);
 }
-
-.brand-card-name {
-  font-size: 20px;
-  letter-spacing: 1px;
-}
-
-/* 12. PRODUCT DETAILS */
+.brand-card-name { font-size: 20px; letter-spacing: 1px; }
 
 .product-details-section {
   padding: 80px 8%;
-  background: var(--ivory);
+  background: #FFFFFF;
 }
-
 .product-detail-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 45px;
 }
-
 .product-detail-info h2 {
   color: var(--brand-plum);
   font-size: 42px;
   line-height: 1.15;
 }
 
-/* 13. TABLET */
-
 @media (max-width: 1000px) {
-  .header {
-    padding: 15px 4%;
-    gap: 12px;
-  }
-
-  .header nav {
-    gap: 13px;
-  }
-
-  .brand {
-    min-width: 150px;
-  }
-
-  .brand-script {
-    font-size: 30px;
-  }
-
-  .brand-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .collection-photo {
-    height: 300px;
-  }
+  .header { padding: 15px 4%; gap: 12px; }
+  .header nav { gap: 13px; }
+  .brand { min-width: 150px; }
+  .brand-script { font-size: 30px; }
+  .brand-grid { grid-template-columns: repeat(3, 1fr); }
+  .collection-photo { height: 300px; }
 }
 
-/* 14. MOBILE */
-
 @media (max-width: 650px) {
-  .section-padding {
-    padding: 65px 6%;
-  }
-
-  .announcement {
-    padding: 8px 10px;
-    font-size: 8px;
-    letter-spacing: 1.5px;
-  }
-
+  .section-padding { padding: 65px 6%; }
+  .announcement { padding: 8px 10px; font-size: 8px; letter-spacing: 1.5px; }
   .header {
     min-height: 75px;
     padding: 12px 5%;
@@ -476,24 +354,10 @@ textarea:focus-visible {
     justify-content: space-between;
     gap: 10px;
   }
-
-  .brand {
-    min-width: 0;
-  }
-
-  .brand-script {
-    font-size: 29px;
-  }
-
-  .brand-by {
-    font-size: 8px;
-  }
-
-  .menu-toggle {
-    display: block;
-    order: 3;
-  }
-
+  .brand { min-width: 0; }
+  .brand-script { font-size: 29px; }
+  .brand-by { font-size: 8px; }
+  .menu-toggle { display: block; order: 3; }
   .header nav {
     display: none;
     position: absolute;
@@ -501,127 +365,53 @@ textarea:focus-visible {
     left: 0;
     width: 100%;
     padding: 20px;
-    background: var(--ivory);
+    background: #FFFFFF;
     border-top: 1px solid var(--border);
     flex-direction: column;
     align-items: flex-start;
     gap: 18px;
   }
-
-  .header nav.open {
-    display: flex;
-  }
-
-  .bag-button {
-    padding: 8px 10px;
-    font-size: 9px;
-  }
-
-  .header nav .instagram-link {
-    width: 28px;
-    height: 28px;
-    margin-top: 2px;
-  }
-
-  .header nav .instagram-link svg {
-    width: 23px;
-    height: 23px;
-  }
-
-  .intro {
-    padding: 70px 7%;
-  }
-
-  .section-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .collection-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .collection-photo {
-    height: 350px;
-  }
-
-  .brand-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .brand-card {
-    min-height: 125px;
-  }
-
-  .brand-card-name {
-    font-size: 17px;
-  }
-
-  .product-details-section {
-    padding: 55px 6%;
-  }
-
-  .product-detail-layout {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-
-  .product-detail-info h2 {
-    font-size: 37px;
-  }
-
-  .cart-panel {
-    padding: 50px 22px;
-  }
+  .header nav.open { display: flex; }
+  .bag-button { padding: 8px 10px; font-size: 9px; }
+  .header nav .instagram-link { width: 28px; height: 28px; margin-top: 2px; }
+  .header nav .instagram-link svg { width: 23px; height: 23px; }
+  .intro { padding: 70px 7%; }
+  .section-heading { align-items: flex-start; flex-direction: column; }
+  .collection-grid { grid-template-columns: 1fr; gap: 20px; }
+  .collection-photo { height: 350px; }
+  .brand-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .brand-card { min-height: 125px; }
+  .brand-card-name { font-size: 17px; }
+  .product-details-section { padding: 55px 6%; }
+  .product-detail-layout { grid-template-columns: 1fr; gap: 25px; }
+  .product-detail-info h2 { font-size: 37px; }
+  .cart-panel { padding: 50px 22px; }
 }
-
-/* 15. SMALL MOBILE */
 
 @media (max-width: 480px) {
-  .product-details-section {
-    padding: 45px 5%;
-  }
+  .product-details-section { padding: 45px 5%; }
 }
 
-/* 16. EDITORIAL SCROLL REVEAL */
-
-[data-editorial-reveal] {
-  opacity: 1;
-  transform: none;
-}
-
+[data-editorial-reveal] { opacity: 1; transform: none; }
 .reveal-active [data-editorial-reveal] {
   opacity: 0;
   transform: translateY(28px);
-  transition:
-    opacity 0.9s ease,
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity .9s ease, transform .9s cubic-bezier(.22,1,.36,1);
   will-change: opacity, transform;
 }
-
 .reveal-active [data-editorial-reveal].is-revealed {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* 17. ACCESSIBILITY — REDUCED MOTION */
-
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: .01ms !important;
     scroll-behavior: auto !important;
   }
-
   [data-editorial-reveal],
   .reveal-active [data-editorial-reveal],
   .reveal-active [data-editorial-reveal].is-revealed {
