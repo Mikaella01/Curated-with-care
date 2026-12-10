@@ -261,6 +261,22 @@
     const isGift = document.getElementById("isGift");
     const giftMessageArea = document.getElementById("giftMessageArea");
     const giftMessage = document.getElementById("giftMessage");
+    
+const citySelect = document.getElementById("city");
+const otherCityArea = document.getElementById("otherCityArea");
+const otherCityInput = document.getElementById("otherCity");
+
+citySelect.addEventListener("change", function () {
+  const isOther = citySelect.value === "Other";
+
+  otherCityArea.hidden = !isOther;
+  otherCityInput.required = isOther;
+
+  if (!isOther) {
+    otherCityInput.value = "";
+  }
+});
+
 
     const FREE_DELIVERY_THRESHOLD = 50;
     const DELIVERY_FEE = 4.50;
