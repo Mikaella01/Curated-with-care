@@ -264,29 +264,6 @@
 
 @media (max-width: 380px) {
 
-  .homepage .hero-world {
-    padding-right: 18px;
-    padding-left: 18px;
-  }
-
-  .homepage .hero-world__content h1 {
-    font-size: 47px;
-  }
-
-  .homepage .hero-world__content p {
-    font-size: 12px;
-  }
-
-  .homepage .hero-world__button {
-    gap: 10px;
-    padding: 0 15px;
-    font-size: 8px;
-  }
-
-  .homepage .hero-world__scroll {
-    left: 18px;
-  }
-
   .homepage .collection-photo {
     height: 320px;
   }
