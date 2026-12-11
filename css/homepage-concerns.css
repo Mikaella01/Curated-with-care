@@ -1,11 +1,11 @@
 
-/* SKIN CONCERNS — PEARL & ROYAL PLUM EDITORIAL */
+/* SKIN CONCERNS — WHITE, BLUSH & BURGUNDY EDITORIAL */
 
 .homepage .concern-edit {
   position: relative;
   padding: 110px clamp(22px,7vw,100px) 125px;
-  background: #FFFFFF;
-  color: #48243D;
+  background: #FFFCFB;
+  color: #351525;
 }
 
 .homepage .concern-edit::before {
@@ -14,7 +14,7 @@
   right: 9%;
   width: 1px;
   height: 85px;
-  background: linear-gradient(to bottom,#C6A36B,transparent);
+  background: linear-gradient(to bottom,#C5A276,transparent);
   content: "";
 }
 
@@ -25,12 +25,12 @@
 }
 
 .homepage .concern-edit-heading .eyebrow {
-  color: #A58B83;
+  color: #8A747A;
   letter-spacing: .22em;
 }
 
 .homepage .concern-edit-heading h2 {
-  color: #48243D;
+  color: #351525;
   font-weight: 400;
   font-size: clamp(45px,6vw,76px);
   line-height: 1.05;
@@ -38,11 +38,11 @@
 }
 
 .homepage .concern-edit-heading h2 em {
-  color: #A56F88;
+  color: #8A536B;
 }
 
 .homepage .concern-edit-heading p {
-  color: #75666D;
+  color: #786B70;
   max-width: 460px;
   line-height: 1.9;
 }
@@ -62,9 +62,9 @@
   min-height: clamp(340px,36vw,465px);
   overflow: hidden;
   border-radius: 2px;
-  background-color: #E8C9B9;
+  background-color: #F3E2E2;
   color: #FFFFFF;
-  box-shadow: 0 15px 40px rgba(72,36,61,.09);
+  box-shadow: 0 15px 40px rgba(53,21,37,.07);
 }
 
 .homepage .concern-editorial-card:nth-child(4),
@@ -107,7 +107,7 @@
   position: absolute;
   z-index: 3;
   inset: 13px;
-  border: 1px solid rgba(255,255,255,.72);
+  border: 1px solid rgba(255,255,255,.78);
   content: "";
   pointer-events: none;
   transition: inset .8s ease;
@@ -124,9 +124,9 @@
   padding: clamp(24px,3vw,40px);
   background: linear-gradient(
     to top,
-    rgba(41,21,34,.78),
-    rgba(72,36,61,.20) 48%,
-    rgba(72,36,61,.02)
+    rgba(53,21,37,.78),
+    rgba(80,24,47,.20) 48%,
+    rgba(80,24,47,.02)
   );
   color: #FFFFFF;
 }
@@ -142,7 +142,7 @@
   width: 30px;
   height: 1px;
   margin-top: 12px;
-  background: #C6A36B;
+  background: #C5A276;
   content: "";
 }
 
@@ -160,7 +160,7 @@
 }
 
 .homepage .concern-editorial-overlay .concern-discover::after {
-  color: #E6D3B7;
+  color: #F3E2E2;
 }
 
 @media (hover:hover) and (pointer:fine) {
