@@ -2,7 +2,7 @@
 /* =========================================================
    CURATED WITH CARE BY M.
    RESPONSIVE EDITORIAL LAYOUT
-   PLUM • CHAMPAGNE • PEARL
+   WHITE • BLUSH • BURGUNDY • CHAMPAGNE
    ========================================================= */
 
 /* TABLET */
@@ -100,13 +100,13 @@
     background-image:
       linear-gradient(
         90deg,
-        rgba(41, 21, 34, .78) 0%,
-        rgba(41, 21, 34, .48) 60%,
-        rgba(41, 21, 34, .22) 100%
+        rgba(53, 21, 37, .78) 0%,
+        rgba(53, 21, 37, .48) 60%,
+        rgba(53, 21, 37, .22) 100%
       ),
       linear-gradient(
         0deg,
-        rgba(41, 21, 34, .30),
+        rgba(53, 21, 37, .30),
         transparent 65%
       ),
       url("../images/hero-world.png");
@@ -118,7 +118,7 @@
   .homepage .hero-world::after {
     background: linear-gradient(
       90deg,
-      rgba(41, 21, 34, .12),
+      rgba(53, 21, 37, .12),
       transparent
     );
   }
@@ -135,7 +135,7 @@
   .homepage .hero-world__eyebrow {
     max-width: 310px;
     margin-bottom: 18px;
-    color: #E8D5B6;
+    color: #F3E2E2;
     font-size: 9px;
     letter-spacing: .16em;
   }
