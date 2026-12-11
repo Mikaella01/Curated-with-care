@@ -1,11 +1,11 @@
- 
-/* GIFT FINDER — PEARL & ROYAL PLUM EDITORIAL */
+
+/* GIFT FINDER — WHITE, BLUSH & BURGUNDY */
 
 .homepage .gift-finder {
   position: relative;
   padding: clamp(82px,9vw,128px) clamp(22px,7vw,100px);
   overflow: hidden;
-  background: #FBF8F9;
+  background: #FFFCFB;
   text-align: center;
 }
 
@@ -14,7 +14,7 @@
   position: absolute;
   width: min(320px,35vw);
   height: min(320px,35vw);
-  border: 1px solid rgba(198,163,107,.18);
+  border: 1px solid rgba(197,162,118,.18);
   border-radius: 50%;
   content: "";
   pointer-events: none;
@@ -33,7 +33,7 @@
 .homepage .gift-finder > .eyebrow {
   display: block;
   margin: 0 0 19px;
-  color: #A58B83;
+  color: #8A747A;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: .24em;
@@ -41,7 +41,7 @@
 
 .homepage .gift-finder > h2 {
   margin: 0 0 17px;
-  color: #48243D;
+  color: #351525;
   font-family: var(--home-serif);
   font-size: clamp(44px,5.5vw,72px);
   font-weight: 500;
@@ -50,14 +50,14 @@
 }
 
 .homepage .gift-finder > h2 em {
-  color: #A56F88;
+  color: #8A536B;
   font-weight: 400;
 }
 
 .homepage .gift-finder > p {
   max-width: 440px;
   margin: 0 auto 43px;
-  color: #75666D;
+  color: #786B70;
   font-size: 12px;
   line-height: 1.95;
 }
@@ -72,16 +72,16 @@
   width: min(820px,100%);
   margin: 0 auto;
   padding: clamp(28px,4.5vw,54px);
-  border: 1px solid rgba(198,163,107,.35);
+  border: 1px solid rgba(197,162,118,.35);
   background: #FFFFFF;
-  box-shadow: 0 20px 60px rgba(72,36,61,.055);
+  box-shadow: 0 20px 60px rgba(53,21,37,.055);
   text-align: left;
 }
 
 .homepage .gift-finder .finder-box label {
   display: block;
   margin: 7px 0 8px;
-  color: #48243D;
+  color: #50182F;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: .14em;
@@ -92,11 +92,11 @@
   width: 100%;
   min-height: 54px;
   padding: 0 15px;
-  border: 1px solid rgba(72,36,61,.16);
+  border: 1px solid rgba(80,24,47,.16);
   border-radius: 0;
   outline: none;
   background: #FFFFFF;
-  color: #48243D;
+  color: #351525;
   font-family: var(--home-sans);
   font-size: 11px;
   cursor: pointer;
@@ -104,8 +104,8 @@
 }
 
 .homepage .gift-finder .finder-box select:focus {
-  border-color: #C6A36B;
-  box-shadow: 0 0 0 3px rgba(198,163,107,.12);
+  border-color: #C5A276;
+  box-shadow: 0 0 0 3px rgba(197,162,118,.12);
 }
 
 .homepage .gift-finder #findGift {
@@ -113,9 +113,9 @@
   width: 100%;
   min-height: 53px;
   margin-top: 18px;
-  border: 1px solid #48243D;
+  border: 1px solid #50182F;
   border-radius: 0;
-  background: #48243D;
+  background: #50182F;
   color: #FFFFFF;
   font-family: var(--home-sans);
   font-size: 9px;
@@ -127,14 +127,14 @@
 
 .homepage .gift-finder #findGift:hover {
   background: #FFFFFF;
-  color: #48243D;
+  color: #50182F;
   transform: translateY(-2px);
 }
 
 .homepage .gift-finder #giftResult {
   grid-column: 1 / -1;
   margin-top: 20px;
-  color: #48243D;
+  color: #351525;
   font-size: 12px;
   line-height: 1.9;
 }
@@ -145,11 +145,11 @@
 
 .homepage .gift-finder .gift-result-heading {
   padding: 24px 0 18px;
-  border-top: 1px solid rgba(198,163,107,.35);
+  border-top: 1px solid rgba(197,162,118,.35);
 }
 
 .homepage .gift-finder .gift-result-heading > span {
-  color: #A58B83;
+  color: #8A747A;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: .2em;
@@ -157,7 +157,7 @@
 
 .homepage .gift-finder .gift-result-heading h3 {
   margin: 8px 0;
-  color: #48243D;
+  color: #351525;
   font-family: var(--home-serif);
   font-size: 31px;
   font-weight: 500;
@@ -165,7 +165,7 @@
 
 .homepage .gift-finder .gift-result-heading p {
   margin: 0;
-  color: #75666D;
+  color: #786B70;
   font-size: 11px;
 }
 
@@ -182,8 +182,8 @@
   flex-direction: column;
   align-items: center;
   padding: 12px 12px 16px;
-  background: #FBF8F9;
-  color: #48243D;
+  background: #F7EEEE;
+  color: #351525;
   text-align: center;
   text-decoration: none;
   transition: transform .3s ease,box-shadow .3s ease;
@@ -191,7 +191,7 @@
 
 .homepage .gift-finder .gift-result-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(72,36,61,.07);
+  box-shadow: 0 12px 28px rgba(53,21,37,.07);
 }
 
 .homepage .gift-finder .gift-result-image {
@@ -212,7 +212,7 @@
 
 .homepage .gift-finder .gift-result-card h4 {
   margin: 12px 0 4px;
-  color: #48243D;
+  color: #50182F;
   font-family: var(--home-serif);
   font-size: 18px;
   font-weight: 500;
@@ -220,7 +220,7 @@
 }
 
 .homepage .gift-finder .gift-result-card > span {
-  color: #75666D;
+  color: #786B70;
   font-size: 10px;
 }
 
@@ -229,8 +229,8 @@
   display: inline-block;
   margin-top: 8px;
   padding-bottom: 5px;
-  border-bottom: 1px solid rgba(198,163,107,.65);
-  color: #48243D;
+  border-bottom: 1px solid rgba(197,162,118,.65);
+  color: #50182F;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: .15em;
