@@ -4,26 +4,28 @@
    HOMEPAGE FOUNDATION + BRAND DIRECTORY
    ========================================================= */
 
+
 :root {
-  --home-plum: #48243D;
-  --home-deep-plum: #291522;
-  --home-velvet: #351B2D;
-  --home-wine: #48243D;
-  --home-gold: #B99A70;
-  --home-champagne: #C6A36B;
-  --home-champagne-light: #E8C9B9;
-  --home-ivory: #FFFFFF;
-  --home-cream: #FBF8F9;
+  --home-plum: #50182F;
+  --home-deep-plum: #351525;
+  --home-velvet: #351525;
+  --home-wine: #50182F;
+  --home-gold: #C5A276;
+  --home-champagne: #C5A276;
+  --home-champagne-light: #F3E2E2;
+  --home-ivory: #FFFCFB;
+  --home-cream: #FFFCFB;
   --home-white: #FFFFFF;
-  --home-rose: #E8C9B9;
+  --home-rose: #F3E2E2;
   --home-mocha: #A58B83;
-  --home-text: #352832;
-  --home-muted: #81747B;
-  --home-border: rgba(72,36,61,.12);
+  --home-text: #351525;
+  --home-muted: #786B70;
+  --home-border: rgba(80,24,47,.10);
   --home-serif: "Cormorant Garamond", Georgia, serif;
   --home-sans: "Montserrat", Arial, sans-serif;
   --home-transition: .4s cubic-bezier(.2,.7,.2,1);
 }
+
 
 /* HOMEPAGE FOUNDATION */
 
