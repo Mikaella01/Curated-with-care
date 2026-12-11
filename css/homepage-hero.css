@@ -71,9 +71,116 @@
   opacity: .55;
 }
 
+/* SOFT EDITORIAL DECORATIVE LAYERS */
+
 .homepage .hero-world__liquid,
 .homepage .hero-world__objects {
-  display: none;
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.homepage .hero-world__liquid {
+  z-index: 2;
+  opacity: .48;
+}
+
+.homepage .hero-world__objects {
+  z-index: 3;
+}
+
+.homepage .liquid-ribbon {
+  position: absolute;
+  display: block;
+  width: clamp(260px, 35vw, 520px);
+  height: 150px;
+  border: 1px solid rgba(190, 160, 157, .20);
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.32),
+    rgba(220,194,190,.08),
+    rgba(255,255,255,.18)
+  );
+  filter: blur(1px);
+}
+
+.homepage .liquid-ribbon--one {
+  top: 17%;
+  right: -12%;
+  transform: rotate(-28deg);
+  animation: heroRibbonOne 18s ease-in-out infinite alternate;
+}
+
+.homepage .liquid-ribbon--two {
+  right: 4%;
+  bottom: 8%;
+  width: clamp(220px, 29vw, 420px);
+  height: 110px;
+  opacity: .65;
+  transform: rotate(-28deg);
+  animation: heroRibbonTwo 22s ease-in-out infinite alternate;
+}
+
+.homepage .hero-orb {
+  position: absolute;
+  display: block;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 25%,
+    rgba(255,255,255,.78),
+    rgba(239,222,219,.28) 48%,
+    rgba(190,160,157,.10) 75%
+  );
+  box-shadow:
+    inset -8px -10px 20px rgba(190,160,157,.10),
+    0 12px 35px rgba(120,90,90,.07);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.homepage .hero-orb--one {
+  top: 16%;
+  right: 13%;
+  width: 82px;
+  height: 82px;
+  animation: heroOrbFloatOne 9s ease-in-out infinite;
+}
+
+.homepage .hero-orb--two {
+  right: 32%;
+  bottom: 13%;
+  width: 52px;
+  height: 52px;
+  animation: heroOrbFloatTwo 11s ease-in-out infinite;
+}
+
+.homepage .hero-orb--three {
+  top: 48%;
+  right: 5%;
+  width: 34px;
+  height: 34px;
+  opacity: .55;
+  animation: heroOrbFloatThree 8s ease-in-out infinite;
+}
+
+/* KEEP THE TEXT ABOVE THE DECORATION */
+
+.homepage .hero-world__content,
+.homepage .hero-world__scroll {
+  z-index: 5;
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage .liquid-ribbon,
+  .homepage .hero-orb {
+    animation: none !important;
+  }
 }
 
 .homepage .hero-world::after {
