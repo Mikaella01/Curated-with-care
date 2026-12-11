@@ -1,139 +1,223 @@
 
-/* HOMEPAGE COLLECTIONS — WHITE, BLUSH & BURGUNDY EDITORIAL */
+/* =========================================================
+   CURATED WITH CARE BY M.
+   HOMEPAGE COLLECTIONS — IVORY & DUSTY BLUSH EDITORIAL
+   ========================================================= */
 
 .homepage .collections {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+
   padding: clamp(95px,11vw,145px) clamp(24px,6vw,85px);
-  background: #FFFFFF;
-  color: #351525;
+
+  background: #FBF9F7;
+  color: #554947;
 }
+
+
+/* SECTION DETAIL */
 
 .homepage .collections::before {
   position: absolute;
   top: 0;
   left: 50%;
+
   width: 1px;
   height: 65px;
-  background: linear-gradient(to bottom,#C5A276,transparent);
+
+  background: linear-gradient(
+    to bottom,
+    #BBA49A,
+    transparent
+  );
+
   content: "";
 }
 
+
+/* ---------------------------------------------------------
+   SECTION HEADING
+   --------------------------------------------------------- */
+
 .homepage .collections .section-heading {
   position: relative;
+
   max-width: 1450px;
   margin: 0 auto clamp(48px,6vw,78px);
+
   text-align: center;
 }
+
 
 .homepage .collections .section-heading .eyebrow {
   display: inline-block;
   margin-bottom: 20px;
-  color: #8A747A;
+
+  color: #9B8580;
+
   font-size: 9px;
   letter-spacing: .24em;
 }
 
+
 .homepage .collections .section-heading h2 {
   margin: 0;
-  color: #351525;
+
+  color: #554441;
+
+  font-family: var(--home-serif);
   font-size: clamp(48px,6vw,76px);
+  font-weight: 400;
   line-height: 1.05;
   letter-spacing: -.035em;
 }
 
+
 .homepage .collections .section-heading h2 em {
-  color: #8A536B;
+  color: #B18483;
+  font-weight: 400;
 }
+
+
+/* ---------------------------------------------------------
+   COLLECTION GRID
+   --------------------------------------------------------- */
 
 .homepage .collection-grid {
   display: grid;
+
   max-width: 1450px;
   margin: 0 auto;
+
   grid-template-columns: repeat(3,minmax(0,1fr));
   align-items: start;
+
   gap: clamp(20px,3.2vw,48px);
 }
+
+
+/* COLLECTION CARD */
 
 .homepage .collection-card {
   position: relative;
   display: block;
+
   min-width: 0;
-  color: #351525;
+
+  color: #554441;
   text-decoration: none;
 }
+
 
 .homepage .collection-card:nth-child(2) {
   margin-top: 48px;
 }
 
+
+/* ---------------------------------------------------------
+   COLLECTION IMAGES
+   --------------------------------------------------------- */
+
 .homepage .collection-photo {
   position: relative;
   isolation: isolate;
+
   height: clamp(320px,37vw,490px);
+
   overflow: hidden;
   border-radius: 2px;
-  background-color: #F7EEEE;
+
+  background-color: #F1E9E5;
   background-size: cover;
   background-position: center;
-  box-shadow: 0 16px 42px rgba(53,21,37,.06);
-  transition: transform .9s cubic-bezier(.2,.65,.25,1),
-             box-shadow .9s ease,
-             filter .7s ease;
+
+  box-shadow: 0 16px 42px rgba(90,72,65,.07);
+
+  transition:
+    transform .9s cubic-bezier(.2,.65,.25,1),
+    box-shadow .9s ease,
+    filter .7s ease;
 }
+
 
 .homepage .collection-card:nth-child(2) .collection-photo {
   height: clamp(365px,42vw,545px);
 }
 
+
+/* EXISTING IMAGE PATHS — PRESERVED */
+
 .homepage .collection-photo.photo-skincare {
   background-image: url("../images/Website/collection-skincare.jpg");
 }
+
 
 .homepage .collection-photo.photo-glow {
   background-image: url("../images/Website/collection-glow.jpg");
 }
 
+
 .homepage .collection-photo.photo-gifts {
   background-image: url("https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1600&q=88");
 }
+
+
+/* SOFT IMAGE OVERLAY */
 
 .homepage .collection-photo::after {
   position: absolute;
   z-index: 1;
   inset: 0;
+
   background: linear-gradient(
     180deg,
-    rgba(53,21,37,.02) 35%,
-    rgba(53,21,37,.28) 100%
+    rgba(70,54,49,.015) 35%,
+    rgba(70,54,49,.25) 100%
   );
+
   content: "";
   pointer-events: none;
+
   transition: opacity .7s ease;
 }
+
+
+/* FINE EDITORIAL FRAME */
 
 .homepage .collection-photo::before {
   position: absolute;
   z-index: 2;
   inset: 13px;
-  border: 1px solid rgba(255,255,255,.78);
+
+  border: 1px solid rgba(255,255,255,.82);
+
   content: "";
   pointer-events: none;
+
   opacity: .9;
+
   transition: inset .7s ease,opacity .5s ease;
 }
+
+
+/* ---------------------------------------------------------
+   COLLECTION CAPTIONS
+   --------------------------------------------------------- */
 
 .homepage .collection-caption {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
+
   padding: 23px 2px 0;
 }
 
+
 .homepage .collection-caption > span:first-child {
-  color: #8A747A;
+  color: #9B8580;
+
   font-family: var(--home-sans);
   font-size: 8px;
   font-weight: 500;
@@ -141,145 +225,215 @@
   text-transform: uppercase;
 }
 
+
 .homepage .collection-caption h3 {
   margin: 0;
-  color: #351525;
+
+  color: #554441;
+
+  font-family: var(--home-serif);
   font-size: clamp(27px,3vw,39px);
+  font-weight: 400;
   line-height: 1.1;
   letter-spacing: -.025em;
+
   transition: color .35s ease;
 }
+
+
+/* DISCOVER LINK */
 
 .homepage .collection-caption .discover {
   display: inline-flex;
   align-items: center;
   gap: 9px;
+
   margin-top: 5px;
-  color: #786B70;
+
+  color: #81736F;
+
   font-family: var(--home-sans);
   font-size: 8px;
   font-weight: 500;
   letter-spacing: .17em;
   text-transform: uppercase;
   white-space: nowrap;
+
   transition: color .35s ease,transform .35s ease;
 }
 
+
 .homepage .collection-caption .discover::after {
   content: "↗";
-  color: #C5A276;
+
+  color: #BBA49A;
   font-size: 15px;
+
   transition: transform .35s ease;
 }
 
+
+/* ---------------------------------------------------------
+   HOVER EFFECTS
+   --------------------------------------------------------- */
+
 @media (hover:hover) and (pointer:fine) {
+
   .homepage .collection-card:hover .collection-photo {
     transform: translateY(-7px);
+
     filter: brightness(1.035) saturate(1.035);
-    box-shadow: 0 27px 55px rgba(53,21,37,.12);
+
+    box-shadow: 0 27px 55px rgba(90,72,65,.12);
   }
+
 
   .homepage .collection-card:hover .collection-photo::before {
     inset: 19px;
     opacity: 1;
   }
 
+
   .homepage .collection-card:hover .collection-caption h3 {
-    color: #8A536B;
+    color: #B18483;
   }
+
 
   .homepage .collection-card:hover .collection-caption .discover {
     transform: translateX(4px);
-    color: #50182F;
+    color: #806B64;
   }
+
 
   .homepage .collection-card:hover .collection-caption .discover::after {
     transform: translate(3px,-3px);
   }
+
 }
 
+
+/* ---------------------------------------------------------
+   TABLET
+   --------------------------------------------------------- */
+
 @media (max-width:900px) {
+
   .homepage .collections {
     padding-right: 30px;
     padding-left: 30px;
   }
 
+
   .homepage .collection-grid {
     gap: 19px;
   }
+
 
   .homepage .collection-card:nth-child(2) {
     margin-top: 30px;
   }
 
+
   .homepage .collection-photo {
     height: 350px;
   }
+
 
   .homepage .collection-card:nth-child(2) .collection-photo {
     height: 390px;
   }
 
+
   .homepage .collection-caption h3 {
     font-size: 29px;
   }
+
 }
 
+
+/* ---------------------------------------------------------
+   MOBILE
+   --------------------------------------------------------- */
+
 @media (max-width:650px) {
+
   .homepage .collections {
     padding: 85px 23px 95px;
   }
+
 
   .homepage .collections .section-heading {
     margin-bottom: 42px;
     text-align: left;
   }
 
+
   .homepage .collections .section-heading h2 {
     font-size: clamp(43px,11vw,60px);
   }
+
 
   .homepage .collection-grid {
     grid-template-columns: 1fr;
     gap: 43px;
   }
 
+
   .homepage .collection-card:nth-child(2) {
     margin-top: 0;
   }
+
 
   .homepage .collection-photo,
   .homepage .collection-card:nth-child(2) .collection-photo {
     height: clamp(350px,105vw,480px);
   }
 
+
   .homepage .collection-caption {
     padding-top: 18px;
     gap: 10px;
   }
 
+
   .homepage .collection-caption h3 {
     font-size: 34px;
   }
+
 }
 
+
+/* ---------------------------------------------------------
+   SMALL PHONES
+   --------------------------------------------------------- */
+
 @media (max-width:380px) {
+
   .homepage .collections {
     padding-right: 19px;
     padding-left: 19px;
   }
+
 
   .homepage .collection-photo,
   .homepage .collection-card:nth-child(2) .collection-photo {
     height: 340px;
   }
 
+
   .homepage .collection-caption h3 {
     font-size: 31px;
   }
+
 }
 
+
+/* ---------------------------------------------------------
+   ACCESSIBILITY
+   --------------------------------------------------------- */
+
 @media (prefers-reduced-motion:reduce) {
+
   .homepage .collection-photo,
   .homepage .collection-photo::before,
   .homepage .collection-photo::after,
@@ -287,4 +441,5 @@
   .homepage .collection-caption .discover {
     transition: none;
   }
+
 }
