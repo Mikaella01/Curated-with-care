@@ -109,7 +109,7 @@
         rgba(41, 21, 34, .30),
         transparent 65%
       ),
-      url("../images/hero-world.jpg");
+      url("../images/hero-world.png");
     background-position: center;
     background-size: cover;
     animation-duration: 34s;
