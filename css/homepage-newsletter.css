@@ -1,13 +1,13 @@
 
-/* NEWSLETTER — PEARL & ROYAL PLUM EDITORIAL */
+/* NEWSLETTER — WHITE, BLUSH & BURGUNDY */
 
 .homepage .newsletter {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   padding: clamp(90px,10vw,135px) 24px;
-  background: #FBF8F9;
-  color: #48243D;
+  background: #FFFFFF;
+  color: #351525;
   text-align: center;
 }
 
@@ -17,7 +17,7 @@
   z-index: -1;
   width: 330px;
   height: 330px;
-  border: 1px solid rgba(198,163,107,.2);
+  border: 1px solid rgba(197,162,118,.2);
   border-radius: 50%;
   content: "";
   pointer-events: none;
@@ -38,7 +38,7 @@
 .homepage .newsletter > .eyebrow {
   display: block;
   margin-bottom: 19px;
-  color: #A58B83;
+  color: #8A747A;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: .25em;
@@ -50,13 +50,13 @@
   width: 25px;
   height: 1px;
   margin: 0 12px 3px;
-  background: #C6A36B;
+  background: #C5A276;
   content: "";
 }
 
 .homepage .newsletter h2 {
   margin: 0 0 17px;
-  color: #48243D;
+  color: #351525;
   font-family: var(--home-serif,"Cormorant Garamond",Georgia,serif);
   font-size: clamp(44px,5.5vw,70px);
   font-weight: 500;
@@ -67,7 +67,7 @@
 .homepage .newsletter > p:not(#newsletterMessage) {
   max-width: 440px;
   margin: 0 auto 32px;
-  color: #75666D;
+  color: #786B70;
   font-size: 11px;
   line-height: 2;
 }
@@ -86,10 +86,10 @@
   min-width: 0;
   min-height: 54px;
   padding: 0 18px;
-  border: 1px solid rgba(72,36,61,.19);
+  border: 1px solid rgba(80,24,47,.19);
   border-radius: 0;
-  background: #FFFFFF;
-  color: #48243D;
+  background: #FFFCFB;
+  color: #351525;
   font-family: var(--home-sans,"Montserrat",Arial,sans-serif);
   font-size: 11px;
   transition: border-color .25s ease,box-shadow .25s ease;
@@ -100,9 +100,9 @@
 }
 
 .homepage #newsletterEmail:focus {
-  border-color: #C6A36B;
+  border-color: #C5A276;
   outline: none;
-  box-shadow: 0 0 0 3px rgba(198,163,107,.12);
+  box-shadow: 0 0 0 3px rgba(197,162,118,.12);
 }
 
 .homepage .newsletter-consent {
@@ -119,13 +119,13 @@
   width: 13px;
   height: 13px;
   margin-top: 3px;
-  accent-color: #48243D;
+  accent-color: #50182F;
   cursor: pointer;
 }
 
 .homepage .newsletter-consent label {
   max-width: 475px;
-  color: #75666D;
+  color: #786B70;
   font-size: 9px;
   line-height: 1.8;
   text-align: left;
@@ -135,9 +135,9 @@
   flex: 0 0 auto;
   min-height: 54px;
   padding: 0 28px;
-  border: 1px solid #48243D;
+  border: 1px solid #50182F;
   border-radius: 0;
-  background: #48243D;
+  background: #50182F;
   color: #FFFFFF;
   font-family: var(--home-sans,"Montserrat",Arial,sans-serif);
   font-size: 8px;
@@ -149,8 +149,8 @@
 
 .homepage #newsletterForm button:hover:not(:disabled) {
   background: #FFFFFF;
-  color: #48243D;
-  border-color: #C6A36B;
+  color: #50182F;
+  border-color: #C5A276;
 }
 
 .homepage #newsletterForm button:disabled {
@@ -162,7 +162,7 @@
   min-height: 22px;
   max-width: 560px;
   margin: 17px auto 0;
-  color: #48243D;
+  color: #50182F;
   font-size: 10px;
   line-height: 1.8;
 }
