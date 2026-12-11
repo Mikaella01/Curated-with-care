@@ -96,18 +96,15 @@
   outline-offset: 4px;
 }
 
-
-/* =========================================================
-   BRAND DIRECTORY — EDITORIAL WHITE & MEDITERRANEAN BLUE
-   ========================================================= */
+/* BRAND DIRECTORY */
 
 .homepage .brand-edit {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(90px, 10vw, 145px) clamp(22px, 7vw, 110px);
-  background: #FFFFFF;
-  color: #183746;
+  padding: clamp(85px,10vw,135px) clamp(22px,7vw,110px);
+  background: var(--home-cream);
+  color: var(--home-text);
 }
 
 .homepage .brand-edit-inner {
@@ -117,39 +114,30 @@
   margin: 0 auto;
 }
 
-/* HEADING */
-
 .homepage .brand-edit-heading {
-  max-width: 720px;
-  margin: 0 auto 65px;
+  max-width: 700px;
+  margin: 0 auto 55px;
   text-align: center;
 }
 
 .homepage .brand-edit-heading .eyebrow {
-  color: #71808A;
-  letter-spacing: .24em;
+  color: var(--home-mocha);
 }
 
 .homepage .brand-edit-heading h2 {
-  margin: 0 0 22px;
-  color: #183746;
-  font-size: clamp(44px, 6vw, 76px);
-  font-weight: 400;
+  margin: 0 0 18px;
+  color: var(--home-plum);
+  font-size: clamp(45px,6vw,76px);
+  font-weight: 500;
   line-height: .98;
   letter-spacing: -.035em;
-}
-
-.homepage .brand-edit-heading h2 em {
-  color: #718D9A;
-  font-weight: 400;
 }
 
 .homepage .brand-edit-heading p {
   max-width: 490px;
   margin: 0 auto;
-  color: #71808A;
+  color: var(--home-muted);
   font-size: 13px;
-  line-height: 2;
 }
 
 /* DIRECTORY INTRODUCTION */
@@ -159,15 +147,14 @@
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  padding: 18px 0;
-  margin: 0 0 10px;
-  border-top: 1px solid #E5EBEE;
-  border-bottom: 1px solid #E5EBEE;
-  color: #315565;
+  padding: 20px 0;
+  margin: 20px 0 8px;
+  border-top: 1px solid var(--home-border);
+  border-bottom: 1px solid var(--home-border);
+  color: var(--home-plum);
   font-family: var(--home-sans);
   font-size: 9px;
-  font-weight: 500;
-  letter-spacing: .19em;
+  letter-spacing: .16em;
   text-transform: uppercase;
 }
 
@@ -175,107 +162,62 @@
 
 .homepage .brand-edit-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid #E5EBEE;
-  border-left: 1px solid #E5EBEE;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  border-top: 1px solid var(--home-border);
+  border-left: 1px solid var(--home-border);
 }
 
 .homepage .brand-edit-item {
   position: relative;
   display: flex;
   min-width: 0;
-  min-height: 205px;
+  min-height: 195px;
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  padding: 27px 24px;
-  border-right: 1px solid #E5EBEE;
-  border-bottom: 1px solid #E5EBEE;
-  background: #FFFFFF;
+  padding: 26px 23px;
+  border-right: 1px solid var(--home-border);
+  border-bottom: 1px solid var(--home-border);
+  background: rgba(255,255,255,.72);
   transition:
-    background .4s ease,
-    transform .4s ease,
-    box-shadow .4s ease;
+    background .35s ease,
+    transform .35s ease;
 }
 
 .homepage .brand-edit-number {
-  color: #8799A2;
+  color: var(--home-muted);
   font-family: var(--home-sans);
   font-size: 9px;
-  letter-spacing: .17em;
+  letter-spacing: .16em;
 }
 
 .homepage .brand-edit-name {
   display: block;
-  margin: 25px 0 9px;
-  color: #183746;
+  margin: 24px 0 8px;
+  color: var(--home-plum);
   font-family: var(--home-serif);
-  font-size: clamp(23px, 2.2vw, 31px);
+  font-size: clamp(22px,2.2vw,30px);
   font-weight: 500;
   line-height: 1.05;
-  letter-spacing: .015em;
 }
 
 .homepage .brand-edit-description {
   max-width: 210px;
-  color: #7A8990;
+  color: var(--home-muted);
   font-family: var(--home-sans);
   font-size: 10px;
-  line-height: 1.8;
+  line-height: 1.7;
 }
 
 .homepage .brand-edit-arrow {
   position: absolute;
   top: 24px;
-  right: 23px;
-  color: #8FA8B3;
+  right: 22px;
+  color: var(--home-gold);
   font-size: 17px;
   transition:
-    transform .4s ease,
-    color .4s ease;
-}
-
-/* BRAND-SPECIFIC TYPOGRAPHY */
-
-.homepage .brand-anua .brand-edit-name {
-  letter-spacing: .12em;
-}
-
-.homepage .brand-joseon .brand-edit-name {
-  font-size: clamp(21px, 2vw, 28px);
-  line-height: 1.02;
-}
-
-.homepage .brand-cosrx .brand-edit-name {
-  font-family: var(--home-sans);
-  font-size: 25px;
-  font-weight: 500;
-  letter-spacing: .08em;
-}
-
-.homepage .brand-medicube .brand-edit-name {
-  font-family: var(--home-sans);
-  font-size: 25px;
-  font-weight: 500;
-  letter-spacing: -.04em;
-}
-
-.homepage .brand-skin1004 .brand-edit-name {
-  font-family: var(--home-sans);
-  font-size: 23px;
-  font-weight: 500;
-  letter-spacing: .04em;
-}
-
-.homepage .brand-torriden .brand-edit-name {
-  font-size: 29px;
-}
-
-.homepage .brand-vt .brand-edit-name {
-  font-family: var(--home-sans);
-  font-size: 22px;
-  font-weight: 500;
-  letter-spacing: .07em;
+    transform .35s ease,
+    color .35s ease;
 }
 
 /* DIRECTORY FOOTER */
@@ -284,30 +226,27 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 25px;
-  padding-top: 32px;
+  gap: 24px;
+  padding-top: 30px;
 }
 
 .homepage .brand-edit-footer p {
   max-width: 430px;
   margin: 0;
-  color: #71808A;
-  font-family: var(--home-sans);
-  font-size: 10px;
-  letter-spacing: .13em;
-  line-height: 1.9;
+  color: var(--home-muted);
+  font-size: 12px;
+  line-height: 1.8;
 }
 
 .homepage .brand-edit-footer a {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #A8BBC3;
-  color: #315565;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(72,36,61,.35);
+  color: var(--home-plum);
   font-family: var(--home-sans);
   font-size: 9px;
-  font-weight: 500;
   letter-spacing: .15em;
   text-transform: uppercase;
   transition:
@@ -316,93 +255,67 @@
     border-color .3s ease;
 }
 
-.homepage .brand-edit-footer a span {
+.homepage .brand-edit-footer a::after {
+  content: "↗";
   font-size: 15px;
 }
 
-/* HOVER EFFECTS */
+/* INTERACTION */
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover:hover) and (pointer:fine) {
   .homepage .brand-edit-item:hover {
     z-index: 1;
-    background: #F7F9FA;
+    background: #FFFFFF;
     transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(24, 55, 70, .045);
   }
 
   .homepage .brand-edit-item:hover .brand-edit-arrow {
-    color: #315565;
-    transform: translate(4px, -4px);
+    color: var(--home-plum);
+    transform: translate(4px,-4px);
   }
 
   .homepage .brand-edit-footer a:hover {
     gap: 18px;
-    color: #183746;
-    border-color: #315565;
+    border-color: var(--home-plum);
   }
 }
 
-/* TABLET */
+/* RESPONSIVE */
 
-@media (max-width: 900px) {
+@media (max-width:900px) {
   .homepage .brand-edit-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2,minmax(0,1fr));
   }
 }
 
-/* MOBILE */
-
-@media (max-width: 600px) {
-  .homepage .brand-edit {
-    padding: 85px 20px;
-  }
-
-  .homepage .brand-edit-heading {
-    margin-bottom: 45px;
-  }
-
-  .homepage .brand-edit-heading h2 {
-    font-size: clamp(41px, 11vw, 58px);
-  }
-
-  .homepage .brand-edit-item {
-    min-height: 175px;
-    padding: 21px 15px;
-  }
-
-  .homepage .brand-edit-name {
-    font-size: 23px;
-  }
-
-  .homepage .brand-edit-description {
-    font-size: 9px;
-  }
-
-  .homepage .brand-edit-arrow {
-    top: 19px;
-    right: 15px;
-  }
-
+@media (max-width:760px) {
+  .homepage .brand-edit-intro,
   .homepage .brand-edit-footer {
     align-items: flex-start;
     flex-direction: column;
-    gap: 20px;
   }
 }
 
-@media (max-width: 360px) {
-  .homepage .brand-edit-grid {
-    grid-template-columns: 1fr;
+@media (max-width:500px) {
+  .homepage .brand-edit-item {
+    min-height: 165px;
+    padding: 20px 15px;
   }
 
-  .homepage .brand-edit-item {
-    min-height: 155px;
+  .homepage .brand-edit-name {
+    margin-top: 24px;
+    font-size: 23px;
+  }
+
+  .homepage .brand-edit-arrow {
+    top: 20px;
+    right: 15px;
   }
 }
 
 /* ACCESSIBILITY */
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion:reduce) {
   .homepage .brand-edit-item,
   .homepage .brand-edit-arrow,
   .homepage .brand-edit-footer a {
