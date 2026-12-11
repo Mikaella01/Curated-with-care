@@ -1,13 +1,13 @@
 
-/* HOMEPAGE COLLECTIONS — ROYAL PLUM EDITORIAL */
+/* HOMEPAGE COLLECTIONS — WHITE, BLUSH & BURGUNDY EDITORIAL */
 
 .homepage .collections {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   padding: clamp(95px,11vw,145px) clamp(24px,6vw,85px);
-  background: #FBF8F9;
-  color: #48243D;
+  background: #FFFFFF;
+  color: #351525;
 }
 
 .homepage .collections::before {
@@ -16,7 +16,7 @@
   left: 50%;
   width: 1px;
   height: 65px;
-  background: linear-gradient(to bottom,#C6A36B,transparent);
+  background: linear-gradient(to bottom,#C5A276,transparent);
   content: "";
 }
 
@@ -30,21 +30,21 @@
 .homepage .collections .section-heading .eyebrow {
   display: inline-block;
   margin-bottom: 20px;
-  color: #A58B83;
+  color: #8A747A;
   font-size: 9px;
   letter-spacing: .24em;
 }
 
 .homepage .collections .section-heading h2 {
   margin: 0;
-  color: #48243D;
+  color: #351525;
   font-size: clamp(48px,6vw,76px);
   line-height: 1.05;
   letter-spacing: -.035em;
 }
 
 .homepage .collections .section-heading h2 em {
-  color: #A56F88;
+  color: #8A536B;
 }
 
 .homepage .collection-grid {
@@ -60,7 +60,7 @@
   position: relative;
   display: block;
   min-width: 0;
-  color: #48243D;
+  color: #351525;
   text-decoration: none;
 }
 
@@ -74,10 +74,10 @@
   height: clamp(320px,37vw,490px);
   overflow: hidden;
   border-radius: 2px;
-  background-color: #F1E8EB;
+  background-color: #F7EEEE;
   background-size: cover;
   background-position: center;
-  box-shadow: 0 16px 42px rgba(72,36,61,.07);
+  box-shadow: 0 16px 42px rgba(53,21,37,.06);
   transition: transform .9s cubic-bezier(.2,.65,.25,1),
              box-shadow .9s ease,
              filter .7s ease;
@@ -105,8 +105,8 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(41,21,34,.02) 35%,
-    rgba(41,21,34,.28) 100%
+    rgba(53,21,37,.02) 35%,
+    rgba(53,21,37,.28) 100%
   );
   content: "";
   pointer-events: none;
@@ -117,7 +117,7 @@
   position: absolute;
   z-index: 2;
   inset: 13px;
-  border: 1px solid rgba(255,255,255,.72);
+  border: 1px solid rgba(255,255,255,.78);
   content: "";
   pointer-events: none;
   opacity: .9;
@@ -133,7 +133,7 @@
 }
 
 .homepage .collection-caption > span:first-child {
-  color: #A58B83;
+  color: #8A747A;
   font-family: var(--home-sans);
   font-size: 8px;
   font-weight: 500;
@@ -143,7 +143,7 @@
 
 .homepage .collection-caption h3 {
   margin: 0;
-  color: #48243D;
+  color: #351525;
   font-size: clamp(27px,3vw,39px);
   line-height: 1.1;
   letter-spacing: -.025em;
@@ -155,7 +155,7 @@
   align-items: center;
   gap: 9px;
   margin-top: 5px;
-  color: #75666D;
+  color: #786B70;
   font-family: var(--home-sans);
   font-size: 8px;
   font-weight: 500;
@@ -167,7 +167,7 @@
 
 .homepage .collection-caption .discover::after {
   content: "↗";
-  color: #C6A36B;
+  color: #C5A276;
   font-size: 15px;
   transition: transform .35s ease;
 }
@@ -176,7 +176,7 @@
   .homepage .collection-card:hover .collection-photo {
     transform: translateY(-7px);
     filter: brightness(1.035) saturate(1.035);
-    box-shadow: 0 27px 55px rgba(72,36,61,.14);
+    box-shadow: 0 27px 55px rgba(53,21,37,.12);
   }
 
   .homepage .collection-card:hover .collection-photo::before {
@@ -185,12 +185,12 @@
   }
 
   .homepage .collection-card:hover .collection-caption h3 {
-    color: #A56F88;
+    color: #8A536B;
   }
 
   .homepage .collection-card:hover .collection-caption .discover {
     transform: translateX(4px);
-    color: #48243D;
+    color: #50182F;
   }
 
   .homepage .collection-card:hover .collection-caption .discover::after {
