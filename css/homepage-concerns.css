@@ -1,11 +1,11 @@
 
-/* SKIN CONCERNS — WHITE, BLUSH & BURGUNDY EDITORIAL */
+/* SKIN CONCERNS — SOFT LUXURY EDITORIAL */
 
 .homepage .concern-edit {
   position: relative;
-  padding: 110px clamp(22px,7vw,100px) 125px;
-  background: #FFFCFB;
-  color: #351525;
+  padding: 115px clamp(22px, 7vw, 100px) 125px;
+  background: #FFFFFF;
+  color: #554441;
 }
 
 .homepage .concern-edit::before {
@@ -14,7 +14,7 @@
   right: 9%;
   width: 1px;
   height: 85px;
-  background: linear-gradient(to bottom,#C5A276,transparent);
+  background: linear-gradient(to bottom, #C9B7AD, transparent);
   content: "";
 }
 
@@ -25,25 +25,26 @@
 }
 
 .homepage .concern-edit-heading .eyebrow {
-  color: #8A747A;
+  color: #A1847C;
   letter-spacing: .22em;
 }
 
 .homepage .concern-edit-heading h2 {
-  color: #351525;
+  color: #554441;
   font-weight: 400;
-  font-size: clamp(45px,6vw,76px);
+  font-size: clamp(45px, 6vw, 76px);
   line-height: 1.05;
   letter-spacing: -.035em;
 }
 
 .homepage .concern-edit-heading h2 em {
-  color: #8A536B;
+  color: #B18483;
 }
 
 .homepage .concern-edit-heading p {
-  color: #786B70;
   max-width: 460px;
+  margin: 20px auto 0;
+  color: #81736F;
   line-height: 1.9;
 }
 
@@ -51,7 +52,7 @@
   display: grid;
   max-width: 1450px;
   margin: 0 auto;
-  grid-template-columns: repeat(6,minmax(0,1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -59,18 +60,18 @@
   position: relative;
   isolation: isolate;
   grid-column: span 2;
-  min-height: clamp(340px,36vw,465px);
+  min-height: clamp(340px, 36vw, 465px);
   overflow: hidden;
-  border-radius: 2px;
-  background-color: #F3E2E2;
+  border-radius: 3px;
+  background-color: #F1E9E5;
   color: #FFFFFF;
-  box-shadow: 0 15px 40px rgba(53,21,37,.07);
+  box-shadow: 0 15px 40px rgba(85, 68, 65, .07);
 }
 
 .homepage .concern-editorial-card:nth-child(4),
 .homepage .concern-editorial-card:nth-child(5) {
   grid-column: span 3;
-  min-height: clamp(300px,29vw,390px);
+  min-height: clamp(300px, 29vw, 390px);
 }
 
 .homepage .concern-editorial-image {
@@ -79,8 +80,10 @@
   z-index: -1;
   background-position: center;
   background-size: cover;
-  filter: saturate(.86) brightness(1.02);
-  transition: transform 1.3s cubic-bezier(.2,.65,.25,1),filter 1s ease;
+  filter: saturate(.82) brightness(1.03);
+  transition:
+    transform 1.3s cubic-bezier(.2, .65, .25, 1),
+    filter 1s ease;
 }
 
 .homepage .concern-card--hydration .concern-editorial-image {
@@ -107,7 +110,7 @@
   position: absolute;
   z-index: 3;
   inset: 13px;
-  border: 1px solid rgba(255,255,255,.78);
+  border: 1px solid rgba(255, 255, 255, .72);
   content: "";
   pointer-events: none;
   transition: inset .8s ease;
@@ -121,18 +124,18 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
-  padding: clamp(24px,3vw,40px);
+  padding: clamp(24px, 3vw, 40px);
   background: linear-gradient(
     to top,
-    rgba(53,21,37,.78),
-    rgba(80,24,47,.20) 48%,
-    rgba(80,24,47,.02)
+    rgba(55, 43, 40, .72),
+    rgba(75, 58, 53, .18) 48%,
+    rgba(75, 58, 53, .02)
   );
   color: #FFFFFF;
 }
 
 .homepage .concern-editorial-overlay > span:first-child {
-  color: rgba(255,255,255,.94);
+  color: rgba(255, 255, 255, .94);
   letter-spacing: .19em;
   font-size: 8px;
 }
@@ -142,31 +145,31 @@
   width: 30px;
   height: 1px;
   margin-top: 12px;
-  background: #C5A276;
+  background: #D8C6B9;
   content: "";
 }
 
 .homepage .concern-editorial-overlay h3 {
   color: #FFFFFF;
   font-weight: 400;
-  font-size: clamp(30px,3.2vw,44px);
+  font-size: clamp(30px, 3.2vw, 44px);
   line-height: 1.05;
 }
 
 .homepage .concern-editorial-overlay .concern-discover {
-  color: rgba(255,255,255,.94);
+  color: rgba(255, 255, 255, .94);
   letter-spacing: .16em;
   font-size: 8px;
 }
 
 .homepage .concern-editorial-overlay .concern-discover::after {
-  color: #F3E2E2;
+  color: #E8DAD2;
 }
 
-@media (hover:hover) and (pointer:fine) {
+@media (hover: hover) and (pointer: fine) {
   .homepage .concern-editorial-card:hover .concern-editorial-image {
     transform: scale(1.055);
-    filter: saturate(1) brightness(1.05);
+    filter: saturate(.95) brightness(1.06);
   }
 
   .homepage .concern-editorial-card:hover::before {
@@ -174,7 +177,7 @@
   }
 }
 
-@media (max-width:900px) {
+@media (max-width: 900px) {
   .homepage .concern-edit {
     padding: 90px 30px 100px;
   }
@@ -184,7 +187,7 @@
   }
 }
 
-@media (max-width:650px) {
+@media (max-width: 650px) {
   .homepage .concern-edit {
     padding: 78px 20px 85px;
   }
@@ -195,7 +198,7 @@
   }
 
   .homepage .concern-edit-heading h2 {
-    font-size: clamp(42px,10vw,57px);
+    font-size: clamp(42px, 10vw, 57px);
   }
 
   .homepage .concern-editorial-grid {
@@ -219,7 +222,7 @@
   }
 }
 
-@media (prefers-reduced-motion:reduce) {
+@media (prefers-reduced-motion: reduce) {
   .homepage .concern-editorial-image,
   .homepage .concern-editorial-card::before {
     transition: none !important;
