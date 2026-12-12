@@ -1,3 +1,4 @@
+
 /* =========================================
    CURATED WITH CARE BY M.
    PRODUCT CATALOGUE & WEBSITE FUNCTIONALITY
@@ -902,7 +903,6 @@ if (menuToggle && navigation) {
 }
 
 
-
 /* =========================================
    18. GIFT FINDER
    REAL PRODUCT RECOMMENDATIONS
@@ -1371,13 +1371,12 @@ console.log(
 
 
 /* =========================================
-   CURATED WITH CARE
-   UNIFIED CINEMATIC STORY CONTROLLER
+   24. UNIFIED CINEMATIC STORY CONTROLLER
 ========================================= */
 
 (function initCinematicStory() {
 
-    const hero = document.querySelector(".hero-world");
+  const hero = document.querySelector(".hero-world");
   const heroImage = hero?.querySelector(".hero-world__background");
   const heroContent = hero?.querySelector(".hero-world__content");
   const intro = document.querySelector(".intro-editorial");
@@ -1387,6 +1386,10 @@ console.log(
 
   /* ---------------------------------------
      1. CREATE TRAVELLING PETALS
+
+     IMPORTANT:
+     Fixed positioning keeps decorative petals
+     out of the document's normal page layout.
   --------------------------------------- */
 
   document.querySelectorAll(".story-petal").forEach(el => el.remove());
@@ -1400,6 +1403,16 @@ console.log(
     petal.className = `story-petal story-petal-${i + 1}`;
 
     petal.setAttribute("aria-hidden", "true");
+
+    Object.assign(petal.style, {
+
+      position: "fixed",
+      top: "0",
+      left: "0",
+      pointerEvents: "none",
+      willChange: "transform, opacity"
+
+    });
 
     document.body.appendChild(petal);
 
@@ -1417,13 +1430,6 @@ console.log(
   function clamp(value) {
 
     return Math.max(0, Math.min(1, value));
-
-  }
-
-
-  function smooth(value) {
-
-    return value * value * (3 - 2 * value);
 
   }
 
@@ -1535,13 +1541,16 @@ console.log(
       petal.style.transform =
         `translate3d(${x}px, ${y}px, 0)`;
 
+
       petal.style.opacity =
         visibility;
+
 
       petal.style.setProperty(
         "--petal-rotation",
         `${rotation}deg`
       );
+
 
       petal.style.setProperty(
         "--petal-scale",
@@ -1612,9 +1621,10 @@ console.log(
 
 })();
 
-/* =====================================================
-   EDITORIAL SCROLL REVEAL
-   ===================================================== */
+
+/* =========================================
+   25. EDITORIAL SCROLL REVEAL
+========================================= */
 
 (function initEditorialReveal() {
 
@@ -1626,7 +1636,9 @@ console.log(
 
     if (!revealElements.length) return;
 
+
     /* Respect accessibility settings */
+
     if (
       window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -1634,10 +1646,13 @@ console.log(
       return;
     }
 
+
     /* Fallback for browsers without IntersectionObserver */
+
     if (!('IntersectionObserver' in window)) {
       return;
     }
+
 
     const observer = new IntersectionObserver(
       function (entries, observer) {
@@ -1649,6 +1664,7 @@ console.log(
             entry.target.classList.add('is-revealed');
 
             observer.unobserve(entry.target);
+
           }
 
         });
@@ -1660,6 +1676,7 @@ console.log(
       }
     );
 
+
     revealElements.forEach(function (element, index) {
 
       element.style.transitionDelay = (index * 120) + 'ms';
@@ -1668,9 +1685,11 @@ console.log(
 
     });
 
+
     document.documentElement.classList.add('reveal-active');
 
   }
+
 
   if (document.readyState === 'loading') {
 
