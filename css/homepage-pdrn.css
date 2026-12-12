@@ -1,0 +1,109 @@
+
+/* PDRN PINK RITUAL — EDITORIAL FEATURE */
+
+.pdrn-ritual {
+  display: grid;
+  grid-template-columns: 1.12fr .88fr;
+  align-items: center;
+  gap: clamp(35px, 6vw, 90px);
+  padding: clamp(65px, 9vw, 125px) clamp(25px, 7vw, 110px);
+  background: #FFFCFB;
+  color: #50182F;
+}
+
+.pdrn-ritual__image {
+  overflow: hidden;
+  background: #F3E2E2;
+}
+
+.pdrn-ritual__image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.25 / 1;
+  object-fit: cover;
+  transition: transform .9s ease;
+}
+
+.pdrn-ritual__content {
+  max-width: 470px;
+}
+
+.pdrn-ritual__content .eyebrow {
+  color: #A58B83;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .22em;
+}
+
+.pdrn-ritual__content h2 {
+  margin: 25px 0;
+  color: #50182F;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(48px, 5.5vw, 76px);
+  font-weight: 400;
+  line-height: .98;
+}
+
+.pdrn-ritual__content h2 em {
+  color: #B18483;
+  font-weight: 400;
+}
+
+.pdrn-ritual__content p {
+  max-width: 390px;
+  margin-bottom: 27px;
+  color: #81736F;
+  font-family: "Montserrat", sans-serif;
+  font-size: 12px;
+  line-height: 2;
+}
+
+.pdrn-ritual__brand {
+  display: block;
+  margin-bottom: 25px;
+  color: #A58B83;
+  font-size: 9px;
+  letter-spacing: .18em;
+}
+
+.pdrn-ritual__content a {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  padding: 16px 23px;
+  border: 1px solid #50182F;
+  background: #50182F;
+  color: #FFFFFF;
+  font-family: "Montserrat", sans-serif;
+  font-size: 9px;
+  letter-spacing: .13em;
+  text-decoration: none;
+  transition: .3s ease;
+}
+
+@media (hover: hover) {
+  .pdrn-ritual:hover .pdrn-ritual__image img {
+    transform: scale(1.025);
+  }
+
+  .pdrn-ritual__content a:hover {
+    background: transparent;
+    color: #50182F;
+  }
+}
+
+@media (max-width: 700px) {
+  .pdrn-ritual {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 65px 24px;
+  }
+
+  .pdrn-ritual__image img {
+    aspect-ratio: 1 / .9;
+  }
+
+  .pdrn-ritual__content {
+    max-width: 100%;
+  }
+}
