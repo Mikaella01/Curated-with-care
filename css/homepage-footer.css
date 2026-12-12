@@ -4,7 +4,7 @@
 .homepage footer#about,
 body:has(.homepage) footer#about {
   position: relative;
-  padding: 75px 8% 28px;
+  padding: 48px 8% 22px; 
   overflow: hidden;
   background: #351525;
   color: #FFFFFF;
@@ -110,7 +110,7 @@ footer#about .copyright {
 @media (max-width:650px) {
   .homepage footer#about,
   body:has(.homepage) footer#about {
-    padding: 60px 7% 24px;
+    padding: 42px 7% 20px;
   }
 
   footer#about .footer-brand {
