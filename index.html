@@ -831,7 +831,84 @@
   <!-- Main website functionality -->
   <script src="js/script.js"></script>
 
-  <script src="js/translations.js"></script>
+    <script src="js/translations.js"></script>
+
+  <!-- TEMPORARY FOOTER SPACE DIAGNOSTIC -->
+  <script>
+    window.addEventListener("load", () => {
+      const footer = document.querySelector("footer#about");
+      const page = document.documentElement;
+      const body = document.body;
+
+      if (!footer) return;
+
+      const footerBottom =
+        footer.getBoundingClientRect().bottom + window.scrollY;
+
+      const pageHeight = Math.max(
+        page.scrollHeight,
+        body.scrollHeight
+      );
+
+      const extraSpace = Math.max(0, pageHeight - footerBottom);
+
+      const elements = [...document.body.querySelectorAll("*")]
+        .filter(el => !el.closest("#footerDiagnostic"))
+        .map(el => {
+          const rect = el.getBoundingClientRect();
+          return {
+            element: el,
+            bottom: rect.bottom + window.scrollY
+          };
+        })
+        .filter(item => item.bottom > footerBottom + 5)
+        .sort((a, b) => b.bottom - a.bottom)
+        .slice(0, 6);
+
+      const panel = document.createElement("div");
+      panel.id = "footerDiagnostic";
+
+      Object.assign(panel.style, {
+        position: "fixed",
+        left: "8px",
+        right: "8px",
+        bottom: "8px",
+        zIndex: "999999",
+        padding: "14px",
+        background: "#ffffff",
+        color: "#351525",
+        border: "2px solid #C5A276",
+        font: "12px/1.6 monospace",
+        overflowWrap: "anywhere",
+        boxShadow: "0 4px 20px rgba(0,0,0,.2)"
+      });
+
+      panel.innerHTML = `
+        <strong>FOOTER SPACE REPORT</strong><br>
+        Footer bottom: ${Math.round(footerBottom)}px<br>
+        Page height: ${Math.round(pageHeight)}px<br>
+        Extra space: ${Math.round(extraSpace)}px<br>
+        Body height: ${body.scrollHeight}px<br>
+        <hr>
+        <strong>Elements extending below footer:</strong><br>
+        ${elements.length
+          ? elements.map(item =>
+              item.element.tagName.toLowerCase() +
+              (item.element.id ? "#" + item.element.id : "") +
+              (item.element.classList.length
+                ? "." + [...item.element.classList].join(".")
+                : "") +
+              " — bottom: " + Math.round(item.bottom) + "px"
+            ).join("<br>")
+          : "No ordinary element extends below the footer."}
+      `;
+
+      document.body.appendChild(panel);
+    });
+  </script>
+
+</body>
+</html>
 
 </body>
 
