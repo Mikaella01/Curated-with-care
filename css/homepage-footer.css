@@ -1,15 +1,38 @@
 
-/* HOMEPAGE FOOTER — WHITE & BURGUNDY EDITORIAL */
+/* =========================================================
+   CURATED WITH CARE BY M.
+   FOOTER — WARM EDITORIAL LUXURY
+   ========================================================= */
 
 .homepage footer#about,
 body:has(.homepage) footer#about {
   position: relative;
-  padding: 48px 8% 22px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 66px 8% 25px;
   overflow: hidden;
-  background: #351525;
-  color: #FFFFFF;
+  border-top: 1px solid rgba(129, 115, 111, .20);
+  background: #FBF9F7;
+  color: #554441;
   text-align: center;
 }
+
+/* SUBTLE DECORATIVE DETAIL */
+
+.homepage footer#about::before,
+body:has(.homepage) footer#about::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 65px;
+  height: 1px;
+  background: #B18483;
+  content: "";
+  transform: translateX(-50%);
+}
+
+/* BRAND LOGO */
 
 footer#about .footer-brand {
   display: inline-flex;
@@ -17,8 +40,8 @@ footer#about .footer-brand {
   align-items: center;
   justify-content: center;
   gap: 13px;
-  margin-bottom: 23px;
-  color: #FFFFFF;
+  margin-bottom: 20px;
+  color: #554441;
   text-decoration: none;
 }
 
@@ -27,41 +50,46 @@ footer#about .brand-emblem {
   height: 54px;
   flex: 0 0 54px;
   fill: none;
-  stroke: #C5A276;
+  stroke: #B18483;
   stroke-width: 1;
 }
 
 footer#about .brand-emblem text {
-  fill: #FFFFFF;
+  fill: #705956;
   stroke: none;
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 47px;
 }
 
 footer#about .brand-emblem .emblem-flower {
-  fill: #C5A276;
+  fill: #B18483;
   stroke: none;
 }
 
 footer#about .brand-name {
-  color: #FFFFFF;
+  color: #554441;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(20px,2.5vw,27px);
+  font-size: clamp(21px, 2.5vw, 28px);
   letter-spacing: .015em;
 }
 
 footer#about .brand-name span {
-  color: #E8D4C0;
+  color: #B18483;
   font-style: italic;
 }
 
+/* BRAND STATEMENT */
+
 footer#about > p {
-  margin: 0 auto 30px;
-  color: rgba(255,255,255,.72);
+  max-width: 430px;
+  margin: 0 auto 29px;
+  color: #81736F;
   font-size: 10px;
   line-height: 2.1;
   letter-spacing: .035em;
 }
+
+/* FOOTER NAVIGATION */
 
 footer#about .footer-links {
   display: flex;
@@ -69,11 +97,11 @@ footer#about .footer-links {
   align-items: center;
   justify-content: center;
   gap: 28px;
-  margin: 0 auto 37px;
+  margin: 0 auto 36px;
 }
 
 footer#about .footer-links a {
-  color: rgba(255,255,255,.82);
+  color: #705956;
   font-size: 9px;
   font-weight: 500;
   letter-spacing: .13em;
@@ -82,35 +110,50 @@ footer#about .footer-links a {
 }
 
 footer#about .footer-links a:hover {
-  color: #E8D4C0;
+  color: #B18483;
 }
+
+/* INSTAGRAM */
 
 footer#about .footer-links .instagram-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #E8D4C0;
+  color: #A1847C;
 }
 
 footer#about .footer-links .instagram-link svg {
+  display: block;
   width: 20px;
   height: 20px;
 }
 
+/* COPYRIGHT */
+
 footer#about .copyright {
   display: block;
-  padding-top: 22px;
-  border-top: 1px solid rgba(197,162,118,.25);
-  color: rgba(255,255,255,.52);
+  width: 100%;
+  padding-top: 21px;
+  border-top: 1px solid rgba(129, 115, 111, .17);
+  color: #A18D86;
   font-size: 8px;
   letter-spacing: .16em;
   line-height: 1.8;
 }
 
-@media (max-width:650px) {
+/* KEYBOARD ACCESSIBILITY */
+
+footer#about a:focus-visible {
+  outline: 2px solid #B18483;
+  outline-offset: 5px;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
   .homepage footer#about,
   body:has(.homepage) footer#about {
-    padding: 42px 7% 20px;
+    padding: 49px 7% 21px;
   }
 
   footer#about .footer-brand {
@@ -132,8 +175,8 @@ footer#about .copyright {
   }
 
   footer#about .footer-links {
-    gap: 18px 22px;
-    margin-bottom: 30px;
+    gap: 20px 24px;
+    margin-bottom: 29px;
   }
 
   footer#about .footer-links a {
@@ -142,10 +185,13 @@ footer#about .copyright {
 
   footer#about .copyright {
     font-size: 7px;
+    letter-spacing: .12em;
   }
 }
 
-@media (prefers-reduced-motion:reduce) {
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
   footer#about .footer-links a {
     transition: none;
   }
