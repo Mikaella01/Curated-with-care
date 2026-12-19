@@ -1,20 +1,23 @@
 
-/* GIFT FINDER — WHITE, BLUSH & BURGUNDY */
+/* GIFT FINDER — WARM EDITORIAL LUXURY */
 
 .homepage .gift-finder {
   position: relative;
-  padding: clamp(82px,9vw,128px) clamp(22px,7vw,100px);
+  padding: clamp(85px, 9vw, 130px) clamp(22px, 7vw, 100px);
   overflow: hidden;
-  background: #FFFCFB;
+  background: #FBF9F7;
+  color: #554441;
   text-align: center;
+  isolation: isolate;
 }
 
 .homepage .gift-finder::before,
 .homepage .gift-finder::after {
   position: absolute;
-  width: min(320px,35vw);
-  height: min(320px,35vw);
-  border: 1px solid rgba(197,162,118,.18);
+  z-index: -1;
+  width: min(340px, 36vw);
+  height: min(340px, 36vw);
+  border: 1px solid rgba(177, 132, 131, .19);
   border-radius: 50%;
   content: "";
   pointer-events: none;
@@ -30,10 +33,12 @@
   bottom: -200px;
 }
 
+/* SECTION INTRODUCTION */
+
 .homepage .gift-finder > .eyebrow {
   display: block;
   margin: 0 0 19px;
-  color: #8A747A;
+  color: #A1847C;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: .24em;
@@ -41,26 +46,28 @@
 
 .homepage .gift-finder > h2 {
   margin: 0 0 17px;
-  color: #351525;
+  color: #554441;
   font-family: var(--home-serif);
-  font-size: clamp(44px,5.5vw,72px);
-  font-weight: 500;
-  line-height: 1;
+  font-size: clamp(46px, 5.5vw, 74px);
+  font-weight: 400;
+  line-height: 1.03;
   letter-spacing: -.035em;
 }
 
 .homepage .gift-finder > h2 em {
-  color: #8A536B;
+  color: #B18483;
   font-weight: 400;
 }
 
 .homepage .gift-finder > p {
   max-width: 440px;
   margin: 0 auto 43px;
-  color: #786B70;
+  color: #81736F;
   font-size: 12px;
   line-height: 1.95;
 }
+
+/* SELECTION PANEL */
 
 .homepage .gift-finder .finder-box {
   position: relative;
@@ -69,72 +76,77 @@
   grid-template-columns: 1fr 1fr;
   column-gap: 25px;
   row-gap: 11px;
-  width: min(820px,100%);
+  width: min(820px, 100%);
   margin: 0 auto;
-  padding: clamp(28px,4.5vw,54px);
-  border: 1px solid rgba(197,162,118,.35);
-  background: #FFFFFF;
-  box-shadow: 0 20px 60px rgba(53,21,37,.055);
+  padding: clamp(30px, 4.5vw, 56px);
+  border: 1px solid rgba(177, 132, 131, .30);
+  background: rgba(255, 255, 255, .88);
+  box-shadow: 0 22px 65px rgba(85, 68, 65, .055);
   text-align: left;
 }
 
 .homepage .gift-finder .finder-box label {
   display: block;
   margin: 7px 0 8px;
-  color: #50182F;
+  color: #705956;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
 }
 
+/* DROPDOWNS */
+
 .homepage .gift-finder .finder-box select {
   width: 100%;
-  min-height: 54px;
+  min-height: 55px;
   padding: 0 15px;
-  border: 1px solid rgba(80,24,47,.16);
+  border: 1px solid rgba(129, 115, 111, .25);
   border-radius: 0;
   outline: none;
   background: #FFFFFF;
-  color: #351525;
+  color: #554441;
   font-family: var(--home-sans);
   font-size: 11px;
   cursor: pointer;
-  transition: border-color .25s ease,box-shadow .25s ease;
+  transition:
+    border-color .25s ease,
+    box-shadow .25s ease;
 }
 
 .homepage .gift-finder .finder-box select:focus {
-  border-color: #C5A276;
-  box-shadow: 0 0 0 3px rgba(197,162,118,.12);
+  border-color: #B18483;
+  box-shadow: 0 0 0 3px rgba(177, 132, 131, .12);
 }
+
+/* FIND GIFT BUTTON */
 
 .homepage .gift-finder #findGift {
   grid-column: 1 / -1;
   width: 100%;
-  min-height: 53px;
+  min-height: 54px;
   margin-top: 18px;
-  border: 1px solid #50182F;
+  border: 1px solid #705956;
   border-radius: 0;
-  background: #50182F;
+  background: #705956;
   color: #FFFFFF;
   font-family: var(--home-sans);
   font-size: 9px;
   font-weight: 600;
   letter-spacing: .18em;
   cursor: pointer;
-  transition: background .3s ease,color .3s ease,transform .3s ease;
+  transition:
+    background .3s ease,
+    color .3s ease,
+    transform .3s ease;
 }
 
-.homepage .gift-finder #findGift:hover {
-  background: #FFFFFF;
-  color: #50182F;
-  transform: translateY(-2px);
-}
+/* RESULTS AREA */
 
 .homepage .gift-finder #giftResult {
   grid-column: 1 / -1;
   margin-top: 20px;
-  color: #351525;
+  color: #554441;
   font-size: 12px;
   line-height: 1.9;
 }
@@ -144,36 +156,38 @@
 }
 
 .homepage .gift-finder .gift-result-heading {
-  padding: 24px 0 18px;
-  border-top: 1px solid rgba(197,162,118,.35);
+  padding: 27px 0 20px;
+  border-top: 1px solid rgba(177, 132, 131, .30);
 }
 
 .homepage .gift-finder .gift-result-heading > span {
-  color: #8A747A;
+  color: #A1847C;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: .2em;
 }
 
 .homepage .gift-finder .gift-result-heading h3 {
-  margin: 8px 0;
-  color: #351525;
+  margin: 9px 0;
+  color: #554441;
   font-family: var(--home-serif);
-  font-size: 31px;
-  font-weight: 500;
+  font-size: 32px;
+  font-weight: 400;
 }
 
 .homepage .gift-finder .gift-result-heading p {
   margin: 0;
-  color: #786B70;
+  color: #81736F;
   font-size: 11px;
 }
 
+/* RECOMMENDATION CARDS */
+
 .homepage .gift-finder .gift-result-grid {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 15px;
-  margin: 10px 0 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 12px 0 24px;
 }
 
 .homepage .gift-finder .gift-result-card {
@@ -181,17 +195,16 @@
   min-width: 0;
   flex-direction: column;
   align-items: center;
-  padding: 12px 12px 16px;
-  background: #F7EEEE;
-  color: #351525;
+  padding: 12px 12px 17px;
+  border: 1px solid rgba(129, 115, 111, .12);
+  background: #F9F6F3;
+  color: #554441;
   text-align: center;
   text-decoration: none;
-  transition: transform .3s ease,box-shadow .3s ease;
-}
-
-.homepage .gift-finder .gift-result-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(53,21,37,.07);
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    background .3s ease;
 }
 
 .homepage .gift-finder .gift-result-image {
@@ -211,45 +224,65 @@
 }
 
 .homepage .gift-finder .gift-result-card h4 {
-  margin: 12px 0 4px;
-  color: #50182F;
+  margin: 13px 0 5px;
+  color: #705956;
   font-family: var(--home-serif);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 500;
   line-height: 1.25;
 }
 
 .homepage .gift-finder .gift-result-card > span {
-  color: #786B70;
+  color: #81736F;
   font-size: 10px;
 }
+
+/* RESULT LINKS */
 
 .homepage .gift-finder .gift-result-link,
 .homepage .gift-finder #giftResult > a {
   display: inline-block;
-  margin-top: 8px;
+  margin-top: 9px;
   padding-bottom: 5px;
-  border-bottom: 1px solid rgba(197,162,118,.65);
-  color: #50182F;
+  border-bottom: 1px solid rgba(177, 132, 131, .60);
+  color: #705956;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: .15em;
   text-decoration: none;
 }
 
-@media (max-width:650px) {
+/* DESKTOP INTERACTION */
+
+@media (hover: hover) and (pointer: fine) {
+  .homepage .gift-finder #findGift:hover {
+    background: #FFFFFF;
+    color: #705956;
+    transform: translateY(-2px);
+  }
+
+  .homepage .gift-finder .gift-result-card:hover {
+    transform: translateY(-4px);
+    background: #FFFFFF;
+    box-shadow: 0 12px 28px rgba(85, 68, 65, .08);
+  }
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 650px) {
   .homepage .gift-finder {
-    padding: 77px 21px;
+    padding: 78px 21px 85px;
   }
 
   .homepage .gift-finder > p {
-    margin-bottom: 32px;
+    margin-bottom: 33px;
   }
 
   .homepage .gift-finder .finder-box {
     grid-template-columns: 1fr;
     gap: 7px;
-    padding: 26px 20px;
+    padding: 28px 21px;
   }
 
   .homepage .gift-finder .finder-box label {
@@ -262,12 +295,12 @@
   }
 
   .homepage .gift-finder .gift-result-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
   .homepage .gift-finder .gift-result-card {
-    padding: 8px 8px 12px;
+    padding: 8px 8px 13px;
   }
 
   .homepage .gift-finder .gift-result-card h4 {
@@ -275,9 +308,23 @@
   }
 }
 
-@media (prefers-reduced-motion:reduce) {
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+  .homepage .gift-finder .finder-box {
+    padding: 23px 15px;
+  }
+
+  .homepage .gift-finder .gift-result-grid {
+    gap: 8px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
   .homepage .gift-finder #findGift,
   .homepage .gift-finder .gift-result-card {
-    transition: none;
+    transition: none !important;
   }
 }
