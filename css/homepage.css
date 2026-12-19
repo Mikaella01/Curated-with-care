@@ -98,6 +98,7 @@
 }
 
 
+
 /* =========================================================
    BRAND WORDMARK MARQUEE
    ONE ROW — RIGHT TO LEFT — CONTINUOUS LOOP
@@ -108,11 +109,11 @@
   isolation: isolate;
   width: 100%;
   overflow: hidden;
-  padding: 38px 0;
-  background: #FFFFFF;
-  color: var(--home-text);
-  border-top: 1px solid rgba(80,24,47,.09);
-  border-bottom: 1px solid rgba(80,24,47,.09);
+  padding: 34px 0;
+  background: #FBF9F7;
+  color: #554441;
+  border-top: 1px solid rgba(129, 115, 111, .16);
+  border-bottom: 1px solid rgba(129, 115, 111, .16);
 }
 
 .homepage .brand-marquee__viewport {
@@ -124,7 +125,7 @@
   display: flex;
   width: max-content;
   align-items: center;
-  animation: brand-marquee-scroll 38s linear infinite;
+  animation: brand-marquee-scroll 42s linear infinite;
   will-change: transform;
 }
 
@@ -132,8 +133,8 @@
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: clamp(65px,8vw,125px);
-  padding-right: clamp(65px,8vw,125px);
+  gap: clamp(70px, 8vw, 125px);
+  padding-right: clamp(70px, 8vw, 125px);
 }
 
 .homepage .brand-marquee__group a {
@@ -144,41 +145,36 @@
   min-width: 90px;
   height: 55px;
   text-decoration: none;
-  transition: opacity .3s ease;
+  opacity: .88;
+  transition: opacity .35s ease;
 }
 
 .homepage .brand-marquee__group img {
   display: block;
   width: auto;
-  max-width: 180px;
-  height: 36px;
+  max-width: 170px;
+  height: 34px;
   object-fit: contain;
   object-position: center;
 }
 
-
 /* SUBTLE INTERACTION */
 
-@media (hover:hover) and (pointer:fine) {
-
+@media (hover: hover) and (pointer: fine) {
   .homepage .brand-marquee__viewport:hover
   .brand-marquee__track,
-
   .homepage .brand-marquee__track:focus-within {
     animation-play-state: paused;
   }
 
   .homepage .brand-marquee__group a:hover {
-    opacity: .65;
+    opacity: 1;
   }
-
 }
 
-
-/* CONTINUOUS RIGHT-TO-LEFT MOVEMENT */
+/* CONTINUOUS MOVEMENT */
 
 @keyframes brand-marquee-scroll {
-
   from {
     transform: translateX(0);
   }
@@ -186,16 +182,13 @@
   to {
     transform: translateX(-50%);
   }
-
 }
-
 
 /* MOBILE */
 
-@media (max-width:600px) {
-
+@media (max-width: 600px) {
   .homepage .brand-edit.brand-marquee {
-    padding: 28px 0;
+    padding: 27px 0;
   }
 
   .homepage .brand-marquee__group {
@@ -209,17 +202,14 @@
   }
 
   .homepage .brand-marquee__group img {
-    max-width: 145px;
-    height: 29px;
+    max-width: 140px;
+    height: 28px;
   }
-
 }
-
 
 /* REDUCED MOTION ACCESSIBILITY */
 
-@media (prefers-reduced-motion:reduce) {
-
+@media (prefers-reduced-motion: reduce) {
   .homepage .brand-marquee__track {
     animation: none;
   }
@@ -231,5 +221,4 @@
   .homepage .brand-marquee__group[aria-hidden="true"] {
     display: none;
   }
-
 }
