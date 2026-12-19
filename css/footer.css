@@ -1,0 +1,202 @@
+
+/* =========================================
+   CURATED WITH CARE BY M.
+   SHARED FOOTER — ALL WEBSITE PAGES
+   BURGUNDY & CHAMPAGNE EDITORIAL
+========================================= */
+
+body footer,
+body footer#about,
+body footer.site-footer,
+body footer.story-footer,
+body footer.questionnaire-footer {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 48px 8% 22px;
+  overflow: hidden;
+  background: #351525;
+  color: #FFFFFF;
+  text-align: center;
+  border: 0;
+  box-sizing: border-box;
+}
+
+/* BRAND NAME */
+
+body footer > a:first-child,
+body footer .footer-brand,
+body footer .story-footer-brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 0 auto 20px;
+  color: #FFFFFF;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+body footer .brand-emblem {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  fill: none;
+  stroke: #C5A276;
+  stroke-width: 1;
+}
+
+body footer .brand-emblem text {
+  fill: #FFFFFF;
+  stroke: none;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 47px;
+}
+
+body footer .brand-emblem .emblem-flower {
+  fill: #C5A276;
+  stroke: none;
+}
+
+body footer .brand-name,
+body footer .brand-script,
+body footer .story-footer-brand {
+  color: #FFFFFF;
+}
+
+body footer .brand-name span,
+body footer .brand-by,
+body footer .story-footer-brand span {
+  color: #E8D4C0;
+}
+
+/* FOOTER DESCRIPTION */
+
+body footer > p {
+  margin: 0 auto 27px;
+  color: rgba(255,255,255,.72);
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 2;
+  letter-spacing: .08em;
+}
+
+body footer > p:first-child {
+  color: #FFFFFF;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 25px;
+  letter-spacing: .02em;
+}
+
+body footer > p:last-child {
+  margin-bottom: 27px;
+}
+
+/* FOOTER NAVIGATION */
+
+body footer .footer-links,
+body footer .story-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px 28px;
+  margin: 0 auto 35px;
+}
+
+body footer .footer-links a,
+body footer .story-footer-links a,
+body footer > a:not(:first-child) {
+  color: rgba(255,255,255,.82);
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .13em;
+  text-decoration: none;
+  transition: color .3s ease;
+}
+
+body footer a:hover {
+  color: #E8D4C0;
+}
+
+body footer .instagram-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #E8D4C0;
+}
+
+body footer .instagram-link svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* COPYRIGHT */
+
+body footer .copyright,
+body footer small {
+  display: block;
+  padding-top: 20px;
+  border-top: 1px solid rgba(197,162,118,.25);
+  color: rgba(255,255,255,.55);
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: .13em;
+  line-height: 1.8;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  body footer,
+  body footer#about,
+  body footer.site-footer,
+  body footer.story-footer,
+  body footer.questionnaire-footer {
+    padding: 42px 7% 20px;
+  }
+
+  body footer > a:first-child,
+  body footer .footer-brand,
+  body footer .story-footer-brand {
+    font-size: 22px;
+  }
+
+  body footer .brand-emblem {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+  }
+
+  body footer .footer-links,
+  body footer .story-footer-links {
+    gap: 17px 22px;
+    margin-bottom: 28px;
+  }
+
+  body footer .footer-links a,
+  body footer .story-footer-links a {
+    font-size: 8px;
+  }
+
+  body footer .copyright,
+  body footer small {
+    font-size: 7px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  body footer a {
+    transition: none;
+  }
+}
